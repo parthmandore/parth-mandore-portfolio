@@ -22,8 +22,8 @@
   <meta property="og:site_name" content="Parth Mandore" />
   <meta property="og:title" content="Parth Mandore | Software Engineer &amp; AI Engineer" />
   <meta property="og:description" content="Official personal portfolio of Parth Mandore — Software Engineer &amp; AI Engineer specializing in enterprise Java, Spring Boot microservices, high-throughput vector search pipelines, and agentic AI workflows." />
-  <meta property="og:image" content="https://parthmandore.netlify.app/assets/og-image.png" />
-  <meta property="og:image:secure_url" content="https://parthmandore.netlify.app/assets/og-image.png" />
+  <meta property="og:image" content="https://parthmandore.netlify.app/shared/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://parthmandore.netlify.app/shared/assets/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -35,7 +35,7 @@
   <meta name="twitter:url" content="https://parthmandore.netlify.app/" />
   <meta name="twitter:title" content="Parth Mandore | Software Engineer &amp; AI Engineer" />
   <meta name="twitter:description" content="Official personal portfolio of Parth Mandore — Software Engineer &amp; AI Engineer specializing in enterprise Java, Spring Boot microservices, high-throughput vector search pipelines, and agentic AI workflows." />
-  <meta name="twitter:image" content="https://parthmandore.netlify.app/assets/og-image.png" />
+  <meta name="twitter:image" content="https://parthmandore.netlify.app/shared/assets/og-image.png" />
   <meta name="twitter:image:alt" content="Parth Mandore — Software Engineer &amp; AI Engineer Portfolio Preview" />
 
   <!-- Custom Favicons & Application Manifest (Google Favicon & Touch Identity) -->
@@ -71,7 +71,7 @@
         "url": "https://parthmandore.netlify.app/",
         "jobTitle": "Software Engineer & AI Engineer",
         "description": "Software Engineer and Applied AI developer specializing in enterprise Java, Spring Boot microservices, high-throughput vector search pipelines, and agentic AI workflows.",
-        "image": "https://parthmandore.netlify.app/assets/og-image.png",
+        "image": "https://parthmandore.netlify.app/shared/assets/og-image.png",
         "sameAs": [
           "https://github.com/parthmandore",
           "https://linkedin.com/in/parthmandore"
@@ -104,7 +104,7 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
   <!-- Master Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261115_v63" />
+  <link rel="stylesheet" href="style.css" />
 
   <!-- Instant Theme Hydration to prevent flash of wrong theme -->
   <script>
@@ -162,16 +162,6 @@
             <span class="theme-trigger-arrow" aria-hidden="true">&#9662;</span>
           </button>
           <ul class="theme-dropdown-menu" id="themeDropdownMenu" role="listbox" aria-label="Theme options">
-            <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
-              <span class="theme-item-icon">&#x1F319;</span>
-              <span class="theme-item-text">Dark</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
-            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
-              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
-              <span class="theme-item-text">Light</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
             <li role="option" class="theme-dropdown-item active" data-theme-val="space" tabindex="0">
               <span class="theme-item-icon">&#x1F30C;</span>
               <span class="theme-item-text">Space</span>
@@ -182,11 +172,21 @@
               <span class="theme-item-text">Netflix Version</span>
               <span class="theme-item-check" aria-hidden="true">&#10003;</span>
             </li>
+            <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
+              <span class="theme-item-icon">&#x1F319;</span>
+              <span class="theme-item-text">Dark</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
+            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
+              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
+              <span class="theme-item-text">Light</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
           </ul>
         </div>
-    <div class="hamburger" id="ghHamburger" onclick="toggleMenu()">
+    <button type="button" class="hamburger" id="ghHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
-    </div>
+    </button>
   </div>
 </nav>
 
@@ -202,7 +202,7 @@
         Driven by curiosity, continuous learning, and the challenge of solving complex problems.
       </p>
       <div class="hero-cta">
-        <a href="Parth-Mandore.pdf" target="_blank" class="btn-hero">
+        <a href="shared/assets/Parth-Mandore.pdf" target="_blank" class="btn-hero">
           <span class="btn-border-spinner"></span>
           <span class="btn-content">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
@@ -242,7 +242,7 @@
             
             <!-- 3. Image Layer -->
             <div class="card-image-wrapper">
-              <img src="assets/parth.jpg" class="card-bg-image" alt="Parth Mandore Background" />
+              <img src="shared/assets/parth.jpg" class="card-bg-image" alt="Parth Mandore Background" />
               
               <!-- 4. Overlay Layer (Cinematic gradients & depth shading) -->
               <div class="card-image-overlay"></div>
@@ -254,7 +254,7 @@
         
         <!-- 5. Cutout Layer (Pops out of the card in 3D Z-space) -->
         <div class="cutout-wrapper">
-          <img src="assets/parth-cutout.png" class="card-cutout-image" alt="Parth Mandore Cutout" />
+          <img src="shared/assets/parth-cutout.png" class="card-cutout-image" alt="Parth Mandore Cutout" />
         </div>
 
 
@@ -449,7 +449,7 @@
           </a>
         </div>
       </div>
-      <form class="contact-form reveal" id="ghContactForm" onsubmit="sendMessage(event)">
+      <form class="contact-form reveal" id="ghContactForm">
         <div class="form-group">
           <label for="ghFormName">Your Name</label>
           <input type="text" name="name" placeholder="John Doe" id="ghFormName" required/>
@@ -678,6 +678,27 @@
           <li><a href="#disciplines" class="atelier-nav-link nav-link"><span class="link-idx">03</span>SKILLS</a></li>
           <li><a href="#dispatch" class="atelier-nav-link nav-link"><span class="link-idx">04</span>CONTACT</a></li>
         </ul>
+        <div class="mobile-menu-theme-section" aria-label="Switch Theme">
+          <div class="mobile-theme-label">THEME // INTERFACE</div>
+          <div class="mobile-theme-grid" role="listbox" aria-label="Mobile theme options">
+            <button type="button" class="mobile-theme-btn theme-dropdown-item active" data-theme-val="space">
+              <span class="theme-item-icon">&#x1F30C;</span>
+              <span class="theme-item-text">Space</span>
+            </button>
+            <button type="button" class="mobile-theme-btn theme-dropdown-item" data-theme-val="netflix">
+              <span class="theme-item-icon">&#x1F3AC;</span>
+              <span class="theme-item-text">Netflix</span>
+            </button>
+            <button type="button" class="mobile-theme-btn theme-dropdown-item" data-theme-val="dark">
+              <span class="theme-item-icon">&#x1F319;</span>
+              <span class="theme-item-text">Dark</span>
+            </button>
+            <button type="button" class="mobile-theme-btn theme-dropdown-item" data-theme-val="light">
+              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
+              <span class="theme-item-text">Light</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="nav-tools">
@@ -693,7 +714,7 @@
           <span>SPACE // STUDIO</span>
         </div>
 
-        <!-- Theme Dropdown: Dark / Light / Space / Netflix Version -->
+        <!-- Theme Dropdown: Space / Netflix Version / Dark / Light -->
         
         <div class="theme-dropdown-wrapper" id="spaceThemeDropdownWrapper">
           <button
@@ -709,16 +730,6 @@
             <span class="theme-trigger-arrow" aria-hidden="true">&#9662;</span>
           </button>
           <ul class="theme-dropdown-menu" id="spaceThemeDropdownMenu" role="listbox" aria-label="Theme options">
-            <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
-              <span class="theme-item-icon">&#x1F319;</span>
-              <span class="theme-item-text">Dark</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
-            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
-              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
-              <span class="theme-item-text">Light</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
             <li role="option" class="theme-dropdown-item active" data-theme-val="space" tabindex="0">
               <span class="theme-item-icon">&#x1F30C;</span>
               <span class="theme-item-text">Space</span>
@@ -727,6 +738,16 @@
             <li role="option" class="theme-dropdown-item" data-theme-val="netflix" tabindex="0">
               <span class="theme-item-icon">&#x1F3AC;</span>
               <span class="theme-item-text">Netflix Version</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
+            <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
+              <span class="theme-item-icon">&#x1F319;</span>
+              <span class="theme-item-text">Dark</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
+            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
+              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
+              <span class="theme-item-text">Light</span>
               <span class="theme-item-check" aria-hidden="true">&#10003;</span>
             </li>
           </ul>
@@ -838,7 +859,7 @@
               <span class="btn-arrow">&darr;</span>
             </a>
 
-            <a href="Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="atelier-btn btn-ghost space-btn-cv">
+            <a href="shared/assets/Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="atelier-btn btn-ghost space-btn-cv">
               <span>CURRICULUM VITAE [PDF]</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -2452,44 +2473,20 @@
           </p>
         </div>
 
-        <div class="dispatch-layout">
-          
-          <!-- LEFT SIDE: Holographic Identity (Space Theme) & Classic Channels (Dark/Light Themes) -->
+        <div class="dispatch-layout" id="projectionArrayStage">
+
+          <!-- LEFT / CENTRAL IDENTITY ZONE (Space Theme) & Classic Channels (Dark/Light) -->
           <div class="dispatch-col-left">
-            
-            <!-- 1. Luminous Identity Scan Stage (Space Theme Exclusive) -->
-            <div class="luminous-identity-wrapper" id="luminousIdentityStage" aria-label="Luminous Identity Trace of Parth Mandore">
-              <div class="luminous-canvas-frame">
-                <!-- Tech Accent Brackets -->
-                <div class="luminous-bracket br-tl" aria-hidden="true"></div>
-                <div class="luminous-bracket br-tr" aria-hidden="true"></div>
-                <div class="luminous-bracket br-bl" aria-hidden="true"></div>
-                <div class="luminous-bracket br-br" aria-hidden="true"></div>
 
-                <!-- Luminous Portrait Canvas (Pure White Light Outline + Particles) -->
-                <canvas id="luminousPortraitCanvas" class="luminous-portrait-canvas"></canvas>
-
-                <!-- Sub-Orbital Telemetry Badge -->
-                <div class="luminous-telemetry-pill">
-                  <span class="telemetry-beacon"></span>
-                  <span class="telemetry-tag">IDENTITY // LUMINOUS TRACE</span>
-                  <span class="telemetry-sep">&bull;</span>
-                  <span class="telemetry-state">SYNCHRONIZED</span>
-                </div>
-              </div>
-
-              <!-- Luminous Identity Metadata & Availability Banner -->
-              <div class="luminous-identity-meta">
-                <h2 class="luminous-name">PARTH MANDORE</h2>
-                <div class="luminous-role">SOFTWARE ENGINEER &bull; APPLIED AI &bull; SYSTEMS</div>
-                <div class="luminous-status-card">
-                  <span class="status-indicator-dot"></span>
-                  <div class="status-meta">
-                    <span class="status-label">STATUS // READY FOR ENGAGEMENT</span>
-                    <span class="status-detail">Exploring Software Engineering Roles &bull; Distributed Systems</span>
-                  </div>
-                </div>
-              </div>
+            <!-- Unified Central Identity Block: Name + Very Short About Me (Borderless Cosmic Centerpiece) -->
+            <div class="space-identity-center dispatch-space-only" id="centralIdentityZone" aria-label="Identity and Summary of Parth Mandore">
+              <header class="dispatch-identity-header dispatch-space-only" id="dispatchIdentityHeader" data-proj-id="identity" data-proj-entrance="from-center">
+                <p class="projection-kicker">COMPUTER ENGINEERING &bull; PUNE</p>
+                <h2 class="projection-name-title">PARTH MANDORE</h2>
+                <p class="projection-about-short">
+                  Final-year B.Tech engineer building Spring Boot microservices, distributed data pipelines, and grounded AI systems.
+                </p>
+              </header>
             </div>
 
             <!-- 2. Classic Channels Card (Dark / Light Themes) -->
@@ -2549,7 +2546,7 @@
                   <span class="dossier-title">CURRICULUM VITAE</span>
                   <span class="dossier-meta">PARTH-MANDORE.PDF &bull; UPDATED 2026</span>
                 </div>
-                <a href="Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="atelier-btn btn-solid btn-sm">
+                <a href="shared/assets/Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="atelier-btn btn-solid btn-sm">
                   <span>DOWNLOAD</span>
                 </a>
               </div>
@@ -2557,68 +2554,126 @@
 
           </div>
 
-          <!-- RIGHT SIDE: Communication Terminal (Space Theme) & Asynchronous Contact Form -->
-          <div class="dispatch-form-wrapper dispatch-col-right">
-            
-            <!-- Space Theme Contact Terminal Header -->
-            <div class="dispatch-space-terminal-header">
-              <div class="terminal-rubric">
-                <span class="terminal-rubric-dot"></span>
-                <span>GET IN TOUCH &bull; OPEN FOR OPPORTUNITIES</span>
-              </div>
-              <h3 class="terminal-title">Let's Connect.</h3>
-              <p class="terminal-sub">I'm actively exploring software engineering roles, distributed systems challenges, and applied AI collaborations. Send a message or reach out directly.</p>
+          <!-- Clean SVG placeholder (spider-web connector lines removed per design feedback) -->
+          <svg id="projectionBeamsSvg" class="projection-beams-svg dispatch-space-only" aria-hidden="true" focusable="false">
+            <g id="projectionBeamsLayer"></g>
+          </svg>
 
-              <!-- Direct Channels (Email & Telephone) -->
-              <div class="terminal-channels-grid">
-                <div class="terminal-channel-card">
-                  <div class="terminal-channel-info">
-                    <span class="terminal-channel-label">DIRECT EMAIL</span>
-                    <a href="mailto:mandoreparth14@gmail.com" class="terminal-channel-val">mandoreparth14@gmail.com</a>
-                  </div>
-                  <button type="button" id="copyEmailBtn" class="terminal-channel-action js-copy-email-btn" title="Copy Email Address" aria-label="Copy Email">
-                    <span>COPY</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <!-- Hexagonal Contact Satellites Orbiting Around Centered Identity (Space Theme) -->
+          <div class="celestial-comms-field dispatch-space-only" id="celestialCommsField">
+
+            <!-- 1. GitHub Hexagonal Node (Upper-Left Orbit) -->
+            <div class="orbit-node orbit-node-github" data-proj-id="github" data-proj-entrance="from-orbit-nw">
+              <a href="https://github.com/parthmandore" target="_blank" rel="noopener noreferrer" class="orbit-node-link" aria-label="GitHub Profile — github.com/parthmandore (opens in new tab)">
+                <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                  <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                    <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                    <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
+                  </svg>
+                  <svg class="hex-icon-glyph" width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                </span>
+                <span class="orbit-node-meta">
+                  <span class="orbit-node-tag">GITHUB</span>
+                  <span class="orbit-node-val">github.com/parthmandore</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- 2. Email Hexagonal Node + Copy Action (Mid-Left Orbit) -->
+            <div class="orbit-node orbit-node-email" data-proj-id="email" data-proj-entrance="from-orbit-w">
+              <div class="orbit-node-cluster">
+                <a href="mailto:mandoreparth14@gmail.com" class="orbit-node-link" aria-label="Send email to mandoreparth14@gmail.com">
+                  <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                    <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                      <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                      <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
                     </svg>
-                  </button>
-                </div>
-
-                <div class="terminal-channel-card">
-                  <div class="terminal-channel-info">
-                    <span class="terminal-channel-label">TELEPHONE</span>
-                    <a href="tel:+917774091694" class="terminal-channel-val">+91 77740 91694</a>
-                    <span class="terminal-channel-note">IST &bull; WhatsApp preferred</span>
-                  </div>
-                  <a href="tel:+917774091694" class="terminal-channel-action" aria-label="Call Telephone Number">
-                    <span>CALL</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Quick Links (GitHub, LinkedIn, CV) -->
-              <div class="terminal-quick-links">
-                <a href="https://github.com/parthmandore" target="_blank" rel="noopener noreferrer" class="terminal-quick-btn" aria-label="GitHub Profile">
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                  <span>GITHUB &nearr;</span>
+                    <svg class="hex-icon-glyph" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <span class="orbit-node-meta">
+                    <span class="orbit-node-tag">EMAIL</span>
+                    <span class="orbit-node-val">mandoreparth14@gmail.com</span>
+                  </span>
                 </a>
-                <a href="https://linkedin.com/in/parthmandore" target="_blank" rel="noopener noreferrer" class="terminal-quick-btn" aria-label="LinkedIn Profile">
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-                  <span>LINKEDIN &nearr;</span>
-                </a>
-                <a href="Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="terminal-quick-btn terminal-cv-btn" aria-label="Download Curriculum Vitae [PDF]">
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
-                  <span>CURRICULUM VITAE [PDF] &darr;</span>
-                </a>
+                <button type="button" id="copyEmailBtn" class="orbit-copy-trigger js-copy-email-btn" title="Copy Email Address" aria-label="Copy Email Address">
+                  <span>COPY</span>
+                </button>
               </div>
             </div>
 
-            <!-- The Unified Contact Form -->
-            <div class="form-container">
+            <!-- 3. Resume PDF Hexagonal Node (Lower-Left Orbit) -->
+            <div class="orbit-node orbit-node-resume" data-proj-id="resume" data-proj-entrance="from-orbit-arc">
+              <a href="shared/assets/Parth-Mandore.pdf" target="_blank" rel="noopener noreferrer" class="orbit-node-link orbit-resume-link" aria-label="Download Curriculum Vitae PDF (Parth-Mandore.pdf)">
+                <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                  <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                    <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                    <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
+                  </svg>
+                  <svg class="hex-icon-glyph" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+                </span>
+                <span class="orbit-node-meta">
+                  <span class="orbit-node-tag">RESUME // PDF</span>
+                  <span class="orbit-node-val">Parth-Mandore.pdf</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- 4. LinkedIn Hexagonal Node (Upper-Right Orbit) -->
+            <div class="orbit-node orbit-node-linkedin" data-proj-id="linkedin" data-proj-entrance="from-orbit-ne">
+              <a href="https://linkedin.com/in/parthmandore" target="_blank" rel="noopener noreferrer" class="orbit-node-link" aria-label="LinkedIn Profile — linkedin.com/in/parthmandore (opens in new tab)">
+                <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                  <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                    <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                    <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
+                  </svg>
+                  <svg class="hex-icon-glyph" width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+                </span>
+                <span class="orbit-node-meta">
+                  <span class="orbit-node-tag">LINKEDIN</span>
+                  <span class="orbit-node-val">linkedin.com/in/parthmandore</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- 5. Telephone / WhatsApp Hexagonal Node (Mid-Right Orbit) -->
+            <div class="orbit-node orbit-node-phone" data-proj-id="phone" data-proj-entrance="from-orbit-e">
+              <a href="tel:+917774091694" class="orbit-node-link" aria-label="Call telephone or WhatsApp +91 77740 91694">
+                <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                  <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                    <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                    <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
+                  </svg>
+                  <svg class="hex-icon-glyph" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span class="orbit-node-meta">
+                  <span class="orbit-node-tag">PHONE // WHATSAPP</span>
+                  <span class="orbit-node-val">+91 77740 91694</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- 6. Discreet Message Hexagonal Node (Lower-Right Orbit) -->
+            <div class="orbit-node orbit-node-message" data-proj-id="inquiry" data-proj-entrance="from-bottom">
+              <button type="button" id="openMessageDialogBtn" class="orbit-node-link orbit-message-trigger" aria-haspopup="dialog" aria-controls="spaceContactDialog" aria-label="Open direct contact message form">
+                <span class="orbit-medallion orbit-medallion-hex" aria-hidden="true">
+                  <svg class="hex-shell-svg" viewBox="0 0 100 112" aria-hidden="true">
+                    <polygon class="hex-bg-poly" points="50,3 95,28 95,84 50,109 5,84 5,28" />
+                    <polygon class="hex-inner-poly" points="50,11 88,32 88,80 50,101 12,80 12,32" />
+                  </svg>
+                  <svg class="hex-icon-glyph" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <span class="orbit-node-meta">
+                  <span class="orbit-node-tag">MESSAGE</span>
+                  <span class="orbit-node-val">Write a Note</span>
+                </span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE (Classic Inline Form; dynamically hosted in #spaceContactDialog on Space Theme) -->
+          <div class="dispatch-form-wrapper dispatch-col-right" id="dispatchFormSlot">
+            <div class="form-container" id="contactFormContainer">
               <h3 class="form-title dispatch-classic-only">GET IN TOUCH</h3>
               <form id="contactForm" class="atelier-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="_honey">
                 
@@ -2635,29 +2690,26 @@
                   </div>
 
                   <div class="form-input-group">
-                    <label for="formEmail" class="input-label">CONTACT EMAIL</label>
+                    <label for="formEmail" class="input-label">YOUR EMAIL</label>
                     <input type="email" id="formEmail" name="email" placeholder="john@example.com" required inputmode="email" autocomplete="email" />
                   </div>
                 </div>
 
                 <div class="form-input-group">
                   <label for="formSubject" class="input-label">SUBJECT</label>
-                  <input type="text" id="formSubject" name="subject" placeholder="Software Engineering Role // Discussion" maxlength="150" />
+                  <input type="text" id="formSubject" name="subject" placeholder="Software Engineering Role / Collaboration" maxlength="150" />
                 </div>
 
                 <div class="form-input-group">
                   <label for="formMsg" class="input-label">MESSAGE</label>
-                  <textarea id="formMsg" name="message" rows="2" placeholder="Hi Parth, I'd like to discuss an opportunity regarding..." required minlength="10" maxlength="5000"></textarea>
+                  <textarea id="formMsg" name="message" rows="3" placeholder="Hi Parth, I'd like to discuss an opportunity regarding..." required minlength="10" maxlength="5000"></textarea>
                 </div>
 
-                <button type="submit" id="sendBtn" class="atelier-btn btn-solid btn-full terminal-send-btn">
-                  <span>Send Message</span>
-                  <span class="btn-arrow">&rarr;</span>
-                </button>
-
-                <div id="formStatus" class="form-alert-box" role="status" aria-live="polite"></div>
-              </form>
-            </div>
+                <div class="transmission-submit-row">
+                  <button type="submit" id="sendBtn" class="atelier-btn btn-solid btn-full terminal-send-btn">
+                    <span>Send Message</span>
+                  </button>
+                </div>
 
                 <div id="formStatus" class="form-alert-box" role="status" aria-live="polite"></div>
               </form>
@@ -2665,6 +2717,17 @@
           </div>
 
         </div>
+
+        <!-- Discreet Native Top-Layer Modal for Direct Contact Form (Space Theme) -->
+        <dialog id="spaceContactDialog" class="space-contact-dialog dispatch-space-only" closedby="any" aria-labelledby="spaceContactDialogTitle">
+          <div class="space-dialog-shell">
+            <div class="space-dialog-topbar">
+              <h1 id="spaceContactDialogTitle" class="space-dialog-heading">Send a Message</h1>
+              <button type="button" id="closeContactDialogBtn" class="space-dialog-close" aria-label="Close contact dialog">&times;</button>
+            </div>
+            <div id="spaceContactDialogBody" class="space-dialog-body"></div>
+          </div>
+        </dialog>
 
       </div>
     </section>
@@ -2717,7 +2780,7 @@
       <!-- Section B: Visual Hero Showcase with 3D Parallax Tilt & Telemetry -->
       <section class="experience-hero-stage" aria-label="Project Visual Showcase">
         <div id="experienceHeroFrame" class="experience-hero-frame">
-          <img id="modalImg" src="assets/repomentor.webp" alt="Project Architecture Preview" class="experience-hero-img" loading="lazy" width="1240" height="620" decoding="async" />
+          <img id="modalImg" src="shared/assets/repomentor.webp" alt="Project Architecture Preview" class="experience-hero-img" loading="lazy" width="1240" height="620" decoding="async" />
           <div class="experience-hero-scanline" aria-hidden="true"></div>
           <div class="experience-hero-vignette" aria-hidden="true"></div>
           
@@ -2871,7 +2934,7 @@
       <div class="footer-left">
         <span class="footer-brand">PARTH MANDORE</span>
         <p class="footer-tagline">Software Engineer &amp; Full-Stack Developer &bull; Pune, Maharashtra, India.</p>
-        <p class="footer-copy">&copy; 2026 Parth Mandore. All rights reserved. &bull; <a href="assets/textures/CREDITS.md" target="_blank" rel="noopener noreferrer" class="footer-credits-link" style="color: inherit; text-decoration: underline; opacity: 0.75;">Planetary Texture Credits (NASA &amp; JPL)</a></p>
+        <p class="footer-copy">&copy; 2026 Parth Mandore. All rights reserved. &bull; <a href="themes/space/assets/textures/CREDITS.md" target="_blank" rel="noopener noreferrer" class="footer-credits-link" style="color: inherit; text-decoration: underline; opacity: 0.75;">Planetary Texture Credits (NASA &amp; JPL)</a></p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer Navigation">
@@ -2904,10 +2967,10 @@
       <div class="cookie-banner-content">
         <div class="cookie-badge">
           <span class="cookie-badge-pip" aria-hidden="true"></span>
-          <span>PRIVACY // PREFERENCES</span>
+          <span>PRIVACY</span>
         </div>
         <p class="cookie-banner-text">
-          This portfolio uses strictly necessary local storage to remember your theme selection. Optional anonymous analytics can be enabled to measure project interest and resume views without collecting personal data.
+          Essential storage for theme preference &amp; optional analytics.
         </p>
       </div>
       <div class="cookie-banner-actions">
@@ -3001,6 +3064,11 @@
             <span class="theme-item-text">Space</span>
             <span class="theme-item-check" aria-hidden="true">&#10003;</span>
           </li>
+          <li role="option" class="theme-dropdown-item active" data-theme-val="netflix" tabindex="0">
+            <span class="theme-item-icon">&#x1F3AC;</span>
+            <span class="theme-item-text">Netflix Version</span>
+            <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+          </li>
           <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
             <span class="theme-item-icon">&#x1F319;</span>
             <span class="theme-item-text">Dark</span>
@@ -3009,11 +3077,6 @@
           <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
             <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
             <span class="theme-item-text">Light</span>
-            <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-          </li>
-          <li role="option" class="theme-dropdown-item active" data-theme-val="netflix" tabindex="0">
-            <span class="theme-item-icon">&#x1F3AC;</span>
-            <span class="theme-item-text">Netflix Version</span>
             <span class="theme-item-check" aria-hidden="true">&#10003;</span>
           </li>
         </ul>
@@ -3032,22 +3095,23 @@
   <!-- =================================================================== -->
   <!-- Three.js 3D WebGL Library -->
   <script src="vendor/three.min.js"></script>
-  <!-- Luminous Identity Scan & Stage (Phase 3 Beacon Nexus) -->
-  <script src="themes/space/galaxy-journey/luminous-identity.js?v=20261116_v71"></script>
+  <!-- Star-Formed Portrait Point Cloud Dataset & Optical Projection Stage -->
+  <script src="themes/space/galaxy-journey/parth-face-points.js"></script>
+  <script src="themes/space/galaxy-journey/luminous-identity.js"></script>
   <!-- GSAP & ScrollTrigger Animation Engine -->
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <!-- 3D Galaxy Project Specifications & Exhibition Engine -->
-  <script src="themes/space/galaxy-journey/project-data.js?v=20261107_v50"></script>
-  <script src="themes/space/galaxy-journey/galaxy-journey.js?v=20261115_v63"></script>
+  <script src="themes/space/galaxy-journey/project-data.js"></script>
+  <script src="themes/space/galaxy-journey/galaxy-journey.js"></script>
   <!-- The Constellation Atlas (Technology & Skills Section - Sector 04) -->
-  <script src="themes/space/galaxy-journey/technology-constellation.js?v=20261115_v60"></script>
+  <script src="themes/space/galaxy-journey/technology-constellation.js"></script>
   <!-- Master Journey Controller & Cinematic Scroll Spine (Phase 1) -->
-  <script src="themes/space/galaxy-journey/master-journey-controller.js?v=20261115_v60"></script>
+  <script src="themes/space/galaxy-journey/master-journey-controller.js"></script>
   <!-- GitHub View Controller -->
-  <script src="themes/github-classic.js?v=20261107_v50"></script>
+  <script src="themes/dark/js/github-classic.js"></script>
   <!-- Master Application & Space Engine -->
-  <script src="script.js?v=20261107_v50"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>

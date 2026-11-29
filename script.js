@@ -243,36 +243,37 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       if (w >= 1440 && h >= 900) return 0.38;
-      if (w >= 1025 && h <= 800) return 0.30;
+      if (w >= 1025 && h <= 800) return 0.29;
       if (w >= 1025) return 0.34;
-      if (w >= 768) return 0.24;
-      return 0.18;
+      if (w >= 901) return 0.27;
+      if (w >= 768) return 0.23;
+      return 0.16;
     }
     const INITIAL_SCALE = getResponsiveInitialScale();
-    const MAX_SCALE = 0.72;     // Disciplined maximum size after multiple consumptions
+    const MAX_SCALE = 0.56;     // Gentle maximum size after consumption
     let currentScale = INITIAL_SCALE;
     let targetScale = INITIAL_SCALE;
     let pulseScale = 1.0;
     let pulseUniformValue = 0.0;
     let hasFiredEjection = false;
     let peakObservedDestructionScale = 0;
+    let mobileDisabledHandled = false;
 
     // Configurable consumption growth model
     const CONSUMPTION_GROWTH_CONFIG = {
       getRestingScale: getResponsiveInitialScale,
-      getMaxScale: () => 0.72,
+      getMaxScale: () => 0.56,
       // Exponential saturation denominator:
-      // Rate = 7.0 produces responsive, convincing and visually obvious growth per letter:
-      // Consuming 3-5 letters expands black hole by ~30-40%, asymptoting gracefully at maxScale
-      saturationDenominator: 7.0
+      // Rate = 12.0 produces gradual, restrained growth so users can move freely
+      saturationDenominator: 12.0
     };
 
     function getMaxConsumptionScale() {
       return CONSUMPTION_GROWTH_CONFIG.getMaxScale();
     }
     function getConsumptionTargetScale() {
-      if (typeof BlackHoleLifecycle !== 'undefined' && (BlackHoleLifecycle.isDestroyed() || BlackHoleLifecycle.isDestroying())) {
-        return getResponsiveInitialScale();
+      if (typeof BlackHoleLifecycle !== 'undefined' && (BlackHoleLifecycle.isOrbitalGalaxy() || BlackHoleLifecycle.isDestroyed() || BlackHoleLifecycle.isDestroying() || BlackHoleLifecycle.isReadyToDestroy())) {
+        return getResponsiveInitialScale() * 0.62;
       }
       const init = CONSUMPTION_GROWTH_CONFIG.getRestingScale();
       const maxS = CONSUMPTION_GROWTH_CONFIG.getMaxScale();
@@ -348,25 +349,28 @@
       const h = window.innerHeight || heroHeight;
       const defaultX = Math.round(heroWidth * 0.50);
       
-      // On desktop: balanced cinematic focal placement with generous negative space, moved towards the right edge
+      // On desktop & 2-col laptops (>= 901px): balanced focal placement in open right zone
       if (w >= 1440) {
         const rightX = Math.round(heroWidth * 0.75);
         const rightY = h <= 768 ? Math.round(heroHeight * 0.44) : Math.round(heroHeight * 0.46);
         return { x: rightX, y: rightY };
       }
-      if (w >= 1025) {
-        const rightX = Math.round(heroWidth * 0.72);
+      if (w >= 901) {
+        const rightX = Math.round(heroWidth * 0.73);
         const rightY = h <= 768 ? Math.round(heroHeight * 0.44) : Math.round(heroHeight * 0.46);
         return { x: rightX, y: rightY };
       }
-      
-      // On tablet: center in generous lower visual zone below monograph & actions
+
+      const hasBanner = document.documentElement.classList.contains('has-cookie-banner');
+      const bottomSafe = hasBanner ? 170 : 128;
+
+      // On tablet (600px..900px): center in open lower space cleanly below 1-row telemetry strip
       if (w >= 600) {
-        return { x: defaultX, y: Math.round(heroHeight * 0.63) };
+        return { x: defaultX, y: Math.min(heroHeight - bottomSafe, Math.round(heroHeight * 0.71)) };
       }
-      
-      // On mobile: center in spacious open sector between actions and bottom cockpit bar
-      return { x: defaultX, y: Math.min(heroHeight - 130, Math.round(heroHeight * 0.72)) };
+
+      // On mobile (<= 599px): center cleanly in open space below compact 1-row telemetry strip & above bottom bar
+      return { x: defaultX, y: Math.min(heroHeight - bottomSafe, Math.round(heroHeight * 0.74)) };
     }
 
     // Safe boundaries: allows the black hole to move across the full intended hero area,
@@ -1493,10 +1497,12 @@
           if (tapCount >= TAP_THRESHOLD) {
             tapCount = 0;
             tapResetTimer = null;
-            if (typeof GravitationalEngine !== 'undefined' && GravitationalEngine.triggerCollapseAndDestruction) {
-              GravitationalEngine.triggerCollapseAndDestruction();
-            } else {
-              triggerDestructionSequence();
+            if (!BlackHoleLifecycle.isOrbitalGalaxy() && !BlackHoleLifecycle.isDestroyed()) {
+              if (typeof GravitationalEngine !== 'undefined' && GravitationalEngine.triggerCollapseAndDestruction) {
+                GravitationalEngine.triggerCollapseAndDestruction();
+              } else {
+                triggerDestructionSequence();
+              }
             }
           } else {
             tapResetTimer = setTimeout(() => {
@@ -1671,6 +1677,36 @@
 
       // Check hero confinement on each animation tick
       const isSpace = document.documentElement.getAttribute('data-theme') === 'space';
+      const bhContElMobileCheck = document.getElementById('blackHoleContainer');
+      if (window.innerWidth <= 960) {
+        if (canvas) {
+          canvas.style.opacity = '0';
+          canvas.style.visibility = 'hidden';
+          canvas.style.pointerEvents = 'none';
+        }
+        if (bhContElMobileCheck) {
+          bhContElMobileCheck.style.display = 'none';
+          bhContElMobileCheck.style.pointerEvents = 'none';
+        }
+        if (renderer) renderer.clear();
+        if (!mobileDisabledHandled) {
+          mobileDisabledHandled = true;
+          if (typeof GravitationalEngine !== 'undefined' && GravitationalEngine.restoreAll) {
+            try { GravitationalEngine.restoreAll(); } catch (e) {}
+          }
+        }
+        return;
+      } else if (mobileDisabledHandled) {
+        mobileDisabledHandled = false;
+        if (canvas) {
+          canvas.style.visibility = '';
+        }
+        if (bhContElMobileCheck) {
+          bhContElMobileCheck.style.display = '';
+          bhContElMobileCheck.style.pointerEvents = '';
+        }
+      }
+
       const inHero = isSpace ? true : checkHeroConfinement();
       updateHeroConfinementState(inHero);
 
@@ -1799,32 +1835,25 @@
         const rawRecess = Math.max(0.0, Math.min(1.0, journeyRecession));
         let recedeScale = 1.0;
 
-        // 3-Stage Cinematic Physical Motion (Pure Zoom Out -> Angle Turn -> Zoom In / Solar Arrival)
-        if (rawRecess <= 0.25) {
-          // Act 1 (0.00 <= p <= 0.25): Pure Zoom Out — Camera retreats straight back along depth axis
-          // NO artificial sideways drift; the black hole stays anchored at hero X/Y while shrinking with distance
-          const uZoom = rawRecess / 0.25;
+        // 3-Stage Cinematic Physical Motion (BH fully removed at p = 0.20 per user specification)
+        if (rawRecess <= 0.20) {
+          // Act 1 (0.00 <= p <= 0.20): Pure Zoom Out — Camera retreats straight back along depth axis
+          // Black hole shrinks into depth and vanishes fully at p = 0.20
+          const uZoom = rawRecess / 0.20;
           const easeZoom = uZoom * uZoom * (3.0 - 2.0 * uZoom);
           blackHoleRoot.position.x = ndcX * vHalfWidth;
           blackHoleRoot.position.y = ndcY * vHalfHeight;
           blackHoleRoot.position.z = -2.0 - (18.0 * easeZoom);
-          recedeScale = 1.0 - 0.55 * easeZoom;
-        } else if (rawRecess <= 0.55) {
-          // Act 2 (0.25 < p <= 0.55): Camera Angle Turn — Camera yaws right toward the Sun
-          // Black hole naturally sweeps left across field of view and recedes into deep space
-          const uTurn = (rawRecess - 0.25) / 0.30;
-          const easeTurn = uTurn * uTurn * (3.0 - 2.0 * uTurn);
-          blackHoleRoot.position.x = (ndcX * vHalfWidth) - (28.0 * easeTurn);
-          blackHoleRoot.position.y = (ndcY * vHalfHeight) + (8.0 * easeTurn);
-          blackHoleRoot.position.z = -20.0 - (18.0 * easeTurn);
-          recedeScale = 0.45 * (1.0 - 0.96 * easeTurn);
+          recedeScale = (1.0 - 0.50 * easeZoom) * (1.0 - Math.pow(uZoom, 3.5));
+          blackHoleRoot.visible = (recedeScale > 0.005);
         } else {
-          // Act 3 (0.55 < p <= 1.00): Camera zooms forward into Solar System; BH rests as distant 4px orange speck
-          const uApp = Math.min(1.0, (rawRecess - 0.55) / 0.45);
-          blackHoleRoot.position.x = (ndcX * vHalfWidth) - 28.0 - (8.0 * uApp);
-          blackHoleRoot.position.y = (ndcY * vHalfHeight) + 8.0 + (3.0 * uApp);
-          blackHoleRoot.position.z = -38.0;
-          recedeScale = 0.018;
+          // p > 0.20: Camera yawing (0.21 - 0.28) and Solar System emergence (0.29+)
+          // Black hole is FULLY removed from scene
+          blackHoleRoot.position.x = -9999;
+          blackHoleRoot.position.y = -9999;
+          blackHoleRoot.position.z = -100.0;
+          recedeScale = 0.0;
+          blackHoleRoot.visible = false;
         }
 
         // Constrained Orientation Model:
@@ -1994,78 +2023,43 @@
         // STAGE 4: Settled State (2.65s - 3.45s) -> Returns to resting scale, stable and draggable
         // ══════════════════════════════════════════════════════════════════
 
-        // ── 5-STAGE DETERMINISTIC CINEMATIC DESTRUCTION SEQUENCE (PHASE 3) ──
-        // STAGE A: CHARGING (0.00s to 0.80s)
-        // - Accretion disk accelerates and brightens
-        // - Event horizon expands toward intermediate scale (~0.32)
-        // - Gravitational distortion & lensing halo intensify
-        if (destructionTimer < 0.80) {
+        // ── SINGLE-SHOT COLLAPSE & ORBITAL REVOLVE SEQUENCE ──
+        // Stage A (0.00s - 0.55s): Compact inward collapse (shrinks small once, zero rebound)
+        // Stage B (0.55s - 1.35s): Ejection release (releases all consumed elements to revolve in orbits)
+        // Stage C (1.35s - 1.85s): Settle cleanly into quiet small core with orbiting elements
+        if (destructionTimer < 0.55) {
           if (!BlackHoleLifecycle.is('DESTROYING')) {
             BlackHoleLifecycle.setState('DESTROYING', 'STAGE_A_CHARGING');
           } else {
             BlackHoleLifecycle.setSubStage('STAGE_A_CHARGING');
           }
-          const tA = destructionTimer / 0.80; // 0.0 -> 1.0
+          const tA = destructionTimer / 0.55; // 0.0 -> 1.0
+          const easeCollapse = 1.0 - Math.pow(1.0 - tA, 2.2);
+          const startScale = peakObservedDestructionScale > 0 ? peakObservedDestructionScale : INITIAL_SCALE;
+          const minCoreScale = Math.max(0.11, INITIAL_SCALE * 0.45);
 
-          // Disk rotation and brightness ramp
-          const diskSpeedMult = 1.0 + 1.8 * tA;
-          if (diskMaterial) {
-            diskMaterial.uniforms.uTime.value = elapsed * diskSpeedMult;
-            diskMaterial.uniforms.uAccretionSpeed.value = diskSpeedMult;
-            diskMaterial.uniforms.uTemperature.value = tA * 0.15;
-            diskMaterial.uniforms.uDopplerBoost.value = 0.45 + 0.18 * tA;
-          }
-
-          // Horizon growth from resting scale to intermediate scale (~0.38)
-          const chargeScale = INITIAL_SCALE + (0.38 - INITIAL_SCALE) * (tA * tA);
-          currentScale = chargeScale;
-          targetScale = chargeScale;
-
-          pulseScale = 1.0 + 0.04 * Math.sin(destructionTimer * 20.0);
-          pulseUniformValue = 1.0 + 1.8 * tA;
-
-          if (haloMaterial) {
-            haloMaterial.uniforms.uLensingStrength.value = 1.0 + 0.45 * tA;
-            haloMaterial.uniforms.uDopplerBoost.value = 0.45 + 0.15 * tA;
-          }
-
-        // ── STAGE B: PEAK (0.80s to 1.60s) ──
-        // - Black hole reaches largest intended scale (~0.54, >2.07x resting size!)
-        // - Accretion disk incandescent peak; event horizon remains crisp and visually coherent
-        // - Luminous core flash; user clearly sees dramatic growth
-        } else if (destructionTimer < 1.60) {
-          BlackHoleLifecycle.setSubStage('STAGE_B_PEAK');
-          const tB = (destructionTimer - 0.80) / 0.80; // 0.0 -> 1.0
-
-          const peakEase = Math.sin(tB * Math.PI * 0.5);
-          currentScale = 0.38 + (0.54 - 0.38) * peakEase;
+          currentScale = startScale + (minCoreScale - startScale) * easeCollapse;
           targetScale = currentScale;
+          pulseScale = 1.0;
+          pulseUniformValue = 0.8 + 1.4 * tA;
 
-          const diskSpeedMult = 2.8 + 1.2 * tB;
+          const diskSpeedMult = 1.0 + 1.6 * tA;
           if (diskMaterial) {
             diskMaterial.uniforms.uTime.value = elapsed * diskSpeedMult;
             diskMaterial.uniforms.uAccretionSpeed.value = diskSpeedMult;
-            diskMaterial.uniforms.uTemperature.value = 0.15 + 0.65 * tB;
-            diskMaterial.uniforms.uDopplerBoost.value = 0.60 + 0.35 * tB;
+            diskMaterial.uniforms.uTemperature.value = 0.25 * tA;
+            diskMaterial.uniforms.uDopplerBoost.value = 0.45 + 0.15 * tA;
           }
-
-          pulseUniformValue = 2.8 + 2.0 * tB * (0.90 + 0.10 * Math.sin(destructionTimer * 30.0));
-          pulseScale = 1.0 + 0.05 * Math.sin(tB * Math.PI * 3.0);
-
           if (haloMaterial) {
-            haloMaterial.uniforms.uLensingStrength.value = 1.45 + 0.75 * tB;
-            haloMaterial.uniforms.uDopplerBoost.value = 0.60 + 0.35 * tB;
+            haloMaterial.uniforms.uLensingStrength.value = 1.0 + 0.35 * tA;
+            haloMaterial.uniforms.uDopplerBoost.value = 0.45 + 0.12 * tA;
           }
 
-        // ── STAGE C: RELEASE (1.60s to 2.50s) ──
-        // - Consumed characters are released outward from black hole origin
-        // - Trajectories fan multi-directionally across all 4 quadrants (top, bottom, left, right)
-        // - Controlled luminous flash & expanding shockwave pulse
-        } else if (destructionTimer < 2.50) {
+        } else if (destructionTimer < 1.35) {
           BlackHoleLifecycle.setSubStage('STAGE_C_RELEASE');
-          const tC = (destructionTimer - 1.60) / 0.90; // 0.0 -> 1.0
+          const tB = (destructionTimer - 0.55) / 0.80; // 0.0 -> 1.0
 
-          // Fire hero ejection once at exact moment of release (t = 1.60s)
+          // Fire hero ejection ONCE at t = 0.55s so all elements revolve around the small core
           if (!hasFiredEjection) {
             hasFiredEjection = true;
             if (typeof GravitationalEngine !== 'undefined' && GravitationalEngine.triggerHeroEjection) {
@@ -2077,91 +2071,48 @@
             }
           }
 
-          // Smooth contraction from peak (~0.54) toward intermediate scale (~0.36)
-          currentScale = 0.54 - (0.54 - 0.36) * Math.pow(tC, 1.4);
+          const minCoreScale = Math.max(0.11, INITIAL_SCALE * 0.45);
+          const settledSmallScale = Math.max(0.14, INITIAL_SCALE * 0.62);
+          const settleEase = tB * (2.0 - tB);
+          currentScale = minCoreScale + (settledSmallScale - minCoreScale) * settleEase;
           targetScale = currentScale;
+          pulseScale = 1.0;
+          pulseUniformValue = Math.max(0.15, 2.2 * (1.0 - tB));
 
           if (diskMaterial) {
-            diskMaterial.uniforms.uTime.value = elapsed * 3.5;
-            diskMaterial.uniforms.uAccretionSpeed.value = Math.max(1.4, 3.5 - 1.8 * tC);
-            diskMaterial.uniforms.uCompression.value = 1.0 - 0.18 * Math.sin(tC * Math.PI);
-            diskMaterial.uniforms.uTemperature.value = Math.max(0.0, 0.80 * (1.0 - tC * 0.9));
+            diskMaterial.uniforms.uTime.value = elapsed * Math.max(1.2, 2.6 - 1.2 * tB);
+            diskMaterial.uniforms.uAccretionSpeed.value = Math.max(1.2, 2.6 - 1.2 * tB);
+            diskMaterial.uniforms.uCompression.value = 1.0;
+            diskMaterial.uniforms.uTemperature.value = Math.max(0.0, 0.35 * (1.0 - tB));
           }
 
-          // Controlled luminous flash & expanding shockwave
-          const flashAlpha = Math.max(0.0, 0.70 * (1.0 - tC * 1.6));
+          const flashAlpha = Math.max(0.0, 0.50 * (1.0 - tB * 1.8));
           if (flashMaterial) {
             flashMaterial.uniforms.uAlpha.value = flashAlpha;
             flashMaterial.uniforms.uTime.value = elapsed;
           }
-          const shockRadius = 1.5 + 5.5 * Math.sin(tC * Math.PI * 0.5);
-          const shockAlpha = Math.max(0.0, 0.60 * (1.0 - tC));
+          const shockRadius = 1.4 + 4.8 * Math.sin(tB * Math.PI * 0.5);
+          const shockAlpha = Math.max(0.0, 0.50 * (1.0 - tB));
           if (shockwaveMaterial) {
             shockwaveMaterial.uniforms.uRadius.value = shockRadius;
             shockwaveMaterial.uniforms.uAlpha.value = shockAlpha;
           }
+          if (jetSpineMaterial) jetSpineMaterial.uniforms.uAlpha.value = 0.0;
+          if (jetSheathMaterial) jetSheathMaterial.uniforms.uAlpha.value = 0.0;
 
-          // Narrow soft relativistic jet
-          if (jetGroup && diskMesh) {
-            jetGroup.rotation.x = diskMesh.rotation.x - Math.PI * 0.5;
-            jetGroup.rotation.y = diskMesh.rotation.y;
-            jetGroup.rotation.z = diskMesh.rotation.z;
-          }
-          const jetAlpha = Math.max(0.0, 0.35 * (1.0 - tC * 1.3));
-          if (jetSpineMaterial) {
-            jetSpineMaterial.uniforms.uAlpha.value = jetAlpha;
-            jetSpineMaterial.uniforms.uProgress.value = Math.min(1.0, tC * 2.0);
-          }
-          if (jetSheathMaterial) {
-            jetSheathMaterial.uniforms.uAlpha.value = jetAlpha * 0.65;
-            jetSheathMaterial.uniforms.uProgress.value = Math.min(1.0, tC * 2.0);
-          }
-
-          pulseScale = 1.06 - 0.06 * tC;
-          pulseUniformValue = Math.max(0.2, 3.0 * (1.0 - tC));
-
-        // ── STAGE D: ORBITAL SETTLING (2.50s to 3.60s) ──
-        // - Characters settle into continuous distance-based Keplerian orbits
-        // - Inner trajectories faster, outer trajectories slower; layered natural field
-        // - Core smoothly contracts toward resting scale
-        } else if (destructionTimer < 3.60) {
-          BlackHoleLifecycle.setSubStage('STAGE_D_ORBITAL_SETTLING');
-          const tD = (destructionTimer - 2.50) / 1.10; // 0.0 -> 1.0
+        } else if (destructionTimer < 1.85) {
+          BlackHoleLifecycle.setSubStage('STAGE_E_SETTLE');
+          const settledSmallScale = Math.max(0.14, INITIAL_SCALE * 0.62);
 
           if (shockwaveMaterial) shockwaveMaterial.uniforms.uAlpha.value = 0.0;
           if (flashMaterial) flashMaterial.uniforms.uAlpha.value = 0.0;
           if (jetSpineMaterial) jetSpineMaterial.uniforms.uAlpha.value = 0.0;
           if (jetSheathMaterial) jetSheathMaterial.uniforms.uAlpha.value = 0.0;
 
-          // Smooth contraction from 0.36 to near resting scale
-          currentScale = 0.36 - (0.36 - (INITIAL_SCALE + 0.01)) * (tD * (2.0 - tD));
-          targetScale = currentScale;
-
-          if (diskMaterial) {
-            const diskSpeedMult = 1.7 - 0.5 * tD;
-            diskMaterial.uniforms.uTime.value = elapsed * diskSpeedMult;
-            diskMaterial.uniforms.uAccretionSpeed.value = diskSpeedMult;
-            diskMaterial.uniforms.uTemperature.value = 0.0;
-            diskMaterial.uniforms.uCompression.value = 1.0;
-            diskMaterial.uniforms.uDopplerBoost.value = 0.45;
-          }
-          if (haloMaterial) {
-            haloMaterial.uniforms.uLensingStrength.value = 1.0 + 0.20 * (1.0 - tD);
-            haloMaterial.uniforms.uDopplerBoost.value = 0.45;
-          }
+          currentScale = settledSmallScale;
+          targetScale = settledSmallScale;
           pulseScale = 1.0;
-          pulseUniformValue = 0.2 * (1.0 - tD);
-
-        // ── STAGE E: SETTLE (3.60s to 4.50s) ──
-        // - Black hole reaches exact resting scale (0.22)
-        // - Accretion disk and singularity stabilize
-        // - Characters continue orbiting smoothly; UI is settled, readable, and draggable
-        } else if (destructionTimer < 4.50) {
-          BlackHoleLifecycle.setSubStage('STAGE_E_SETTLE');
-          const tE = (destructionTimer - 3.60) / 0.90; // 0.0 -> 1.0
-
-          currentScale = (INITIAL_SCALE + 0.01) - 0.01 * tE;
-          targetScale = getResponsiveInitialScale();
+          pulseUniformValue = 0.0;
 
           if (diskMaterial) {
             diskMaterial.uniforms.uAccretionSpeed.value = 1.0;
@@ -2173,16 +2124,15 @@
             haloMaterial.uniforms.uLensingStrength.value = 1.0;
             haloMaterial.uniforms.uDopplerBoost.value = 0.45;
           }
-          pulseScale = 1.0;
-          pulseUniformValue = 0.0;
 
-        // ── SEQUENCE COMPLETE: STABILIZED & RE-INTERACTIVE (4.50s+) ──
         } else {
+          const settledSmallScale = Math.max(0.14, INITIAL_SCALE * 0.62);
           destructionTimer = 0.0;
           destructionStartTime = 0;
           currentDestructionGenId = 0;
           onDestructionReleaseCallback = null;
           hasFiredEjection = false;
+          peakObservedDestructionScale = 0;
 
           if (shockwaveMaterial) shockwaveMaterial.uniforms.uAlpha.value = 0.0;
           if (flashMaterial) flashMaterial.uniforms.uAlpha.value = 0.0;
@@ -2205,8 +2155,8 @@
             horizonMesh.scale.set(1.0, 1.0, 1.0);
           }
 
-          targetScale = getResponsiveInitialScale();
-          currentScale = targetScale;
+          targetScale = settledSmallScale;
+          currentScale = settledSmallScale;
           pulseScale = 1.0;
           pulseUniformValue = 0.0;
 
@@ -2214,10 +2164,8 @@
 
           BlackHoleLifecycle.setState('ORBITAL_GALAXY', 'ACTIVE');
 
-          if (typeof GravitationalEngine !== 'undefined') {
-            if (GravitationalEngine.updateTelemetryBadge) {
-              GravitationalEngine.updateTelemetryBadge();
-            }
+          if (typeof GravitationalEngine !== 'undefined' && GravitationalEngine.updateTelemetryBadge) {
+            GravitationalEngine.updateTelemetryBadge();
           }
         }
         /* LEGACY 7-STAGE DESTRUCTION SEQUENCE REMOVED
@@ -2712,7 +2660,7 @@
     }
 
     function triggerDestructionSequence(onRelease, passedGenId) {
-      if (BlackHoleLifecycle.isDestroying() || BlackHoleLifecycle.isQuasarBurst() || BlackHoleLifecycle.isReconstituting() || BlackHoleLifecycle.isRebuilding()) return;
+      if (BlackHoleLifecycle.isOrbitalGalaxy() || BlackHoleLifecycle.isDestroyed() || BlackHoleLifecycle.isDestroying() || BlackHoleLifecycle.isReadyToDestroy() || BlackHoleLifecycle.isQuasarBurst() || BlackHoleLifecycle.isReconstituting() || BlackHoleLifecycle.isRebuilding()) return;
       if (destructionTimer > 0.0 && onDestructionReleaseCallback !== null) return;
 
       // Lock current hero coordinates as the authoritative anchor for destruction and recreation
@@ -2919,6 +2867,9 @@
         homeFlightProgress = Math.max(0.0, Math.min(1.0, p));
       },
       getBlackHoleState: function () {
+        if (window.innerWidth <= 960) {
+          return { x: 0, y: 0, heroRelX: 0, heroRelY: 0, scale: 0, radius: 0, visible: false };
+        }
         let sx = currentScreenX;
         let sy = currentScreenY;
         let effScale = currentScale;
@@ -2939,16 +2890,12 @@
           }
           const rawRecess = Math.max(0.0, Math.min(1.0, journeyRecession));
           let recedeScale = 1.0;
-          if (rawRecess <= 0.25) {
-            const uZoom = rawRecess / 0.25;
+          if (rawRecess <= 0.20) {
+            const uZoom = rawRecess / 0.20;
             const easeZoom = uZoom * uZoom * (3.0 - 2.0 * uZoom);
-            recedeScale = 1.0 - 0.55 * easeZoom;
-          } else if (rawRecess <= 0.55) {
-            const uTurn = (rawRecess - 0.25) / 0.30;
-            const easeTurn = uTurn * uTurn * (3.0 - 2.0 * uTurn);
-            recedeScale = 0.45 * (1.0 - 0.96 * easeTurn);
+            recedeScale = (1.0 - 0.50 * easeZoom) * (1.0 - Math.pow(uZoom, 3.5));
           } else {
-            recedeScale = 0.018;
+            recedeScale = 0.0;
           }
           effScale = currentScale * recedeScale;
         }
@@ -3121,7 +3068,7 @@
     function samplePhotograph() {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.src = photoEl.currentSrc || photoEl.src || 'assets/parth.jpg';
+      img.src = photoEl.currentSrc || photoEl.src || 'shared/assets/parth.jpg';
 
       const doSample = () => {
         try {
@@ -3934,9 +3881,11 @@
       const now = performance.now();
       const isNearNavbar = (effOriginY < boundTop + 50);
 
+      const focusAngle = (originX > heroRect.left + heroRect.width * 0.52) ? 0.0 : Math.PI;
+      const semiMajorMax = Math.max(420, Math.min(610, heroRect.width * 0.44));
+
       if (topLevelEntries.length > 0) {
-        // CASE A: The black hole has consumed actual content (letters, words, boxes, badges, buttons)
-        // Eject ALL consumed content far outward across the entire front-page screen!
+        // CASE A: Eject consumed content into wide sweeping Keplerian elliptical orbits across the entire hero
         const count = topLevelEntries.length;
 
         for (let i = 0; i < count; i++) {
@@ -3945,35 +3894,30 @@
 
           let releaseAngle;
           if (isNearNavbar) {
-            // Fan across the wide downward arc covering the hero area [0.14 * PI, 0.86 * PI]
             const minAngle = 0.14 * Math.PI;
             const maxAngle = 0.86 * Math.PI;
             const baseAngle = minAngle + (i / Math.max(1, count - 1)) * (maxAngle - minAngle);
             const jitter = (((i * 31) % 19) / 19.0 - 0.5) * 0.12;
             releaseAngle = Math.max(minAngle, Math.min(maxAngle, baseAngle + jitter));
           } else {
-            // Multi-directional distribution across 360 degrees in all 4 quadrants
-            const baseAngle = (i * (2.0 * Math.PI / count));
-            const jitter = (((i * 31) % 19) / 19.0 - 0.5) * 0.45;
-            releaseAngle = (baseAngle + jitter + Math.PI * 2) % (Math.PI * 2);
+            const goldenAngle = i * 2.399963229728653;
+            const jitter = (((i * 31) % 19) / 19.0 - 0.5) * 0.28;
+            releaseAngle = (goldenAngle + jitter) % (Math.PI * 2);
           }
 
-          // Dynamic per-particle perspective tilt & wide screen boundary calculation
-          const particleKMinor = 0.54 + ((i * 19) % 7) * 0.045; // 0.54 to 0.81 varied perspective depth
-          const maxAvailDist = getMaxDistanceToBoundaries(originX, effOriginY, releaseAngle, particleKMinor);
-          const minHeroRadius = 180;
-          const maxHeroRadius = Math.max(minHeroRadius + 90, maxAvailDist * 0.92);
+          const particleKMinor = 0.44 + ((i * 19) % 6) * 0.025; // 0.44 to 0.565 clean vertical fit
+          const orbitEcc = 0.36 + (i % 4) * 0.03; // 0.36 to 0.45 wide throw across open screen space
+          const minHeroRadius = 215;
+          const maxHeroRadius = semiMajorMax;
 
-          // Varied radial tiers covering the entire hero screen (inner, mid, outer, far-outer)
-          const tierProgress = (i % 7) / 6.0; // 7 spatial tiers
+          const tierProgress = (i % 7) / 6.0;
           const tierJitter = (((i * 47) % 29) / 29.0 - 0.5) * 0.14;
-          const spreadFraction = Math.max(0.06, Math.min(0.96, tierProgress + tierJitter));
+          const spreadFraction = Math.max(0.06, Math.min(0.98, tierProgress + tierJitter));
           const targetRadius = minHeroRadius + spreadFraction * (maxHeroRadius - minHeroRadius);
 
           // ONE CONSISTENT ORBITAL DIRECTION: 1.0 (Counter-Clockwise matching accretion disk)
-          // Distance-based Keplerian velocity (closer = faster, distant = slower)
-          const keplerOmega = (44.0 / Math.pow(targetRadius, 0.72)) * (0.92 + ((i * 17) % 5) * 0.04);
-          const ejectDuration = 0.85 + ((i * 13) % 7) * 0.07;
+          const keplerOmega = (46.0 / Math.pow(targetRadius, 0.72)) * (0.92 + ((i * 17) % 5) * 0.04);
+          const ejectDuration = 0.55 + ((i * 13) % 7) * 0.045;
 
           let el;
           let charHalfW = 9;
@@ -4037,6 +3981,8 @@
             charWidth: charHalfW * 2,
             charHeight: charHalfH * 2,
             kMinor: particleKMinor,
+            orbitEcc: orbitEcc,
+            focusAngle: focusAngle,
             phase: 'EJECTING',
             startTime: now,
             ejectDuration: ejectDuration,
@@ -4072,15 +4018,15 @@
             releaseAngle = (baseAngle + jitter + Math.PI * 2) % (Math.PI * 2);
           }
 
-          const particleKMinor = 0.55 + (i % 5) * 0.05;
-          const maxAvailDist = getMaxDistanceToBoundaries(originX, effOriginY, releaseAngle, particleKMinor);
-          const minHeroRadius = 160;
-          const maxHeroRadius = Math.max(minHeroRadius + 80, maxAvailDist * 0.90);
+          const particleKMinor = 0.45 + (i % 5) * 0.025;
+          const orbitEcc = 0.36 + (i % 3) * 0.035;
+          const minHeroRadius = 215;
+          const maxHeroRadius = semiMajorMax;
 
           const tierProgress = (i % 5) / 4.0;
           const targetRadius = minHeroRadius + tierProgress * (maxHeroRadius - minHeroRadius);
-          const keplerOmega = (44.0 / Math.pow(targetRadius, 0.72));
-          const ejectDuration = 0.85 + (i % 4) * 0.08;
+          const keplerOmega = (46.0 / Math.pow(targetRadius, 0.72));
+          const ejectDuration = 0.55 + (i % 4) * 0.05;
 
           const el = document.createElement('span');
           el.className = 'gravity-flying-char gravity-debris-spark';
@@ -4107,6 +4053,8 @@
             charWidth: 16,
             charHeight: 16,
             kMinor: particleKMinor,
+            orbitEcc: orbitEcc,
+            focusAngle: focusAngle,
             phase: 'EJECTING',
             startTime: now,
             ejectDuration: ejectDuration,
@@ -4133,13 +4081,15 @@
     let activeSectionSelector = null;
     let sectionAutoDeactivateTimer = null;
     let engineAnimId = null;
+    let lastGlobalCharCapture = 0;
+    let lastGlobalBoxCapture = 0;
 
     // HUD Badge elements
     let telemetryBadge = null;
     let telemetryCountEl = null;
 
-    // Influence zones in screen pixels (matching physical Three.js visual dimensions)
-    const BASE_INFLUENCE_RADIUS = 420; // Generous gravitational well (~4.2x event horizon radius)
+    // Influence zones in screen pixels (invisible local gravitational well around black hole)
+    const BASE_INFLUENCE_RADIUS = 390;
     const BASE_HORIZON_RADIUS = 95;    // Event horizon perimeter in screen pixels
     const BASE_SINGULARITY_RADIUS = 28;// Deep singularity collapse
 
@@ -4581,9 +4531,9 @@
         addTarget(el, 'char');
       });
 
-      // 2. Register eligible rectangular boxes, cards, and buttons in active hero section (Entire front page eatable except navbar, tracer, and cockpit bottom bar)
+      // 2. Register discrete small visual cards & buttons (never swallow full multi-item rows or whole text lines)
       const boxElements = document.querySelectorAll(
-        '#hero .orbital-tech-badge, #hero .atelier-btn, #hero .ar-bracket, #hero .spatial-scroll-indicator, #hero #arFrame, #hero #arPortraitTerminal, #hero .space-commander-terminal, #hero .orbital-tracks-svg, #hero .ar-hud-telemetry, #hero .ar-identity-badge, #hero .space-meta-tag, #hero .meta-tag, #hero .space-hero-role-title, #hero .hero-footer-meta .meta-group, #hero .hero-footer-meta .meta-separator, #hero .cockpit-instrument-card, #hero .space-cockpit-instruments-deck, #hero .scroll-indicator-wrap, #hero .space-meta-badge, #hero .hero-actions'
+        '#hero .orbital-tech-badge, #hero .atelier-btn, #hero .ar-bracket, #hero .spatial-scroll-indicator, #hero #arFrame, #hero #arPortraitTerminal, #hero .space-commander-terminal, #hero .ar-hud-telemetry, #hero .ar-identity-badge, #hero .cockpit-instrument-card'
       );
       boxElements.forEach(el => {
         if (isProtectedElement(el)) return;
@@ -4724,8 +4674,8 @@
       const relX0 = charCenterX - bhX;
       const relY0 = charCenterY - bhY;
 
-      // Target capture radius in accretion disk zone (smoothly distributed between 120px and 220px)
-      const captureRadius = Math.max(120, effHorizon * (2.2 + 0.8 * ((item.targetId * 19) % 10) / 10.0));
+      // Target capture radius right around luminous accretion disk (84px–165px scaled)
+      const captureRadius = Math.max(84, Math.min(165, effHorizon * (2.9 + 0.85 * ((item.targetId * 19) % 10) / 10.0)));
       const entryAngle = Math.atan2(relY0, relX0);
 
       item.startRelX = relX0;
@@ -4734,13 +4684,17 @@
       item.captureRadius = captureRadius;
       item.entryAngle = entryAngle;
 
-      // Stage 1: ATTRACTION phase parameters (0.85s to 1.35s smooth glide toward accretion orbit)
+      // Clear any outer field lean transform before smooth capture
+      item.element.style.transform = '';
+
+      // Stage 1: ATTRACTION phase parameters (0.42s to 0.85s brisk peel into accretion orbit)
       item.attractStartTime = performance.now();
-      item.attractDuration = 0.85 + Math.min(0.65, (item.startRadius / 800) * 0.45) + ((item.targetId * 13) % 4) * 0.08;
+      item.attractDuration = 0.42 + Math.min(0.36, (item.startRadius / 520) * 0.30) + ((item.targetId * 13) % 4) * 0.04;
       item.state = 'ATTRACTING';
     }
 
     function update(bhX, bhY, currentScale = 1.0) {
+      if (window.innerWidth <= 960) return;
       if (!isInitialized || targets.length === 0) return;
 
       const inHero = typeof SpaceBlackHoleHero3D !== 'undefined' && SpaceBlackHoleHero3D.isHeroActive ? SpaceBlackHoleHero3D.isHeroActive() : true;
@@ -4868,11 +4822,12 @@
             p.currentRadius = p.targetRadius + drift;
           }
 
-          // Elliptical perspective orbit matching 3D inclination angle of black hole accretion disk
-          // Synchronously tracks live (bhX, bhY) and scales naturally with black hole distance
-          const kMinor = p.kMinor || 0.62;
-          const scaleRatio = Math.max(0.25, Math.min(1.8, (scale / 0.34)));
-          const effRadius = p.currentRadius * scaleRatio;
+          // Keplerian elliptical orbit with focus at the Black Hole (throws wide across the hero)
+          const kMinor = p.kMinor || 0.52;
+          const ecc = p.orbitEcc || 0.0;
+          const focusAng = p.focusAngle || 0.0;
+          const keplerFactor = ecc > 0 ? (1.0 - ecc * ecc) / (1.0 + ecc * Math.cos(p.currentAngle - focusAng)) : 1.0;
+          const effRadius = p.currentRadius * keplerFactor;
           const x = bhX + Math.cos(p.currentAngle) * effRadius;
           const y = bhY + Math.sin(p.currentAngle) * (effRadius * kMinor);
 
@@ -4893,10 +4848,10 @@
           }
 
           const baseOpacity = isFront ? 0.95 : 0.62;
-          const scale = isFront ? 1.02 : 0.88;
+          const depthScale = isFront ? 1.02 : 0.88;
 
           if (p.el) {
-            p.el.style.transform = `translate3d(${renderX.toFixed(1)}px, ${renderY.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+            p.el.style.transform = `translate3d(${renderX.toFixed(1)}px, ${renderY.toFixed(1)}px, 0) scale(${depthScale.toFixed(2)})`;
             p.el.style.opacity = baseOpacity.toFixed(2);
           }
         }
@@ -4904,12 +4859,12 @@
 
       const allowedCaptures = new Set();
       const isFieldActive = BlackHoleLifecycle.is('CONSUMING') || BlackHoleLifecycle.isReadyToDestroy() || BlackHoleLifecycle.isDestroying();
-      const canCaptureNew = canCaptureInCurrentContext && (isFieldActive || BlackHoleLifecycle.isInteracting()) && restoringBatch.length === 0 && ejectingBatch.length === 0 && rebirthingBatch.length === 0;
+      const canCaptureNew = !BlackHoleLifecycle.isOrbitalGalaxy() && !BlackHoleLifecycle.isDestroyed() && canCaptureInCurrentContext && (isFieldActive || BlackHoleLifecycle.isInteracting()) && restoringBatch.length === 0 && ejectingBatch.length === 0 && rebirthingBatch.length === 0;
 
       if (canCaptureNew) {
-        // Gravitational capture radius: strictly respects physical proximity to black hole
-        // Only content that enters the effective capture region begins responding
-        const maxPullDist = Math.max(160, effHorizon * 7.5);
+        // Invisible local gravitational field: pulls nearby characters cleanly across open space before contact
+        const maxPullDist = Math.max(145, Math.min(220, effHorizon * 5.25));
+        const outerFieldDist = maxPullDist + 38;
         const blockMinDist = new Map();
         const blockCandidate = new Map();
 
@@ -4940,17 +4895,37 @@
               blockMinDist.set(parent, d);
               blockCandidate.set(parent, item);
             }
+          } else if (d <= outerFieldDist && d > 1) {
+            // Subtle outer gravitational tidal tug as nearby letters approach the event field
+            const tugRatio = (outerFieldDist - d) / (outerFieldDist - maxPullDist);
+            const pullPx = Math.pow(tugRatio, 1.35) * 6.5;
+            const tx = ((bhX - bx) / d) * pullPx;
+            const ty = ((bhY - by) / d) * pullPx;
+            item.element.style.display = item.element.style.display || 'inline-block';
+            item.element.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+            item._hasFieldTug = true;
+          } else if (item._hasFieldTug) {
+            item.element.style.transform = '';
+            item._hasFieldTug = false;
           }
         }
 
-        // Staggered organic release: closest letters peel away first
+        // Staggered organic peel from each nearby block inside the field (closest letters revolve first)
         blockCandidate.forEach((candidate, parent) => {
           const lastCapture = parent._lastCaptureTimestamp || 0;
-          if (now - lastCapture >= 42) {
+          if (now - lastCapture >= 54) {
             allowedCaptures.add(candidate);
             parent._lastCaptureTimestamp = now;
           }
         });
+      } else {
+        for (let i = 0; i < targets.length; i++) {
+          const tItem = targets[i];
+          if (tItem._hasFieldTug && tItem.element) {
+            tItem.element.style.transform = '';
+            tItem._hasFieldTug = false;
+          }
+        }
       }
 
       for (let i = 0; i < targets.length; i++) {
@@ -4980,14 +4955,21 @@
             Math.hypot(bhX - r.right, bhY - r.bottom)
           );
 
-          const cardInfluence = Math.max(160, effHorizon * 7.0);
+          const cardInfluence = Math.max(115, Math.min(175, effHorizon * 4.25));
+          const centerX = r.left + r.width * 0.5;
+          const centerY = r.top + r.height * 0.5;
+          const dCenter = Math.hypot(bhX - centerX, bhY - centerY);
 
           if (canCaptureNew && dMin <= cardInfluence) {
             const progress = Math.max(0, Math.min(1.0, (cardInfluence - dMin) / (cardInfluence * 0.88)));
             item.overlapRatio = progress;
 
-            // Fully consumed threshold: black hole singularity engulfed the card, or deep overlap reaches singularity
-            const isEngulfed = (dMin === 0) || progress >= 0.60 || dMin <= effHorizon * 2.5;
+            // Engulf when brought inside close accretion proximity (one item at a time)
+            const canSwallowBox = (now - lastGlobalBoxCapture >= 220);
+            const isEngulfed = canSwallowBox && ((dMin <= 22 && dCenter <= Math.max(92, r.width * 0.45 + effHorizon)) || dMin <= effHorizon * 1.15);
+            if (isEngulfed) {
+              lastGlobalBoxCapture = now;
+            }
 
             if (isEngulfed) {
               item.element.style.transition = 'opacity 0.22s ease';
@@ -5092,6 +5074,7 @@
             }
           } else if (item.state === 'CONSUMING' && dMin > cardInfluence) {
             item.element.style.transform = '';
+          item._hasFieldTug = false;
             item.element.style.webkitMaskImage = '';
             item.element.style.maskImage = '';
             item.element.style.opacity = '';
@@ -5421,6 +5404,7 @@
             'gravity-scattered'
           );
           item.element.style.transform = '';
+          item._hasFieldTug = false;
           item.element.style.opacity = '';
           item.element.style.filter = '';
           item.element.style.textShadow = '';
@@ -5838,7 +5822,7 @@
     }
 
     function triggerCollapseAndDestruction() {
-      if (BlackHoleLifecycle.isReadyToDestroy() || BlackHoleLifecycle.isDestroying() || BlackHoleLifecycle.isRebuilding()) {
+      if (BlackHoleLifecycle.isOrbitalGalaxy() || BlackHoleLifecycle.isDestroyed() || BlackHoleLifecycle.isReadyToDestroy() || BlackHoleLifecycle.isDestroying() || BlackHoleLifecycle.isRebuilding()) {
         return;
       }
       if (!BlackHoleLifecycle.canTransitionTo('READY_TO_DESTROY')) return;
@@ -6414,7 +6398,7 @@
         index: '01',
         title: 'Repository Mentor AI',
         description: 'An AI-powered GitHub repository analysis platform that performs static code analysis, architecture topology detection, semantic repository search, RAG-based Q&A, security insights, and recruiter-friendly repository reports.',
-        image: 'assets/repomentor.webp',
+        image: 'shared/assets/repomentor.webp',
         demo: 'https://repomentor.vercel.app',
         github: 'https://github.com/parthmandore/RepoMentor-AI',
         technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'pgvector', 'Ollama', 'RAG'],
@@ -6426,7 +6410,7 @@
         index: '02',
         title: 'GymBuddy AI Trainer',
         description: 'A real-time, browser-based AI personal trainer and workout tracking application using high-frequency computer vision pose tracking to monitor biomechanics, count repetitions, assess posture, and offer instant audio-visual coaching cues.',
-        image: 'assets/gymbuddy.webp',
+        image: 'shared/assets/gymbuddy.webp',
         github: 'https://github.com/parthmandore/GymBuddy-AI-Trainer',
         technologies: ['Computer Vision', 'PoseNet', 'TensorFlow.js', 'WebAudio API']
       },
@@ -6436,7 +6420,7 @@
         index: '03',
         title: 'Career AI Platform',
         description: 'An AI-powered career development platform that helps users analyze resumes, optimize ATS compatibility, and streamline professional workflows with automated generative insights.',
-        image: 'assets/career-ai.webp',
+        image: 'shared/assets/career-ai.webp',
         github: 'https://github.com/parthmandore/career-ai-platform',
         technologies: ['Generative AI', 'NLP', 'Next.js', 'RESTful APIs']
       },
@@ -6446,7 +6430,7 @@
         index: '04',
         title: 'MindPulse AI',
         description: 'Machine Learning-based burnout risk prediction and proactive wellness advisory platform predicting risk from sleep, stress, exercise, screen time, and work hours using Random Forest regression models.',
-        image: 'assets/mindpulse.webp',
+        image: 'shared/assets/mindpulse.webp',
         github: 'https://github.com/parthmandore/MindPulse-AI',
         technologies: ['Python', 'Scikit-Learn', 'Random Forest', 'Pandas']
       },
@@ -6456,7 +6440,7 @@
         index: '05',
         title: 'Spotify Web Player Clone',
         description: 'A responsive, pixel-perfect frontend replica of the Spotify web player interface engineered for intuitive music discovery, interactive playback controls, and playlist navigation.',
-        image: 'assets/spotify.webp',
+        image: 'shared/assets/spotify.webp',
         github: 'https://github.com/parthmandore/Spotify_Clone',
         technologies: ['JavaScript', 'HTML5 Audio', 'CSS Grid', 'UI Replication']
       },
@@ -6466,7 +6450,7 @@
         index: '06',
         title: 'URL Shortener Service',
         description: 'A high-throughput URL shortening service converting long URLs into unique short links with sub-millisecond redirection, optimized short-code generation, and clean layered architecture.',
-        image: 'assets/url-shortner.webp',
+        image: 'shared/assets/url-shortner.webp',
         github: 'https://github.com/parthmandore/url-shortener-api',
         technologies: ['Java', 'Spring Boot', 'MySQL', 'JPA', 'REST API']
       },
@@ -6476,7 +6460,7 @@
         index: '07',
         title: 'Gyan — Dyslexia Support Mobile App',
         description: 'An offline-first assistive mobile learning platform designed for children with dyslexia and dysgraphia. Selected as a Top 25 National Finalist at Ideathon 2025 out of hundreds of entries across India.',
-        image: 'assets/gyan.svg',
+        image: 'shared/assets/gyan.svg',
         demo: 'https://github.com/parthmandore/Gyan-Deployed',
         github: 'https://github.com/parthmandore/Gyan',
         technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Speech Engine']
@@ -7350,6 +7334,20 @@
           menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
 
+        document.querySelectorAll('.mobile-theme-btn').forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const targetTheme = this.getAttribute('data-theme-val');
+            if (targetTheme && typeof window.setTheme === 'function') {
+              window.setTheme(targetTheme);
+            }
+            navCenter.classList.remove('open');
+            menuBtn.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
         // Space Theme Dedicated Smooth Navigation Router with Pinned Journey Awareness
         document.querySelectorAll('#spaceNavLinks a, .brand-monogram, .footer-nav-link[href^="#"]').forEach(link => {
           link.addEventListener('click', function (e) {
@@ -7366,7 +7364,7 @@
                 '#hero': 0.00,
                 '#works': 0.22,
                 '#disciplines': 0.85,
-                '#dispatch': 0.96
+                '#dispatch': 1.00
               };
               if (checkpoints[href] !== undefined) {
                 window.MasterJourneyController.setTargetProgress(checkpoints[href], true);
@@ -7931,10 +7929,13 @@
       const directorEl = document.getElementById('cockpitTargetDirector');
       const directorLabelEl = document.getElementById('cockpitDirectorReadout');
 
-      if (sysModeEl) sysModeEl.textContent = config.sysMode;
-      if (coordsEl) coordsEl.textContent = config.coords;
-      if (sectorEl) sectorEl.textContent = config.sector;
-      if (statusEl) statusEl.textContent = config.status;
+      const isMjcHandlingHud = (typeof window !== 'undefined' && window.MasterJourneyController && typeof window.MasterJourneyController.getProgress === 'function' && window.MasterJourneyController.getProgress() >= 0.570 && window.MasterJourneyController.getProgress() <= 0.905);
+      if (!isMjcHandlingHud) {
+        if (sysModeEl) sysModeEl.textContent = config.sysMode;
+        if (coordsEl) coordsEl.textContent = config.coords;
+        if (sectorEl) sectorEl.textContent = config.sector;
+        if (statusEl) statusEl.textContent = config.status;
+      }
 
       if (directorEl) {
         directorEl.style.opacity = config.showDirector ? '0.36' : '0';
@@ -8437,19 +8438,19 @@
             const wrapW = width + 120;
             const wrapH = height + 120;
 
-            if (homeP <= 0.25) {
-              // Act 1 (0.00 <= p <= 0.25): Pure Zoom Out
-              const uZoom = homeP / 0.25;
+            if (homeP <= 0.20) {
+              // Act 1 (0.00 <= p <= 0.20): Pure Zoom Out
+              const uZoom = homeP / 0.20;
               const easeZoom = uZoom * uZoom * (3.0 - 2.0 * uZoom);
               const layerDepth = 0.18 + (s.layer === 0 ? 0.08 : (s.layer === 1 ? 0.18 : (s.layer === 3 ? 0.28 : 0.38)));
               const zoomScale = 1.0 - layerDepth * 0.52 * easeZoom;
 
               px = bhX + dX * zoomScale - currentParallaxX * depthMultiplier;
               py = bhY + dY * zoomScale - currentParallaxY * depthMultiplier;
-            } else if (homeP <= 0.55) {
-              // Act 2 (0.25 < p <= 0.55): Camera Yaw & Banking Turn
+            } else if (homeP <= 0.28) {
+              // Act 2 (0.21 <= p <= 0.28): Camera Yawing
               // Seamless modulo wrapping ensures starfield remains continuous and dense
-              const uTurn = (homeP - 0.25) / 0.30;
+              const uTurn = (homeP - 0.20) / 0.08;
               const easeTurn = uTurn * uTurn * (3.0 - 2.0 * uTurn);
               const sweepX = -width * 1.30 * easeTurn;
               const sweepY = height * 0.16 * easeTurn;
@@ -8460,8 +8461,8 @@
               px = ((rawX % wrapW) + wrapW) % wrapW - 60;
               py = ((rawY % wrapH) + wrapH) % wrapH - 60;
             } else {
-              // Act 3 (0.55 < p <= 1.00): Fast Approach toward Solar System Overview
-              const uApp = (homeP - 0.55) / 0.45;
+              // Act 3 (0.29 <= p <= 1.00): Fast Approach toward Solar System Overview
+              const uApp = (homeP - 0.28) / 0.72;
               const easeApp = uApp * uApp * (3.0 - 2.0 * uApp);
               const forwardCruise = easeApp * height * 0.95;
               const layerCruise = (s.layer === 0 ? 0.50 : (s.layer === 1 ? 0.85 : 1.25));
@@ -8920,9 +8921,11 @@
 
     function updateUI() {
       const banner = document.getElementById('cookieConsentBanner');
+      const showBanner = !consentState.decided;
       if (banner) {
-        banner.style.display = consentState.decided ? 'none' : 'block';
+        banner.style.display = showBanner ? 'block' : 'none';
       }
+      document.documentElement.classList.toggle('has-cookie-banner', showBanner);
       const toggle = document.getElementById('analyticsConsentToggle');
       if (toggle) {
         toggle.checked = !!consentState.analytics;
