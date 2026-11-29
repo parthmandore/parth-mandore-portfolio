@@ -1,347 +1,351 @@
-/**
- * LUMINOUS IDENTITY SCAN & TRANSIT SYSTEM (Phase 3 Beacon Nexus)
- * Traces Parth Mandore's portrait using pure white luminous light,
- * subtle particles, controlled light trails, and restrained glow.
- * 
- * Replaces obsolete hardware projector/pedestal and scanline glitches.
- */
-
-(function () {
+/* ==========================================================================
+   SECTOR 05 // CENTERED IDENTITY & HEXAGONAL SATELLITES (STAR-MERGED)
+   Coordinates scroll-driven convergence of all background stars into every
+   hexagonal icon structure, label block, and centered PARTH MANDORE identity,
+   plus native top-layer <dialog> message modal isolation.
+   ========================================================================== */
+(function (global) {
   'use strict';
 
-  let container = null;
-  let canvas = null;
-  let ctx = null;
-  let animId = null;
-  let isRunning = false;
-  let outlineImg = null;
-  let imgLoaded = false;
+  // Elements solidify smoothly right as background stars finish merging (0.946 -> 0.988)
+  var PROJECTION_SCHEDULE = [
+    { id: 'identity', panelStart: 0.944, panelEnd: 0.972 },
+    { id: 'github',   panelStart: 0.950, panelEnd: 0.976 },
+    { id: 'linkedin', panelStart: 0.952, panelEnd: 0.978 },
+    { id: 'email',    panelStart: 0.954, panelEnd: 0.980 },
+    { id: 'phone',    panelStart: 0.956, panelEnd: 0.982 },
+    { id: 'resume',   panelStart: 0.958, panelEnd: 0.984 },
+    { id: 'inquiry',  panelStart: 0.960, panelEnd: 0.986 }
+  ];
 
-  // Animation State
-  let currentProgress = 0.0; // masterT
-  let illuminationProgress = 0.0; // 0.0 -> 1.0 across masterT [0.935, 0.980]
-  let time = 0.0;
-  let mouseTarget = { x: 0, y: 0 };
-  let mouseCurrent = { x: 0, y: 0 };
+  var NODE_SELECTORS = [
+    '.orbit-node-github',
+    '.orbit-node-linkedin',
+    '.orbit-node-email',
+    '.orbit-node-phone',
+    '.orbit-node-resume',
+    '.orbit-node-message'
+  ];
 
-  // Particles & Light Trails
-  const PARTICLE_COUNT = 36;
-  const particles = [];
+  var state = {
+    initialized: false,
+    running: false,
+    masterT: 0.0,
+    centerEl: null,
+    headerEl: null,
+    arrayStageEl: null,
+    beamsLayerEl: null,
+    nodeRecords: [],
+    panelsById: {},
+    resizeObserver: null,
+    themeObserver: null,
+    lastLayoutSig: '',
+    lastAppliedT: -1,
+    reducedMotion: false
+  };
 
-  function createParticle(w, h, randomY = false) {
-    // Generate particles concentrated around the silhouette bounds
-    const rx = 0.25 + Math.random() * 0.50;
-    const ry = randomY ? (0.15 + Math.random() * 0.75) : (0.80 + Math.random() * 0.15);
+  function clamp01(v) {
+    return v < 0 ? 0 : (v > 1 ? 1 : v);
+  }
+
+  function smooth01(a, b, x) {
+    var u = clamp01((x - a) / Math.max(0.0001, b - a));
+    return u * u * (3.0 - 2.0 * u);
+  }
+
+  function checkReducedMotion() {
+    state.reducedMotion = Boolean(
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function queryElements() {
+    state.centerEl = document.getElementById('centralIdentityZone');
+    state.headerEl = document.getElementById('dispatchIdentityHeader');
+    state.arrayStageEl = document.getElementById('projectionArrayStage');
+    state.beamsLayerEl = document.getElementById('projectionBeamsLayer');
+    if (state.beamsLayerEl) {
+      state.beamsLayerEl.innerHTML = '';
+    }
+    state.nodeRecords = NODE_SELECTORS.map(function (sel) {
+      var node = document.querySelector('#dispatch ' + sel);
+      if (!node) return null;
+      return {
+        node: node,
+        hex: node.querySelector('.orbit-medallion-hex'),
+        meta: node.querySelector('.orbit-node-meta')
+      };
+    }).filter(Boolean);
+
+    state.panelsById = {};
+    PROJECTION_SCHEDULE.forEach(function (item) {
+      var el = document.querySelector('#dispatch [data-proj-id="' + item.id + '"]');
+      if (el) {
+        state.panelsById[item.id] = el;
+      }
+    });
+  }
+
+  function syncFormModalPlacement() {
+    var isSpace = document.documentElement.getAttribute('data-theme') === 'space';
+    var formContainer = document.getElementById('contactFormContainer');
+    var classicSlot = document.getElementById('dispatchFormSlot');
+    var dialog = document.getElementById('spaceContactDialog');
+    var dialogBody = document.getElementById('spaceContactDialogBody');
+    if (!formContainer || !classicSlot || !dialog || !dialogBody) return;
+
+    if (isSpace) {
+      if (formContainer.parentElement !== dialogBody) {
+        dialogBody.appendChild(formContainer);
+      }
+    } else {
+      if (dialog.open && typeof dialog.close === 'function') {
+        dialog.close();
+      }
+      if (formContainer.parentElement !== classicSlot) {
+        classicSlot.appendChild(formContainer);
+      }
+    }
+  }
+
+  function bindDialogControls() {
+    var dialog = document.getElementById('spaceContactDialog');
+    var openBtn = document.getElementById('openMessageDialogBtn');
+    var closeBtn = document.getElementById('closeContactDialogBtn');
+    if (!dialog || dialog.dataset.dialogBound === '1') return;
+    dialog.dataset.dialogBound = '1';
+
+    if (openBtn) {
+      openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        syncFormModalPlacement();
+        if (typeof dialog.showModal === 'function' && !dialog.open) {
+          dialog.showModal();
+          var firstInput = document.getElementById('formName');
+          if (firstInput && typeof firstInput.focus === 'function') {
+            firstInput.focus();
+          }
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (dialog.open && typeof dialog.close === 'function') {
+          dialog.close();
+        }
+      });
+    }
+
+    dialog.addEventListener('close', function () {
+      dialog.returnValue = '';
+    });
+
+    if (!('closedBy' in global.HTMLDialogElement.prototype)) {
+      var pressedOutside = false;
+      var isOutside = function (ev) {
+        var r = dialog.getBoundingClientRect();
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      dialog.addEventListener('pointerdown', function (ev) {
+        pressedOutside = isOutside(ev);
+      });
+      dialog.addEventListener('pointerup', function (ev) {
+        if (pressedOutside && isOutside(ev) && dialog.open) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      });
+    }
+
+    if (!state.themeObserver && typeof MutationObserver !== 'undefined') {
+      state.themeObserver = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === 'data-theme') {
+            syncFormModalPlacement();
+            break;
+          }
+        }
+      });
+      state.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+
+  function toRectObj(r) {
     return {
-      x: rx * w,
-      y: ry * h,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: -0.35 - Math.random() * 0.75, // drift gently upward
-      size: 1.0 + Math.random() * 1.8,
-      alpha: 0.1 + Math.random() * 0.65,
-      maxAlpha: 0.5 + Math.random() * 0.45,
-      decay: 0.003 + Math.random() * 0.006,
-      history: []
+      left: Math.round(r.left),
+      top: Math.round(r.top),
+      width: Math.round(r.width),
+      height: Math.round(r.height)
     };
   }
 
-  function initParticles(w, h) {
-    particles.length = 0;
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(createParticle(w, h, true));
-    }
-  }
-
-  function init(targetContainer) {
-    container = targetContainer || document.getElementById('luminousIdentityStage');
-    if (!container) return;
-
-    canvas = document.getElementById('luminousPortraitCanvas');
-    if (!canvas) {
-      canvas = document.createElement('canvas');
-      canvas.id = 'luminousPortraitCanvas';
-      canvas.className = 'luminous-portrait-canvas';
-      container.appendChild(canvas);
-    }
-
-    ctx = canvas.getContext('2d');
-    resize();
-
-    if (!outlineImg) {
-      outlineImg = new Image();
-      outlineImg.onload = function () {
-        imgLoaded = true;
-        render();
-      };
-      // Try themes path first, fallback to relative assets
-      outlineImg.src = 'themes/space/assets/parth-luminous-outline.png';
-      outlineImg.onerror = function () {
-        outlineImg.src = 'assets/parth-luminous-outline.png';
-        outlineImg.onload = function () {
-          imgLoaded = true;
-          render();
-        };
-      };
-    }
-
-    // Window Resize Handler
-    window.addEventListener('resize', onResize);
-
-    // Mouse Move Parallax Handler
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-
-    start();
-  }
-
-  function resize() {
-    if (!canvas || !container) return;
-    const rect = container.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(280, rect.width || 360);
-    const h = Math.max(380, rect.height || 480);
-
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-
-    if (particles.length === 0) {
-      initParticles(w, h);
-    }
-  }
-
-  function onResize() {
-    resize();
-  }
-
-  function onMouseMove(e) {
-    const cx = window.innerWidth * 0.5;
-    const cy = window.innerHeight * 0.5;
-    mouseTarget.x = (e.clientX - cx) / cx; // -1 to 1
-    mouseTarget.y = (e.clientY - cy) / cy; // -1 to 1
-  }
-
-  function start() {
-    if (isRunning) return;
-    isRunning = true;
-    loop();
-  }
-
-  function stop() {
-    isRunning = false;
-    if (animId) {
-      cancelAnimationFrame(animId);
-      animId = null;
-    }
-  }
-
-  function updateFlightProgress(masterT) {
-    currentProgress = typeof masterT === 'number' ? Math.max(0.0, Math.min(1.0, masterT)) : 0.0;
-    
-    // Map masterT [0.935, 0.980] to illuminationProgress [0.0, 1.0]
-    if (currentProgress < 0.935) {
-      illuminationProgress = 0.0;
-    } else if (currentProgress >= 0.980) {
-      illuminationProgress = 1.0;
-    } else {
-      illuminationProgress = (currentProgress - 0.935) / (0.980 - 0.935);
-    }
-    render();
-  }
-
-  function loop() {
-    if (!isRunning) return;
-    time += 0.016;
-
-    // Smooth mouse tilt lerp
-    mouseCurrent.x += (mouseTarget.x - mouseCurrent.x) * 0.05;
-    mouseCurrent.y += (mouseTarget.y - mouseCurrent.y) * 0.05;
-
-    render();
-    animId = requestAnimationFrame(loop);
-  }
-
-  function render() {
-    if (!ctx || !canvas) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = canvas.width / dpr;
-    const h = canvas.height / dpr;
-
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
-
-    // If before appearance threshold, exit cleanly
-    if (illuminationProgress <= 0.001) {
-      ctx.restore();
+  function syncConstellationAnchors(forceSync) {
+    if (!state.headerEl || !global.GalaxyJourney) return;
+    if (typeof global.GalaxyJourney.setContactConstellationLayout !== 'function' &&
+        typeof global.GalaxyJourney.setPortraitViewportRect !== 'function') {
       return;
     }
 
-    // 3D Parallax Tilt Shift
-    const tiltX = mouseCurrent.x * 10; // +/- 10px horizontal
-    const tiltY = mouseCurrent.y * 8;  // +/- 8px vertical
+    var hRect = state.headerEl.getBoundingClientRect();
+    if (!hRect || hRect.width < 20 || hRect.height < 20) return;
 
-    ctx.save();
-    ctx.translate(tiltX, tiltY);
-
-    // 1. Draw Glowing Outline Portrait
-    if (imgLoaded && outlineImg) {
-      // Calculate aspect-fit scaling to fill upper 80% of canvas
-      const imgAspect = outlineImg.width / outlineImg.height;
-      const targetH = h * 0.86;
-      const targetW = targetH * imgAspect;
-      const drawX = (w - targetW) * 0.5;
-      const drawY = (h - targetH) * 0.38;
-
-      // Master Opacity tied to illumination progress
-      const baseAlpha = Math.min(1.0, illuminationProgress * 1.25);
-      
-      // Gentle breathing glow (subtle, 0.94 -> 1.00)
-      const breathe = 0.94 + 0.06 * Math.sin(time * 1.8);
-      const portraitAlpha = baseAlpha * breathe;
-
-      ctx.save();
-
-      // Progressive Illumination: Reveal from bottom to top as illuminationProgress increases
-      if (illuminationProgress < 0.999) {
-        // Cutoff line travels from bottom to top
-        const cutoffY = drawY + targetH * (1.0 - illuminationProgress);
-        ctx.beginPath();
-        ctx.rect(drawX - 20, cutoffY, targetW + 40, drawY + targetH - cutoffY + 20);
-        ctx.clip();
-
-        // Draw active laser sweep line at cutoff edge
-        const sweepGrad = ctx.createLinearGradient(drawX, cutoffY, drawX + targetW, cutoffY);
-        sweepGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.0)');
-        sweepGrad.addColorStop(0.2, 'rgba(56, 189, 248, 0.7)');
-        sweepGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1.0)');
-        sweepGrad.addColorStop(0.8, 'rgba(56, 189, 248, 0.7)');
-        sweepGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
-
-        ctx.strokeStyle = sweepGrad;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(drawX - 15, cutoffY);
-        ctx.lineTo(drawX + targetW + 15, cutoffY);
-        ctx.stroke();
-      }
-
-      // Draw portrait outline with restrained luminous glow
-      ctx.globalAlpha = portraitAlpha;
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
-      ctx.shadowBlur = 10;
-      ctx.drawImage(outlineImg, drawX, drawY, targetW, targetH);
-
-      // Second soft atmospheric aura pass (additive)
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = portraitAlpha * 0.35;
-      ctx.shadowColor = 'rgba(56, 189, 248, 0.6)';
-      ctx.shadowBlur = 22;
-      ctx.drawImage(outlineImg, drawX, drawY, targetW, targetH);
-
-      ctx.restore();
-    }
-
-    // 2. Render Floating Stardust Particles & Light Trails
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-
-      // Update particle physics
-      p.x += p.vx;
-      p.y += p.vy;
-      p.alpha -= p.decay;
-
-      // Record light trail history
-      p.history.push({ x: p.x, y: p.y });
-      if (p.history.length > 5) {
-        p.history.shift();
-      }
-
-      // Respawn particle if expired
-      if (p.alpha <= 0 || p.y < 20 || p.x < 10 || p.x > w - 10) {
-        particles[i] = createParticle(w, h, false);
-        continue;
-      }
-
-      // Only render if portrait is visibly illuminated
-      const pAlpha = p.alpha * illuminationProgress;
-      if (pAlpha <= 0.01) continue;
-
-      // Draw light trail
-      if (p.history.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(p.history[0].x, p.history[0].y);
-        for (let j = 1; j < p.history.length; j++) {
-          ctx.lineTo(p.history[j].x, p.history[j].y);
+    var hexRects = [];
+    var metaRects = [];
+    for (var i = 0; i < state.nodeRecords.length; i++) {
+      var rec = state.nodeRecords[i];
+      if (rec.hex) {
+        var hr = rec.hex.getBoundingClientRect();
+        if (hr && hr.width > 12 && hr.height > 12) {
+          hexRects.push(toRectObj(hr));
         }
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(pAlpha * 0.35).toFixed(3)})`;
-        ctx.lineWidth = p.size * 0.6;
-        ctx.stroke();
       }
-
-      // Draw particle core
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${pAlpha.toFixed(3)})`;
-      ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
-      ctx.shadowBlur = 6;
-      ctx.fill();
+      if (rec.meta) {
+        var mr = rec.meta.getBoundingClientRect();
+        if (mr && mr.width > 8 && mr.height > 8) {
+          metaRects.push(toRectObj(mr));
+        }
+      }
     }
 
-    ctx.restore(); // Restore particles
-    ctx.restore(); // Restore tilt
-    ctx.restore(); // Restore scale
+    var centerRect = toRectObj(hRect);
+    var sig = centerRect.left + ',' + centerRect.top + ',' + centerRect.width + ',' + centerRect.height + '|' +
+      hexRects.map(function (r) { return r.left + ',' + r.top + ',' + r.width + ',' + r.height; }).join(';') + '|' +
+      metaRects.map(function (r) { return r.left + ',' + r.top + ',' + r.width; }).join(';');
+    if (!forceSync && sig === state.lastLayoutSig) return;
+    state.lastLayoutSig = sig;
+
+    if (typeof global.GalaxyJourney.setContactConstellationLayout === 'function') {
+      global.GalaxyJourney.setContactConstellationLayout({
+        centerRect: centerRect,
+        hexRects: hexRects,
+        metaRects: metaRects
+      });
+    } else {
+      global.GalaxyJourney.setPortraitViewportRect(centerRect);
+    }
   }
 
-  // Telemetry metrics export
-  function getMetrics() {
-    return {
-      status: illuminationProgress >= 0.98 ? 'illuminated' : (illuminationProgress > 0 ? 'scanning' : 'dormant'),
-      illuminationProgress: Number(illuminationProgress.toFixed(3)),
-      masterProgress: Number(currentProgress.toFixed(3)),
-      particlesActive: particles.length,
-      imageLoaded: imgLoaded
-    };
+  function applyProgressToDOM(t, forceApply) {
+    if (!forceApply && Math.abs(t - state.lastAppliedT) < 0.0002) return;
+    state.lastAppliedT = t;
+
+    var holoP = state.reducedMotion
+      ? (t >= 0.940 ? 1.0 : 0.0)
+      : smooth01(0.942, 0.974, t);
+
+    if (state.centerEl) {
+      state.centerEl.style.setProperty('--holo-p', holoP.toFixed(3));
+    }
+
+    PROJECTION_SCHEDULE.forEach(function (item) {
+      var panel = state.panelsById[item.id];
+      if (!panel) return;
+      var panelP = state.reducedMotion
+        ? smooth01(item.panelStart, item.panelStart + 0.012, t)
+        : smooth01(item.panelStart, item.panelEnd, t);
+      panel.style.setProperty('--p', panelP.toFixed(3));
+    });
+  }
+
+  function updateFlightProgress(masterT) {
+    var t = Math.max(0.0, Math.min(1.0, typeof masterT === 'number' ? masterT : 0.0));
+    state.masterT = t;
+
+    if (!state.initialized) {
+      init();
+    }
+
+    if (t >= 0.888) {
+      syncConstellationAnchors(false);
+    }
+    applyProgressToDOM(t, false);
+  }
+
+  function handleResize() {
+    checkReducedMotion();
+    syncConstellationAnchors(true);
+  }
+
+  function init() {
+    if (state.initialized) return;
+    state.initialized = true;
+    checkReducedMotion();
+    queryElements();
+    syncFormModalPlacement();
+    bindDialogControls();
+    syncConstellationAnchors(true);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      state.resizeObserver = new ResizeObserver(function () {
+        syncConstellationAnchors(false);
+      });
+      if (state.arrayStageEl) state.resizeObserver.observe(state.arrayStageEl);
+      if (state.headerEl) state.resizeObserver.observe(state.headerEl);
+    }
+    global.addEventListener('resize', handleResize, { passive: true });
+  }
+
+  function start() {
+    if (!state.initialized) init();
+    state.running = true;
+    syncConstellationAnchors(true);
+  }
+
+  function stop() {
+    state.running = false;
   }
 
   function destroy() {
     stop();
-    window.removeEventListener('resize', onResize);
-    window.removeEventListener('mousemove', onMouseMove);
-    if (canvas && canvas.parentNode) {
-      canvas.parentNode.removeChild(canvas);
+    if (state.resizeObserver) {
+      state.resizeObserver.disconnect();
+      state.resizeObserver = null;
     }
-    canvas = null;
-    ctx = null;
+    if (state.themeObserver) {
+      state.themeObserver.disconnect();
+      state.themeObserver = null;
+    }
+    global.removeEventListener('resize', handleResize);
+    state.initialized = false;
   }
 
-  // Expose Global API
-  const LuminousIdentityStage = {
+  function getMetrics() {
+    var t = state.masterT;
+    var inquiryEl = state.panelsById.inquiry;
+    var inquiryP = inquiryEl ? parseFloat(inquiryEl.style.getPropertyValue('--p') || '0') : 0;
+    var holoP = state.centerEl ? parseFloat(state.centerEl.style.getPropertyValue('--holo-p') || '0') : 0;
+
+    return {
+      projector: t < 0.888 ? 'off' : (t < 0.942 ? 'star-merge' : (t < 0.986 ? 'projecting' : 'full')),
+      originAlpha: Number((isFinite(holoP) ? holoP : 0).toFixed(2)),
+      beamHeightPct: Math.round(holoP * 100),
+      figureAlpha: Number((isFinite(holoP) ? holoP : 0).toFixed(2)),
+      nameRing: t >= 0.944 ? 'active' : 'off',
+      formOpacity: Number((isFinite(inquiryP) ? inquiryP : 0).toFixed(2)),
+      beamCount: 0
+    };
+  }
+
+  var api = {
     init: init,
     start: start,
     stop: stop,
     updateFlightProgress: updateFlightProgress,
+    recomputeBeams: function () {
+      syncConstellationAnchors(true);
+    },
     getMetrics: getMetrics,
     destroy: destroy
   };
 
-  window.LuminousIdentityStage = LuminousIdentityStage;
+  global.LuminousIdentityStage = api;
+  global.HologramProjectorStage = api;
 
-  // Backwards compatibility alias for any existing telemetry or test hooks
-  window.HologramProjectorStage = LuminousIdentityStage;
-
-  // Auto-init on DOMContentLoaded if stage container exists
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      const stage = document.getElementById('luminousIdentityStage') || document.getElementById('holoEmitterStage');
-      if (stage) init(stage);
-    });
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    const stage = document.getElementById('luminousIdentityStage') || document.getElementById('holoEmitterStage');
-    if (stage) init(stage);
+    init();
   }
-})();
+})(window);

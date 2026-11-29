@@ -129,11 +129,6 @@ html:not([data-theme="space"]) .journey-telemetry-hud {
   cursor: pointer;
   user-select: none;
 }
-  background: rgba(245, 158, 11, 0.08);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.22);
-  cursor: pointer;
-  user-select: none;
-}
 
 .hud-telemetry-brand {
   display: flex;
@@ -431,6 +426,21 @@ html[data-theme="space"] #works {
   scrollbar-width: thin;
 }
 
+html[data-theme="space"].has-cookie-banner #galaxyHudOverlay.galaxy-hud-overlay {
+  padding-top: 72px !important;
+  padding-bottom: 124px !important;
+}
+
+html[data-theme="space"].has-cookie-banner #galaxyHudOverlay .galaxy-hud-center {
+  padding-top: 2px !important;
+}
+
+html[data-theme="space"].has-cookie-banner #galaxyHudOverlay .galaxy-compact-discovery,
+html[data-theme="space"].has-cookie-banner #galaxyDossierCard {
+  max-height: calc(100vh - 212px) !important;
+  margin-top: 2px !important;
+}
+
 html[data-theme="space"] #works a,
 html[data-theme="space"] #works button,
 html[data-theme="space"] #works input,
@@ -632,14 +642,9 @@ html[data-theme="space"] #disciplines .atlas-stage-container {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   PHASE 3 — STEP 4: SECTOR 05 BEACON NEXUS STYLING
+   PHASE 3 — STEP 4: SECTOR 05 CENTRAL WARM VR HOLOGRAM & HEX SATELLITES
    ══════════════════════════════════════════════════════════════════ */
 
-/* ══════════════════════════════════════════════════════════════════
-   PHASE 3 — STEP 4: SECTOR 05 BEACON NEXUS STYLING & HOLOGRAPHIC TERMINAL
-   ══════════════════════════════════════════════════════════════════ */
-
-/* Space Theme Contact Section & Hologram Identity Terminal */
 html[data-theme="space"] .dispatch-classic-only {
   display: none !important;
 }
@@ -659,23 +664,24 @@ html[data-theme="space"] #dispatch {
   background-color: transparent !important;
   border-top: none !important;
   backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  padding: max(74px, calc(var(--space-nav-height, 65px) + 12px)) 4% 76px !important;
+  padding: max(66px, calc(var(--space-nav-height, 64px) + 8px)) 2.5% 108px !important;
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  perspective: 1200px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 229, 255, 0.4) transparent;
-  will-change: opacity, transform;
+  scrollbar-color: rgba(245, 158, 11, 0.35) transparent;
+}
+
+html[data-theme="space"] .dispatch-space-only:not(dialog) {
+  display: block;
 }
 
 html[data-theme="space"] #dispatch .atelier-container {
   width: 100% !important;
-  max-width: 1320px !important;
+  max-width: min(1320px, 95vw) !important;
   height: 100% !important;
-  max-height: calc(100vh - 150px) !important;
+  max-height: min(620px, calc(100vh - 178px)) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
@@ -684,12 +690,16 @@ html[data-theme="space"] #dispatch .atelier-container {
 }
 
 html[data-theme="space"] #dispatch .dispatch-layout {
+  position: relative !important;
   display: grid !important;
-  grid-template-columns: minmax(320px, 390px) 1fr !important;
-  gap: clamp(1.5rem, 2.8vw, 2.8rem) !important;
+  grid-template-columns: minmax(250px, 1fr) minmax(250px, 420px) minmax(250px, 1fr) !important;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
   align-items: center !important;
+  column-gap: clamp(14px, 2.2vw, 34px) !important;
+  row-gap: clamp(10px, 2vh, 22px) !important;
+  width: 100% !important;
   height: 100% !important;
-  max-height: calc(100vh - 130px) !important;
+  max-height: min(620px, calc(100vh - 178px)) !important;
   margin: 0 !important;
 }
 
@@ -700,409 +710,495 @@ html[data-theme="space"] #dispatch::-webkit-scrollbar-track {
   background: transparent;
 }
 html[data-theme="space"] #dispatch::-webkit-scrollbar-thumb {
-  background: rgba(0, 229, 255, 0.4);
+  background: rgba(226, 232, 240, 0.30);
   border-radius: 3px;
 }
 
 /* Interactive elements inside fixed dispatch viewport */
 html[data-theme="space"] #dispatch.is-interactive,
-html[data-theme="space"] #dispatch a,
-html[data-theme="space"] #dispatch button,
-html[data-theme="space"] #dispatch input,
-html[data-theme="space"] #dispatch textarea,
-html[data-theme="space"] #dispatch .channel-action-btn,
-html[data-theme="space"] #dispatch .channel-main-link,
-html[data-theme="space"] #dispatch .terminal-channel-action,
-html[data-theme="space"] #dispatch .terminal-quick-btn,
-html[data-theme="space"] #dispatch .atelier-btn {
+html[data-theme="space"] #dispatch.is-interactive a,
+html[data-theme="space"] #dispatch.is-interactive button,
+html[data-theme="space"] #dispatch.is-interactive input,
+html[data-theme="space"] #dispatch.is-interactive textarea,
+html[data-theme="space"] #dispatch.is-interactive .orbit-node-link,
+html[data-theme="space"] #dispatch.is-interactive .orbit-copy-trigger,
+html[data-theme="space"] #dispatch.is-interactive .atelier-btn {
   pointer-events: auto !important;
 }
 
-/* ── LEFT COLUMN: LUMINOUS IDENTITY TRACE (Phase 3 Beacon Nexus) ── */
+/* Hide SVG connector lines cleanly */
+html[data-theme="space"] .projection-beams-svg {
+  display: none !important;
+}
+
+/* Classic form wrapper hidden on Space (lives inside #spaceContactDialog) */
+html[data-theme="space"] #dispatch .dispatch-form-wrapper {
+  display: none !important;
+}
+
+/* ── CENTRAL TYPOGRAPHIC IDENTITY (NAME + SHORT ABOUT ME IN MIDDLE, ZERO RECTANGULAR BORDER) ── */
 html[data-theme="space"] .dispatch-col-left {
-  height: 100% !important;
+  grid-column: 2 !important;
+  grid-row: 1 / span 3 !important;
+  width: 100% !important;
+  height: auto !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
+  pointer-events: none !important;
+  position: relative !important;
+  z-index: 4 !important;
 }
 
-html[data-theme="space"] .luminous-identity-wrapper {
+html[data-theme="space"] .space-identity-center {
+  position: relative !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  position: relative !important;
   width: 100% !important;
-  max-width: 440px !important;
-}
-
-html[data-theme="space"] .luminous-canvas-frame {
-  position: relative !important;
-  width: 100% !important;
-  height: 420px !important;
-  max-height: 52vh !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 8px !important;
-  background: radial-gradient(circle at 50% 50%, rgba(14, 28, 48, 0.25) 0%, rgba(3, 7, 18, 0.45) 80%, transparent 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(56, 189, 248, 0.06) !important;
-}
-
-/* Futuristic 1px Corner Tech Brackets */
-html[data-theme="space"] .luminous-bracket {
-  position: absolute !important;
-  width: 10px !important;
-  height: 10px !important;
-  border-color: rgba(56, 189, 248, 0.7) !important;
-  border-style: solid !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  opacity: var(--holo-p, 0) !important;
+  will-change: opacity !important;
   pointer-events: none !important;
 }
-html[data-theme="space"] .luminous-bracket.br-tl {
-  top: -1px !important;
-  left: -1px !important;
-  border-width: 2px 0 0 2px !important;
-}
-html[data-theme="space"] .luminous-bracket.br-tr {
-  top: -1px !important;
-  right: -1px !important;
-  border-width: 2px 2px 0 0 !important;
-}
-html[data-theme="space"] .luminous-bracket.br-bl {
-  bottom: -1px !important;
-  left: -1px !important;
-  border-width: 0 0 2px 2px !important;
-}
-html[data-theme="space"] .luminous-bracket.br-br {
-  bottom: -1px !important;
-  right: -1px !important;
-  border-width: 0 2px 2px 0 !important;
+
+html[data-theme="space"] .dispatch-identity-header {
+  position: relative !important;
+  z-index: 5 !important;
+  text-align: center !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
 }
 
-/* Luminous Portrait Canvas */
-html[data-theme="space"] .luminous-portrait-canvas {
+html[data-theme="space"] .projection-kicker {
+  margin: 0 0 8px 0 !important;
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
+  font-size: clamp(9.5px, 0.78vw, 11.5px) !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  color: #F59E0B !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9) !important;
+}
+
+html[data-theme="space"] .projection-name-title {
+  font-family: var(--font-serif, 'Cinzel', serif) !important;
+  font-size: clamp(1.85rem, 3.0vw, 2.95rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.20em !important;
+  line-height: 1.08 !important;
+  color: #F8FAFC !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95) !important;
+  text-wrap: balance;
+  margin: 0 !important;
+}
+
+html[data-theme="space"] .projection-about-short {
+  margin: 12px auto 0 !important;
+  max-width: 390px !important;
+  font-family: var(--font-body, 'Inter', sans-serif) !important;
+  font-size: clamp(0.82rem, 0.98vw, 0.94rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.56 !important;
+  color: rgba(226, 232, 240, 0.88) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
+  text-wrap: pretty;
+}
+
+/* ── 6 CRISP HEXAGON STRUCTURED SATELLITES (YELLOW HEX BORDER + CLEAN UNDERLINE, NO RECTANGLE BOX) ── */
+html[data-theme="space"] .celestial-comms-field {
+  display: contents !important;
+  pointer-events: none !important;
+}
+
+html[data-theme="space"] .orbit-node {
+  position: relative !important;
+  transform: none !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  z-index: 6 !important;
+}
+
+/* Non-overlapping 3-Column Orbital Hexagon Positioning Around Centered PARTH MANDORE */
+html[data-theme="space"] .orbit-node-github   { grid-column: 1; grid-row: 1; justify-self: center; align-self: end; }
+html[data-theme="space"] .orbit-node-email    { grid-column: 1; grid-row: 2; justify-self: start; align-self: center; }
+html[data-theme="space"] .orbit-node-resume   { grid-column: 1; grid-row: 3; justify-self: end; margin-right: 4px; align-self: start; }
+html[data-theme="space"] .orbit-node-linkedin { grid-column: 3; grid-row: 1; justify-self: center; align-self: end; }
+html[data-theme="space"] .orbit-node-phone    { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; }
+html[data-theme="space"] .orbit-node-message  { grid-column: 3; grid-row: 3; justify-self: start; margin-left: 0; align-self: start; }
+
+html[data-theme="space"] .orbit-node-cluster {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 100% !important;
+}
+
+html[data-theme="space"] .orbit-node-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  min-width: 44px !important;
+  min-height: 54px !important;
+  padding: 4px 6px 4px 2px !important;
+  text-decoration: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  cursor: pointer !important;
+  color: #F8FAFC !important;
+  background: transparent !important;
+  transition: color 0.25s ease, transform 0.25s ease !important;
+}
+
+html[data-theme="space"] .orbit-node-link:hover {
+  transform: translateY(-2px) !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+html[data-theme="space"] .orbit-node-link:focus-visible,
+html[data-theme="space"] .orbit-copy-trigger:focus-visible,
+html[data-theme="space"] .terminal-send-btn:focus-visible,
+html[data-theme="space"] .space-dialog-close:focus-visible {
+  outline: 2px solid #FBBF24 !important;
+  outline-offset: 4px !important;
+}
+
+/* Crisp Hexagonal SVG Medallion with Sharp Yellow Borders (Zero Murky Icon Glow) */
+html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
+  position: relative !important;
+  width: 80px !important;
+  height: 90px !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #F8FAFC !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease !important;
+}
+
+html[data-theme="space"] .hex-shell-svg {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
+  overflow: visible !important;
   pointer-events: none !important;
+  filter: none !important;
+}
+
+html[data-theme="space"] .hex-bg-poly {
+  fill: rgba(5, 7, 12, 0.90) !important;
+  stroke: rgba(245, 158, 11, 0.78) !important;
+  stroke-width: 1.8px !important;
+  transition: stroke 0.26s ease, fill 0.26s ease, stroke-width 0.24s ease !important;
+}
+
+html[data-theme="space"] .hex-inner-poly {
+  fill: rgba(255, 255, 255, 0.02) !important;
+  stroke: rgba(245, 158, 11, 0.30) !important;
+  stroke-width: 1px !important;
+  transition: stroke 0.26s ease, fill 0.26s ease !important;
+}
+
+html[data-theme="space"] .hex-icon-glyph {
+  position: relative !important;
   z-index: 2 !important;
-}
-
-/* Sub-Orbital Telemetry Badge */
-html[data-theme="space"] .luminous-telemetry-pill {
-  position: absolute !important;
-  top: 10px !important;
-  left: 12px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  background: rgba(3, 7, 18, 0.75) !important;
-  border: 1px solid rgba(56, 189, 248, 0.3) !important;
-  border-radius: 4px !important;
-  padding: 3px 8px !important;
-  font-family: var(--font-mono, 'Space Mono', monospace) !important;
-  font-size: 8.5px !important;
-  letter-spacing: 0.12em !important;
-  color: #e2e8f0 !important;
-  z-index: 3 !important;
-}
-html[data-theme="space"] .luminous-telemetry-pill .telemetry-beacon {
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 50% !important;
-  background: #38bdf8 !important;
-  box-shadow: 0 0 6px #38bdf8 !important;
-  animation: beaconPulse 2s infinite ease-in-out !important;
-}
-html[data-theme="space"] .luminous-telemetry-pill .telemetry-tag {
-  color: #38bdf8 !important;
-  font-weight: 600 !important;
-}
-html[data-theme="space"] .luminous-telemetry-pill .telemetry-sep {
-  color: rgba(255, 255, 255, 0.3) !important;
-}
-html[data-theme="space"] .luminous-telemetry-pill .telemetry-state {
-  color: #10b981 !important;
-  font-weight: 600 !important;
-}
-
-/* Luminous Identity Meta Details */
-html[data-theme="space"] .luminous-identity-meta {
-  width: 100% !important;
-  margin-top: 14px !important;
-  text-align: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-}
-html[data-theme="space"] .luminous-name {
-  font-size: 19px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
-  color: #ffffff !important;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45), 0 0 28px rgba(56, 189, 248, 0.25) !important;
-  margin: 0 0 3px 0 !important;
-}
-html[data-theme="space"] .luminous-role {
-  font-family: var(--font-mono, 'Space Mono', monospace) !important;
-  font-size: 10px !important;
-  letter-spacing: 0.12em !important;
-  color: #38bdf8 !important;
-  margin-bottom: 8px !important;
-}
-html[data-theme="space"] .luminous-status-card {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  background: rgba(10, 18, 32, 0.75) !important;
-  border: 1px solid rgba(56, 189, 248, 0.22) !important;
-  border-radius: 6px !important;
-  padding: 6px 12px !important;
-  text-align: left !important;
-}
-html[data-theme="space"] .luminous-status-card .status-indicator-dot {
-  width: 6px !important;
-  height: 6px !important;
-  border-radius: 50% !important;
-  background: #10b981 !important;
-  box-shadow: 0 0 8px #10b981 !important;
-  flex-shrink: 0 !important;
-}
-html[data-theme="space"] .luminous-status-card .status-meta {
-  display: flex !important;
-  flex-direction: column !important;
-}
-html[data-theme="space"] .luminous-status-card .status-label {
-  font-family: var(--font-mono, 'Space Mono', monospace) !important;
-  font-size: 8.5px !important;
-  letter-spacing: 0.12em !important;
-  color: #10b981 !important;
-  font-weight: 600 !important;
-}
-html[data-theme="space"] .luminous-status-card .status-detail {
-  font-size: 10px !important;
-  color: #94a3b8 !important;
-}
-
-/* ── RIGHT COLUMN: COMMUNICATION TERMINAL ── */
-html[data-theme="space"] .dispatch-col-right {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  height: 100% !important;
-}
-
-html[data-theme="space"] .dispatch-space-terminal-header {
   display: block !important;
-  margin-bottom: 10px !important;
-}
-html[data-theme="space"] .terminal-rubric {
-  font-family: var(--font-mono, monospace) !important;
-  font-size: 10px !important;
-  letter-spacing: 0.16em !important;
-  color: #00ffff !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-}
-html[data-theme="space"] .terminal-rubric-dot {
-  width: 5px !important;
-  height: 5px !important;
-  background: #00ffff !important;
-  border-radius: 50% !important;
-  box-shadow: 0 0 6px #00ffff !important;
-}
-html[data-theme="space"] .terminal-title {
-  font-size: 22px !important;
-  font-weight: 700 !important;
-  margin: 3px 0 !important;
-  letter-spacing: -0.01em !important;
-  color: #ffffff !important;
-}
-html[data-theme="space"] .terminal-sub {
-  font-size: 12px !important;
-  color: #94a3b8 !important;
-  margin: 0 0 10px 0 !important;
-  line-height: 1.4 !important;
+  color: #F8FAFC !important;
+  filter: none !important;
+  transition: transform 0.26s ease, color 0.24s ease !important;
 }
 
-/* Channels Grid */
-html[data-theme="space"] .terminal-channels-grid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 10px !important;
-  margin-bottom: 10px !important;
+html[data-theme="space"] .orbit-node:hover .orbit-medallion-hex,
+html[data-theme="space"] .orbit-node:focus-within .orbit-medallion-hex {
+  transform: scale(1.06) !important;
+  color: #FFFFFF !important;
+  filter: none !important;
 }
-html[data-theme="space"] .terminal-channel-card {
-  background: rgba(10, 18, 32, 0.85) !important;
-  border: 1px solid rgba(0, 229, 255, 0.24) !important;
-  border-radius: 6px !important;
-  padding: 8px 12px !important;
+
+html[data-theme="space"] .orbit-node:hover .hex-bg-poly,
+html[data-theme="space"] .orbit-node:focus-within .hex-bg-poly {
+  stroke: rgba(251, 191, 36, 0.96) !important;
+  stroke-width: 2.2px !important;
+  fill: rgba(245, 158, 11, 0.08) !important;
+}
+
+html[data-theme="space"] .orbit-node:hover .hex-inner-poly,
+html[data-theme="space"] .orbit-node:focus-within .hex-inner-poly {
+  stroke: rgba(251, 191, 36, 0.56) !important;
+}
+
+html[data-theme="space"] .orbit-node-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding-bottom: 5px !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.36) !important;
+  transition: border-color 0.25s ease !important;
+}
+
+html[data-theme="space"] .orbit-node:hover .orbit-node-meta,
+html[data-theme="space"] .orbit-node:focus-within .orbit-node-meta {
+  border-bottom-color: rgba(251, 191, 36, 0.92) !important;
+}
+
+html[data-theme="space"] .orbit-node-tag {
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.17em !important;
+  color: rgba(251, 191, 36, 0.88) !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+html[data-theme="space"] .orbit-node-val {
+  font-family: var(--font-body, 'Inter', sans-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  color: #F8FAFC !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+}
+
+/* Crisp Hexagonal Copy Button with Sharp Yellow Border */
+html[data-theme="space"] .orbit-copy-trigger {
+  position: relative !important;
+  min-height: 28px !important;
+  min-width: 52px !important;
+  padding: 5px 13px !important;
+  background: rgba(14, 18, 28, 0.90) !important;
+  border: 1px solid rgba(245, 158, 11, 0.65) !important;
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%) !important;
+  border-radius: 0 !important;
+  color: #FEF3C7 !important;
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.11em !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+@media (pointer: coarse) {
+  html[data-theme="space"] .orbit-copy-trigger::after {
+    content: "";
+    position: absolute;
+    inset: -8px -8px;
+  }
+}
+
+html[data-theme="space"] .orbit-copy-trigger:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(248, 250, 252, 0.78) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.05) !important;
+}
+
+html[data-theme="space"] .orbit-copy-trigger.is-copied {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: rgba(110, 231, 183, 0.7) !important;
+  color: #6EE7B7 !important;
+}
+
+/* Spatial Scroll-Driven Emergence Out of Merged Background Stars */
+html[data-theme="space"] [data-proj-id] {
+  opacity: var(--p, 0);
+  will-change: opacity, transform;
+}
+html[data-theme="space"] .orbit-node[data-proj-id] {
+  transform: none !important;
+}
+
+/* ── DISCREET TOP-LAYER <dialog> CONTACT MODAL IN SPACE THEME (Hexagonal Accents) ── */
+html[data-theme="space"] dialog.space-contact-dialog:not([open]) {
+  display: none !important;
+}
+
+html[data-theme="space"] dialog.space-contact-dialog[open] {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  padding: 0 !important;
+  width: min(540px, calc(100vw - 32px)) !important;
+  max-height: min(86vh, 620px) !important;
+  background: rgba(6, 9, 17, 0.94) !important;
+  color: #FAF9F6 !important;
+  border: 1px solid rgba(245, 158, 11, 0.45) !important;
+  clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0% calc(100% - 18px), 0% 18px) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.92), 0 0 36px rgba(245, 158, 11, 0.14) !important;
+  overscroll-behavior: contain !important;
+  pointer-events: auto !important;
+  z-index: 100020 !important;
+}
+
+html[data-theme="space"] dialog.space-contact-dialog::backdrop {
+  background: rgba(2, 4, 10, 0.74) !important;
+  backdrop-filter: blur(8px) !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+html[data-theme="space"] .space-dialog-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 26px 22px !important;
+  overflow-y: auto !important;
+}
+
+html[data-theme="space"] .space-dialog-topbar {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.30) !important;
 }
-html[data-theme="space"] .terminal-channel-card:hover {
-  border-color: rgba(0, 229, 255, 0.55) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 12px rgba(0, 229, 255, 0.15) !important;
-}
-html[data-theme="space"] .terminal-channel-label {
-  display: block !important;
-  font-family: var(--font-mono, monospace) !important;
-  font-size: 9px !important;
-  letter-spacing: 0.12em !important;
-  color: rgba(245, 158, 11, 0.95) !important;
-}
-html[data-theme="space"] .terminal-channel-val {
-  font-size: 12.5px !important;
+
+html[data-theme="space"] .space-dialog-heading {
+  font-family: var(--font-serif, 'Cinzel', serif) !important;
+  font-size: 1.25rem !important;
   font-weight: 600 !important;
-  color: #f1f5f9 !important;
-  text-decoration: none !important;
+  letter-spacing: 0.14em !important;
+  color: #FEF3C7 !important;
+  margin: 0 !important;
 }
-html[data-theme="space"] .terminal-channel-val:hover {
-  color: #00ffff !important;
-}
-html[data-theme="space"] .terminal-channel-action {
-  background: rgba(0, 229, 255, 0.12) !important;
-  border: 1px solid rgba(0, 229, 255, 0.45) !important;
-  color: #00ffff !important;
-  padding: 5px 9px !important;
-  border-radius: 4px !important;
-  font-family: var(--font-mono, monospace) !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
+
+/* Hexagonal Close Button */
+html[data-theme="space"] .space-dialog-close {
+  width: 36px !important;
+  height: 40px !important;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #FEF3C7 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px !important;
-  text-decoration: none !important;
-  transition: all 0.2s ease !important;
-}
-html[data-theme="space"] .terminal-channel-action:hover {
-  background: rgba(0, 229, 255, 0.25) !important;
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4) !important;
-  transform: translateY(-1px) !important;
-}
-html[data-theme="space"] .terminal-channel-action.is-copied {
-  background: rgba(16, 185, 129, 0.25) !important;
-  border-color: #10b981 !important;
-  color: #10b981 !important;
-}
-
-html[data-theme="space"] .terminal-channel-note {
-  display: block !important;
-  font-family: var(--font-mono, monospace) !important;
-  font-size: 9px !important;
-  color: rgba(148, 163, 184, 0.72) !important;
-  margin-top: 2px !important;
-  letter-spacing: 0.05em !important;
-}
-
-/* Quick External Links (GitHub, LinkedIn, CV) */
-html[data-theme="space"] .terminal-quick-links {
-  display: flex !important;
-  gap: 8px !important;
-  margin-bottom: 10px !important;
-}
-html[data-theme="space"] .terminal-quick-btn {
-  flex: 1 !important;
-  display: flex !important;
-  align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
-  background: rgba(15, 23, 42, 0.75) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  border-radius: 5px !important;
-  padding: 7px 10px !important;
-  color: #f8fafc !important;
-  font-family: var(--font-mono, monospace) !important;
-  font-size: 10.5px !important;
-  text-decoration: none !important;
-  transition: all 0.2s ease !important;
-}
-html[data-theme="space"] .terminal-quick-btn:hover {
-  border-color: rgba(0, 229, 255, 0.6) !important;
-  background: rgba(0, 229, 255, 0.12) !important;
-  color: #00ffff !important;
-  transform: translateY(-1px) !important;
-}
-html[data-theme="space"] .terminal-quick-btn.terminal-cv-btn {
-  background: rgba(245, 158, 11, 0.15) !important;
-  border-color: rgba(245, 158, 11, 0.65) !important;
-  color: #fbbf24 !important;
-  font-weight: 700 !important;
-}
-html[data-theme="space"] .terminal-quick-btn.terminal-cv-btn:hover {
-  background: rgba(245, 158, 11, 0.28) !important;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35) !important;
-  color: #fef08a !important;
+  cursor: pointer !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
 }
 
-/* Compact Form inside Terminal */
-html[data-theme="space"] .dispatch-form-wrapper .form-container {
-  background: rgba(8, 14, 26, 0.88) !important;
-  border: 1px solid rgba(0, 229, 255, 0.25) !important;
-  border-radius: 8px !important;
-  padding: 12px 18px 14px !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 229, 255, 0.08) !important;
+html[data-theme="space"] .space-dialog-close:hover {
+  color: #FFFBEB !important;
+  background: rgba(245, 158, 11, 0.34) !important;
 }
-html[data-theme="space"] .form-grid-2col {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 10px !important;
+
+html[data-theme="space"] dialog.space-contact-dialog .form-container {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
 }
-html[data-theme="space"] .form-input-group {
-  margin-bottom: 7px !important;
+
+html[data-theme="space"] dialog.space-contact-dialog .form-input-group {
+  margin-bottom: 12px !important;
 }
-html[data-theme="space"] .form-input-group label {
-  font-family: var(--font-mono, monospace) !important;
+
+html[data-theme="space"] dialog.space-contact-dialog .form-input-group label {
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
   font-size: 9px !important;
-  letter-spacing: 0.1em !important;
-  color: #94a3b8 !important;
-  margin-bottom: 2px !important;
+  letter-spacing: 0.14em !important;
+  color: rgba(245, 158, 11, 0.88) !important;
+  margin-bottom: 4px !important;
   display: block !important;
 }
-html[data-theme="space"] #dispatch input,
-html[data-theme="space"] #dispatch textarea {
-  background: rgba(15, 23, 42, 0.82) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: #f8fafc !important;
-  border-radius: 4px !important;
-  padding: 6px 10px !important;
-  font-size: 12.5px !important;
+
+html[data-theme="space"] dialog.space-contact-dialog input,
+html[data-theme="space"] dialog.space-contact-dialog textarea {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(226, 222, 216, 0.26) !important;
+  color: #FAF9F6 !important;
+  border-radius: 0 !important;
+  padding: 8px 6px !important;
+  font-size: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.22s ease, background 0.22s ease !important;
 }
-html[data-theme="space"] #dispatch textarea {
-  height: 46px !important;
-  resize: none !important;
-}
-html[data-theme="space"] #dispatch input:focus,
-html[data-theme="space"] #dispatch textarea:focus {
-  border-color: #00ffff !important;
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25) !important;
+
+html[data-theme="space"] dialog.space-contact-dialog input:focus,
+html[data-theme="space"] dialog.space-contact-dialog textarea:focus {
+  border-bottom-color: #F59E0B !important;
+  background: rgba(245, 158, 11, 0.05) !important;
   outline: none !important;
 }
-html[data-theme="space"] .terminal-send-btn {
-  background: linear-gradient(90deg, #00e5ff, #00a8ff) !important;
-  color: #030712 !important;
-  font-family: var(--font-mono, monospace) !important;
+
+html[data-theme="space"] dialog.space-contact-dialog .transmission-submit-row {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin-top: 10px !important;
+}
+
+/* Hexagonal / Chamfered Submit Trigger */
+html[data-theme="space"] dialog.space-contact-dialog .terminal-send-btn {
+  width: auto !important;
+  min-width: 190px !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #FEF3C7 !important;
+  border: 1px solid rgba(245, 158, 11, 0.65) !important;
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
-  padding: 9px !important;
-  border-radius: 4px !important;
-  box-shadow: 0 4px 18px rgba(0, 229, 255, 0.42) !important;
-  transition: all 0.25s ease !important;
-  margin-top: 4px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  min-height: 40px !important;
+  padding: 8px 26px !important;
+  cursor: pointer !important;
+  transition: background 0.22s ease, color 0.22s ease !important;
 }
-html[data-theme="space"] .terminal-send-btn:hover {
-  background: linear-gradient(90deg, #38bdf8, #00e5ff) !important;
-  box-shadow: 0 6px 24px rgba(0, 229, 255, 0.65) !important;
-  transform: translateY(-1px) !important;
+
+html[data-theme="space"] dialog.space-contact-dialog .terminal-send-btn:hover {
+  background: rgba(245, 158, 11, 0.30) !important;
+  color: #FFFBEB !important;
+}
+
+html[data-theme="space"] dialog.space-contact-dialog #formStatus {
+  margin-top: 10px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: var(--font-mono, 'Space Mono', monospace) !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+html[data-theme="space"] dialog.space-contact-dialog #formStatus.success {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
+  color: #fda4af !important;
 }
 
 /* Floating Universal Theme Switcher on Netflix View */
@@ -1114,118 +1210,162 @@ html[data-theme="space"] .terminal-send-btn:hover {
   pointer-events: auto !important;
 }
 
-/* Responsive Layout for Laptops & Shorter Desktop Screens (e.g. 1366x768) - ZERO SCROLLBARS */
-@media (max-height: 850px) and (min-width: 901px) {
-  html[data-theme="space"] #dispatch {
-    overflow: hidden !important;
-    padding: max(56px, calc(var(--space-nav-height, 65px) + 4px)) 3.5% 50px !important;
-    align-items: center !important;
-  }
-  html[data-theme="space"] #dispatch .atelier-container {
-    height: 100% !important;
-    max-height: calc(100vh - 110px) !important;
-  }
+/* Compact Laptops & Narrower Desktop Screens (e.g. 901px..1220px & <= 850px height) */
+@media (max-width: 1220px) and (min-width: 901px) {
   html[data-theme="space"] #dispatch .dispatch-layout {
-    gap: clamp(1rem, 2vw, 1.8rem) !important;
-    max-height: calc(100vh - 110px) !important;
+    grid-template-columns: minmax(220px, 1fr) minmax(220px, 320px) minmax(220px, 1fr) !important;
+    column-gap: 14px !important;
   }
-  html[data-theme="space"] .luminous-canvas-frame {
-    height: 310px !important;
-    max-height: 44vh !important;
+  html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
+    width: 62px !important;
+    height: 70px !important;
   }
-  html[data-theme="space"] .luminous-identity-meta {
-    margin-top: 8px !important;
+  html[data-theme="space"] .hex-icon-glyph {
+    width: 22px !important;
+    height: 22px !important;
   }
-  html[data-theme="space"] .luminous-name {
-    font-size: 17px !important;
+  html[data-theme="space"] .orbit-node-link {
+    gap: 10px !important;
   }
-  html[data-theme="space"] .luminous-role {
-    font-size: 9.5px !important;
-    margin-bottom: 5px !important;
+  html[data-theme="space"] .orbit-node-val {
+    font-size: 12px !important;
   }
-  html[data-theme="space"] .luminous-status-card {
-    padding: 4px 10px !important;
-  }
-  html[data-theme="space"] .terminal-rubric {
-    font-size: 9px !important;
-  }
-  html[data-theme="space"] .terminal-title {
-    font-size: 19px !important;
-    margin: 1px 0 !important;
-  }
-  html[data-theme="space"] .terminal-sub {
-    font-size: 11px !important;
-    margin: 0 0 6px 0 !important;
-    line-height: 1.3 !important;
-  }
-  html[data-theme="space"] .terminal-channels-grid {
-    gap: 8px !important;
-    margin-bottom: 8px !important;
-  }
-  html[data-theme="space"] .terminal-channel-card {
-    padding: 6px 10px !important;
-  }
-  html[data-theme="space"] .terminal-quick-links {
-    gap: 6px !important;
-    margin-bottom: 8px !important;
-  }
-  html[data-theme="space"] .terminal-quick-btn {
-    padding: 5px 8px !important;
-    font-size: 9.5px !important;
-  }
-  html[data-theme="space"] .dispatch-form-wrapper .form-container {
-    padding: 10px 14px 10px !important;
-  }
-  html[data-theme="space"] .form-input-group {
-    margin-bottom: 5px !important;
-  }
-  html[data-theme="space"] .form-input-group label {
+  html[data-theme="space"] .orbit-copy-trigger {
+    padding: 4px 8px !important;
+    min-width: 44px !important;
     font-size: 8.5px !important;
   }
-  html[data-theme="space"] #dispatch input {
-    padding: 5px 8px !important;
-    font-size: 11.5px !important;
+  html[data-theme="space"] .projection-name-title {
+    font-size: clamp(1.45rem, 2.2vw, 2.0rem) !important;
   }
-  html[data-theme="space"] #dispatch textarea {
-    height: 38px !important;
-    padding: 5px 8px !important;
-    font-size: 11.5px !important;
-  }
-  html[data-theme="space"] .terminal-send-btn {
-    padding: 7px !important;
-    font-size: 10.5px !important;
+  html[data-theme="space"] .projection-about-short {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
   }
 }
 
-/* Responsive Stacking strictly on mobile & tablets <= 900px */
+@media (max-height: 850px) and (min-width: 901px) {
+  html[data-theme="space"] #dispatch {
+    overflow: hidden !important;
+    padding: max(56px, calc(var(--space-nav-height, 60px) + 6px)) 2% 96px !important;
+  }
+  html[data-theme="space"] #dispatch .atelier-container,
+  html[data-theme="space"] #dispatch .dispatch-layout {
+    max-width: min(1290px, 95vw) !important;
+    max-height: min(530px, calc(100vh - 156px)) !important;
+  }
+  html[data-theme="space"] .projection-kicker {
+    font-size: 9.5px !important;
+    margin-bottom: 5px !important;
+  }
+  html[data-theme="space"] .projection-name-title {
+    font-size: clamp(1.56rem, 2.35vw, 2.10rem) !important;
+  }
+  html[data-theme="space"] .projection-about-short {
+    font-size: 12px !important;
+    line-height: 1.48 !important;
+    margin-top: 8px !important;
+    max-width: 340px !important;
+  }
+  html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
+    width: 66px !important;
+    height: 74px !important;
+  }
+  html[data-theme="space"] .hex-icon-glyph {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  html[data-theme="space"] .orbit-node-link {
+    gap: 11px !important;
+  }
+  html[data-theme="space"] .orbit-node-val {
+    font-size: 12.8px !important;
+  }
+  html[data-theme="space"] .orbit-copy-trigger {
+    padding: 4px 10px !important;
+  }
+}
+
+/* Responsive Vertical Composition strictly on mobile & tablets <= 900px */
 @media (max-width: 900px) {
   html[data-theme="space"] #dispatch {
     overflow-y: auto !important;
-    padding: max(70px, calc(var(--space-nav-height, 65px) + 8px)) 4% 88px !important;
+    overflow-x: hidden !important;
+    padding: max(66px, calc(var(--space-nav-height, 60px) + 10px)) 16px 118px !important;
     align-items: flex-start !important;
     -webkit-overflow-scrolling: touch;
   }
-  html[data-theme="space"] #dispatch .atelier-container {
-    height: auto !important;
-    max-height: none !important;
+  html[data-theme="space"].has-cookie-banner #dispatch {
+    padding-bottom: 168px !important;
   }
+  html[data-theme="space"] #dispatch .atelier-container,
   html[data-theme="space"] #dispatch .dispatch-layout {
-    grid-template-columns: 1fr !important;
-    gap: 1.5rem !important;
+    display: flex !important;
+    flex-direction: column !important;
     height: auto !important;
     max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
   }
-  html[data-theme="space"] .luminous-identity-wrapper {
-    max-width: 360px !important;
-    margin: 0 auto !important;
+  html[data-theme="space"] .dispatch-col-left,
+  html[data-theme="space"] .space-identity-center,
+  html[data-theme="space"] .dispatch-identity-header,
+  html[data-theme="space"] .celestial-comms-field,
+  html[data-theme="space"] .orbit-node {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
-  html[data-theme="space"] .luminous-canvas-frame {
-    height: 330px !important;
-    max-height: 330px !important;
+  html[data-theme="space"] .dispatch-col-left {
+    height: auto !important;
   }
-  html[data-theme="space"] .form-grid-2col,
-  html[data-theme="space"] .terminal-channels-grid {
-    grid-template-columns: 1fr !important;
+  html[data-theme="space"] .projection-name-title {
+    font-size: 1.56rem !important;
+    letter-spacing: 0.16em !important;
+  }
+  html[data-theme="space"] .projection-about-short {
+    font-size: 12.5px !important;
+    line-height: 1.48 !important;
+    max-width: 340px !important;
+  }
+  html[data-theme="space"] .celestial-comms-field {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding-left: 4px !important;
+  }
+  html[data-theme="space"] .orbit-node,
+  html[data-theme="space"] .orbit-node[data-proj-id] {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+  }
+  html[data-theme="space"] .orbit-node-link {
+    padding: 4px 6px 4px 2px !important;
+  }
+  html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
+    width: 56px !important;
+    height: 63px !important;
+  }
+  html[data-theme="space"] .hex-icon-glyph {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  html[data-theme="space"] .orbit-node-val {
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
   }
   .netflix-theme-bar {
     top: 12px !important;
@@ -1233,21 +1373,21 @@ html[data-theme="space"] .terminal-send-btn:hover {
   }
 }
 
-@media (max-width: 480px) {
-  html[data-theme="space"] .luminous-identity-wrapper {
-    max-width: 100% !important;
+@media (max-width: 360px) {
+  html[data-theme="space"] .orbit-node-val {
+    font-size: 11px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
   }
-  html[data-theme="space"] .luminous-canvas-frame {
-    height: 280px !important;
-    max-height: 280px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="space"] [data-proj-id],
+  html[data-theme="space"] .orbit-medallion-hex {
+    transform: none !important;
   }
-  html[data-theme="space"] .terminal-quick-links {
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-  html[data-theme="space"] .terminal-quick-btn {
-    font-size: 10px !important;
-    padding: 6px 10px !important;
+  html[data-theme="space"] .orbit-node[data-proj-id] {
+    transform: none !important;
   }
 }
 
@@ -1510,9 +1650,81 @@ html[data-theme="space"] .pavilion-hero {
   display: none !important;
 }
 
-/* In Space Theme, the footer belongs exclusively to Sector 05 (Beacon Nexus Contact) */
-html[data-theme="space"]:not([data-cockpit-mode="contact"]) #atelier-footer {
+/* Space Theme uses persistent Cockpit HUD + Contact Nexus; hide redundant footer across all sectors */
+html[data-theme="space"] #atelier-footer {
   display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  html[data-theme="space"] #dispatch {
+    padding-left: clamp(32px, 4vw, 48px) !important;
+    padding-right: clamp(32px, 4vw, 48px) !important;
+  }
+  html[data-theme="space"] #dispatch .dispatch-layout {
+    grid-template-columns: minmax(238px, 1.05fr) minmax(205px, 315px) minmax(238px, 1.05fr) !important;
+    column-gap: clamp(12px, 1.8vw, 24px) !important;
+  }
+  html[data-theme="space"] .orbit-node-cluster {
+    gap: 5px !important;
+  }
+  html[data-theme="space"] .orbit-node-link {
+    gap: 9px !important;
+  }
+  html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
+    width: 60px !important;
+    height: 68px !important;
+  }
+  html[data-theme="space"] .orbit-node-val {
+    font-size: 11.5px !important;
+  }
+  html[data-theme="space"] .orbit-copy-trigger {
+    padding: 3px 6px !important;
+    font-size: 9px !important;
+  }
+  html[data-theme="space"] .projection-name-title {
+    font-size: clamp(1.45rem, 2.3vw, 2.15rem) !important;
+  }
+  html[data-theme="space"] .projection-about-short {
+    font-size: 0.76rem !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav > .footer-nav-sep,
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav > .footer-nav-link {
+    display: none !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav {
+    gap: 0.35rem !important;
+    font-size: 8.3px !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-copy {
+    font-size: 8.3px !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer {
+    padding-right: 218px !important;
+    padding-left: 10px !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .apex-link {
+    padding: 0.12rem 0.36rem !important;
+    font-size: 8.2px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer {
+    bottom: 54px !important;
+    padding: 5px 10px !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav {
+    display: none !important;
+  }
+  html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-copy {
+    font-size: 9.5px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+  }
 }
 
 
@@ -1532,10 +1744,10 @@ html[data-theme="space"] .space-hero-unified-layout {
 }
 
 /* Dedicated Safe Clearance for Right Telemetry HUD on Laptop/Desktop (<= 1650px) */
-@media (min-width: 1025px) and (max-width: 1650px) {
+@media (min-width: 961px) and (max-width: 1650px) {
   html[data-theme="space"] .space-hero-unified-layout {
-    max-width: calc(100vw - 340px) !important;
-    margin-left: clamp(1rem, 2vw, 2.5rem) !important;
+    max-width: calc(100vw - 80px) !important;
+    margin-left: clamp(1rem, 2.5vw, 2.5rem) !important;
     margin-right: auto !important;
   }
 }
@@ -1586,36 +1798,13 @@ html[data-theme="space"] .space-hero-plinth {
 }
 
 html[data-theme="space"] .space-orbital-constellation,
-#blackHoleContainer .space-orbital-constellation {
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%);
-  width: 600px !important;
-  height: 600px !important;
-  max-width: none !important;
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  transition: opacity 0.3s ease;
-}
-
+#blackHoleContainer .space-orbital-constellation,
 html[data-theme="space"] .orbital-tracks-svg,
 #blackHoleContainer .orbital-tracks-svg {
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%);
-  width: 580px !important;
-  height: 580px !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
   pointer-events: none !important;
-  z-index: 0 !important;
-}
-  height: 580px !important;
-  pointer-events: none !important;
-  z-index: 2 !important;
 }
 
 /* Astrolabe figure & labels completely removed for Space Theme: Replaced by interactive 3D Black Hole */
@@ -1720,9 +1909,7 @@ html[data-theme="space"] .blackhole-intro-hud {
     margin-top: 0.5rem !important;
     padding-top: 0.5rem !important;
   }
-  html[data-theme="space"] .space-orbital-constellation {
-    transform: translate(-50%, -50%) scale(0.85) !important;
-  }
+  /* Orbital constellation radar rings removed across all viewports */
   
   
   /* Two diagonally opposing hero badges: Zero collision on laptop */
@@ -1738,29 +1925,35 @@ html[data-theme="space"] .blackhole-intro-hud {
   }
 }
 
-/* G. Tablet Viewport (768px - 1024px) */
-@media (max-width: 1024px) {
+/* G. Tablet & Half-Screen Viewport (<= 960px) — keep >= 961px in clean 2-col desktop layout */
+@media (max-width: 960px) {
+  html[data-theme="space"] .cockpit-instrument-card.instrument-core {
+    display: none !important;
+  }
   html[data-theme="space"] .pavilion-hero {
-    padding-top: 88px !important;
-    padding-bottom: 60px !important;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    justify-content: center !important;
+    padding-top: 68px !important;
+    padding-bottom: 72px !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
   }
   html[data-theme="space"] .space-hero-unified-layout {
     grid-template-columns: 1fr !important;
-    gap: 1.25rem !important;
+    gap: 1rem !important;
     padding-top: 0 !important;
   }
   html[data-theme="space"] .space-hero-monograph {
     align-items: center !important;
     text-align: center !important;
-    max-width: 600px !important;
+    max-width: 640px !important;
     margin: 0 auto !important;
-    gap: 0.75rem !important;
+    gap: 0.85rem !important;
   }
   html[data-theme="space"] .space-hero-headline {
     align-items: center !important;
-    font-size: clamp(2.2rem, 5.2vw, 3.0rem) !important;
+    font-size: clamp(2.1rem, 5vw, 2.9rem) !important;
   }
   html[data-theme="space"] .space-hero-role-title {
     margin: 0 auto !important;
@@ -1777,49 +1970,91 @@ html[data-theme="space"] .blackhole-intro-hud {
   html[data-theme="space"] .blackhole-intro-hud {
     display: none !important;
   }
+  html[data-theme="space"] .space-cockpit-instruments-deck {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    margin-top: 0.65rem !important;
+    max-width: 640px !important;
+  }
 }
 
-/* H. Mobile Viewport (<= 768px, including 390x844) */
-@media (max-width: 768px) {
+/* H. Mobile Viewport (<= 767px, including 360x800 & 390x844) */
+@media (max-width: 767px) {
   html[data-theme="space"] .pavilion-hero {
-    padding-top: 96px !important;
-    padding-bottom: 56px !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    justify-content: center !important;
+    padding-top: 60px !important;
+    padding-bottom: 70px !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
   }
   html[data-theme="space"] .space-hero-unified-layout {
     grid-template-columns: 1fr !important;
-    gap: 0.8rem !important;
+    gap: 0.75rem !important;
     padding-top: 0 !important;
   }
   html[data-theme="space"] .space-hero-monograph {
-    gap: 0.55rem !important;
+    gap: 0.72rem !important;
     max-width: 100% !important;
     align-items: center !important;
     text-align: center !important;
   }
+  html[data-theme="space"] .space-meta-tag {
+    font-size: 0.54rem !important;
+    letter-spacing: 0.08em !important;
+    padding: 0.30rem 0.62rem !important;
+    max-width: 100% !important;
+  }
   html[data-theme="space"] .space-hero-headline {
-    font-size: clamp(1.85rem, 7.5vw, 2.3rem) !important;
-    line-height: 0.98 !important;
+    font-size: clamp(1.9rem, 8.2vw, 2.35rem) !important;
+    line-height: 0.94 !important;
     align-items: center !important;
   }
-  html[data-theme="space"] .space-monograph-lead {
-    font-size: 0.80rem !important;
+  html[data-theme="space"] .space-hero-role-title {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.11em !important;
     line-height: 1.4 !important;
-    max-width: 100% !important;
+    max-width: 320px !important;
+  }
+  html[data-theme="space"] .space-monograph-lead {
+    font-size: 0.79rem !important;
+    line-height: 1.46 !important;
+    max-width: 36ch !important;
     text-align: center !important;
   }
   html[data-theme="space"] .hero-actions {
-    flex-direction: column !important;
     width: 100% !important;
-    gap: 0.5rem !important;
+    max-width: 300px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.55rem !important;
+    margin-top: 0.25rem !important;
+  }
+  html[data-theme="space"] .space-btn-expedition,
+  html[data-theme="space"] .space-btn-cv {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.62rem 0.95rem !important;
+    font-size: 0.68rem !important;
+  }
+  html[data-theme="space"] .hero-actions {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 0.45rem !important;
     align-items: center !important;
   }
   html[data-theme="space"] .hero-actions .atelier-btn {
-    width: 100% !important;
-    max-width: 320px !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 145px !important;
+    max-width: 210px !important;
     justify-content: center !important;
-    padding: 0.55rem 1rem !important;
+    padding: 0.48rem 0.72rem !important;
+    font-size: 0.64rem !important;
   }
   html[data-theme="space"] .space-hero-plinth {
     display: none !important;
@@ -1836,11 +2071,63 @@ html[data-theme="space"] .blackhole-intro-hud {
   html[data-theme="space"] .spatial-scroll-indicator {
     display: none !important;
   }
+  html[data-theme="space"] .space-cockpit-instruments-deck {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 0.85rem !important;
+    max-width: 340px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html[data-theme="space"] .cockpit-instrument-card {
+    padding: 9px 11px !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+  html[data-theme="space"] .instrument-sys-tag,
+  html[data-theme="space"] .instrument-idx {
+    font-size: 7.5px !important;
+  }
+  html[data-theme="space"] .instrument-label {
+    font-size: 9px !important;
+    margin-bottom: 4px !important;
+  }
+  html[data-theme="space"] .instrument-metric {
+    font-size: 8.5px !important;
+    gap: 4px !important;
+  }
+  html[data-theme="space"] .instrument-sys-tag,
+  html[data-theme="space"] .instrument-idx {
+    font-size: 6.5px !important;
+  }
+  html[data-theme="space"] .instrument-label {
+    font-size: 7.5px !important;
+    margin-bottom: 2px !important;
+  }
+  html[data-theme="space"] .instrument-metric,
+  html[data-theme="space"] .instrument-metric .metric-desc {
+    font-size: 7px !important;
+    line-height: 1.2 !important;
+  }
 }
 
 /* I. Cookie Banner Clearance */
 html[data-theme="space"] .cookie-banner {
-  bottom: clamp(65px, 8vh, 85px) !important;
+  bottom: 62px !important;
+  padding: 0 !important;
+}
+
+html[data-theme="space"][data-cockpit-mode="contact"] .cookie-banner {
+  bottom: 62px !important;
+}
+
+@media (max-width: 1240px) and (min-width: 901px) {
+  html[data-theme="space"] .cookie-banner {
+    left: clamp(14px, 2vw, 28px) !important;
+    transform: none !important;
+    max-width: calc(100vw - 260px) !important;
+  }
 }
 
 html[data-theme="space"] #hero.pavilion-hero,
@@ -1889,7 +2176,19 @@ html[data-theme="space"] .cockpit-bar-center,
 html[data-theme="space"] .cockpit-bar-right {
   display: flex !important;
   align-items: center !important;
-  gap: 0.85rem !important;
+  gap: 0.75rem !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+html[data-theme="space"] .cockpit-gravity-actions {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
 }
 
 html[data-theme="space"] .cockpit-action-btn {
@@ -1898,6 +2197,44 @@ html[data-theme="space"] .cockpit-action-btn {
   padding: 0.35rem 0.75rem !important;
   border-radius: 4px !important;
   cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 1260px) and (min-width: 769px) {
+  html[data-theme="space"] #spaceCockpitBottomBar,
+  html[data-theme="space"] .space-cockpit-bottom-bar {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  html[data-theme="space"] .cockpit-bar-left,
+  html[data-theme="space"] .cockpit-bar-right {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    gap: 0.45rem !important;
+  }
+  html[data-theme="space"] .cockpit-bar-right {
+    justify-content: flex-end !important;
+  }
+  html[data-theme="space"] .cockpit-bar-center {
+    flex: 0 0 auto !important;
+    gap: 0.45rem !important;
+  }
+  html[data-theme="space"] .cockpit-step-track,
+  html[data-theme="space"] .cockpit-coords {
+    display: none !important;
+  }
+  html[data-theme="space"] .cockpit-sector-title,
+  html[data-theme="space"] .cockpit-status-val {
+    font-size: 9.5px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html[data-theme="space"] .cockpit-action-btn {
+    font-size: 0.62rem !important;
+    padding: 0.30rem 0.60rem !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2076,10 +2413,10 @@ html[data-theme="space"] .cockpit-action-btn {
   transform: translateX(4px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .space-cockpit-instruments-deck {
-    flex-direction: column !important;
-    gap: 8px !important;
+    flex-direction: row !important;
+    gap: 6px !important;
   }
 }
 
@@ -2183,12 +2520,72 @@ html[data-theme="space"] .atelier-nav .nav-tools {
   }
 }
 
+html[data-theme="space"] .mobile-menu-theme-section {
+  display: none !important;
+}
+
 @media (max-width: 1280px) {
   html[data-theme="space"] .atelier-nav .nav-tools .cockpit-mode-pill {
     display: none !important;
   }
-  html[data-theme="space"] .atelier-nav .nav-center {
+  html[data-theme="space"] .atelier-nav .menu-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    position: relative !important;
+    z-index: 10025 !important;
+    pointer-events: auto !important;
+    width: 34px !important;
+    height: 30px !important;
+    padding: 4px !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-theme="space"] .atelier-nav .nav-center:not(.open) {
     display: none !important;
+  }
+  html[data-theme="space"] .atelier-nav .nav-center.open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    position: fixed !important;
+    top: 58px !important;
+    right: clamp(10px, 3vw, 24px) !important;
+    left: auto !important;
+    width: min(300px, calc(100vw - 20px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - 84px) !important;
+    overflow-y: auto !important;
+    padding: 16px 18px !important;
+    gap: 14px !important;
+    background: rgba(10, 9, 14, 0.96) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.92), 0 0 24px rgba(245, 158, 11, 0.14) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    pointer-events: auto !important;
+    z-index: 10020 !important;
+  }
+  html[data-theme="space"] .atelier-nav .nav-center.open .atelier-nav-links {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html[data-theme="space"] .atelier-nav .nav-center.open .atelier-nav-link {
+    width: 100% !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
+    justify-content: flex-start !important;
   }
 }
 
@@ -2212,7 +2609,7 @@ html[data-theme="space"] .skills-category-group.skills-group-entering {
   }
 }
 
-/* Mobile Navbar Compact Layout & Theme Dropdown Safety */
+/* Mobile Navbar Compact Layout & Theme Switcher inside Menu Drawer */
 @media (max-width: 768px) {
   html[data-theme="space"] #atelier-header {
     height: 48px !important;
@@ -2220,23 +2617,172 @@ html[data-theme="space"] .skills-category-group.skills-group-entering {
   html[data-theme="space"] .atelier-nav {
     width: 100% !important;
     height: 48px !important;
-    padding: 0 0.65rem !important;
+    padding: 0 0.75rem !important;
     justify-content: space-between !important;
   }
   html[data-theme="space"] .atelier-nav .brand-sub {
     display: none !important;
   }
   html[data-theme="space"] .atelier-nav .brand-title {
-    font-size: 0.82rem !important;
+    font-size: 0.84rem !important;
   }
-  html[data-theme="space"] .atelier-nav .nav-tools .location-pill {
+  html[data-theme="space"] .atelier-nav .nav-tools {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-theme="space"] .atelier-nav .nav-tools .location-pill,
+  html[data-theme="space"] #spaceThemeDropdownWrapper {
     display: none !important;
   }
-  html[data-theme="space"] #spaceThemeDropdownWrapper {
-    margin-right: 0.25rem !important;
+  html[data-theme="space"] .atelier-nav .nav-center.open {
+    top: 56px !important;
+    left: 4% !important;
+    right: 4% !important;
+    width: auto !important;
   }
-  html[data-theme="space"] .theme-dropdown-trigger {
-    padding: 0.35rem 0.65rem !important;
-    font-size: 0.70rem !important;
+  html[data-theme="space"] .atelier-nav .nav-center.open .mobile-menu-theme-section {
+    display: block !important;
+    padding-top: 12px !important;
+    margin-top: 4px !important;
+    border-top: 1px solid rgba(245, 158, 11, 0.22) !important;
+  }
+  html[data-theme="space"] .mobile-theme-label {
+    font-family: var(--font-mono, monospace) !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.14em !important;
+    color: rgba(245, 158, 11, 0.75) !important;
+    margin-bottom: 8px !important;
+  }
+  html[data-theme="space"] .mobile-theme-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html[data-theme="space"] .mobile-theme-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding: 8px 10px !important;
+    border-radius: 7px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: rgba(248, 250, 252, 0.88) !important;
+    font-family: var(--font-mono, monospace) !important;
+    font-size: 0.74rem !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  html[data-theme="space"] .mobile-theme-btn.active {
+    border-color: rgba(245, 158, 11, 0.85) !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #FDE68A !important;
+  }
+}
+
+/* Compact & Half-Screen (<= 960px): Remove Black Hole & Bottom Gravity Actions cleanly */
+@media (max-width: 960px) {
+  html[data-theme="space"] #blackHoleContainer,
+  html[data-theme="space"] #hero3DCanvas {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar {
+    gap: 10px !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-gravity-actions,
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-aperture-wrap,
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-accretion-status {
+    display: none !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-bar-left {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-sector-block {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-reticle-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-bar-right {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    max-width: 46% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-bar-center {
+    display: none !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-sector-title {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 9px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html[data-theme="space"] #spaceCockpitBottomBar .cockpit-status-val {
+    display: block !important;
+    font-size: 8.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+/* Mobile (<= 767px): Fit Solar Dossier cleanly above waypoint stepper */
+@media (max-width: 767px) {
+  html[data-theme="space"] #galaxyHudOverlay.galaxy-hud-overlay {
+    padding: 58px 3.5% 96px !important;
+  }
+  html[data-theme="space"].has-cookie-banner #galaxyHudOverlay.galaxy-hud-overlay {
+    padding: 58px 3.5% 150px !important;
+  }
+  html[data-theme="space"] #galaxyHudOverlay .galaxy-hud-center {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html[data-theme="space"] #galaxyHudOverlay #galaxyDossierCard {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+    max-height: calc(100vh - 210px) !important;
+    padding: 0.85rem 0.95rem !important;
+    gap: 0.55rem !important;
+  }
+  html[data-theme="space"].has-cookie-banner #galaxyHudOverlay #galaxyDossierCard {
+    max-height: calc(100vh - 295px) !important;
+  }
+  html[data-theme="space"] #galaxyDossierCard .discovery-header {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  html[data-theme="space"] #galaxyDossierCard .discovery-telemetry-right {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
   }
 }

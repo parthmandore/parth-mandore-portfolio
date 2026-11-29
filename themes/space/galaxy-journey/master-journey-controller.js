@@ -68,17 +68,17 @@
     },
     { 
       id: 4, 
-      name: '04 // ASTROMETRIC INVENTORY SCAN', 
-      hudMode: 'ASTROMETRIC INVENTORY SCAN',
+      name: 'Sky map', 
+      hudMode: 'Sky map',
       range: [0.65, 0.92], 
       checkpoint: 0.670,
       navModeKey: 'skills',
-      sysMode: 'SYS.DIAG // ASTROMETRIC INVENTORY SCAN',
-      coords: 'ASTROMETRIC GRID // 39 SUBSYSTEMS VERIFIED',
-      status: 'STATUS: COMPILER & STACK MATRIX SYNCHRONIZED',
-      directorLabel: 'DIAG // MATRIX ONLINE',
+      sysMode: 'Sky map',
+      coords: 'Sky map',
+      status: 'Sky map',
+      directorLabel: 'Sky map',
       showDirector: false,
-      desc: '7 Continuous Astrometric Technology Constellations' 
+      desc: 'Technology Constellations' 
     },
     { 
       id: 5, 
@@ -100,41 +100,71 @@
   const DEAD_BAND_EPSILON = 0.00008; // Strictly halts camera when delta is sub-pixel
   const DAMPING_FACTOR = 0.078;       // Critical damping rate per frame (~60fps)
   const ARRIVAL_DAMPING = 0.058;      // Long calm ease-out in 0.85-1.00 arrival window
-  const TOUCH_SENSITIVITY = 0.00010;  // Normalized progress change per touch pixel
+  const TOUCH_SENSITIVITY = 0.000058; // Unhurried normalized progress per touch pixel
 
   // Leg 1: Home (Black Hole) -> Sector 02 Solar System Overview Transition [0.000, 0.180]
   const HOME_T_START = 0.000;
   const HOME_T_END = 0.180;
   const HOME_SPAN = HOME_T_END - HOME_T_START;
-  const HOME_STEPS = 6;
-  const HOME_AUTOPLAY_MS = 2400;
+  const HOME_STEPS = 4;
+  const HOME_AUTOPLAY_MS = 1800;
 
-  // Leg 2: Planet 07 -> Sector 04 7-Constellation Continuous Flight [0.572, 0.910]
+  // Leg A: Planet 07 -> Sky Map [0.572, 0.636], SKY_STEPS = 5 (added 1 extra scroll after Neptune)
   const TRANSITION_T_START = 0.572;   // Planet 07 orbital position
-  const TRANSITION_T_OVERVIEW = 0.635; // Complete constellation field discovered in wide overview
-  const TRANSITION_T_END = 0.670;     // First constellation arrival (Languages)
+  const TRANSITION_T_OVERVIEW = 0.636; // Complete constellation field discovered in wide overview
+  const SKY_STEPS = 5;
+  const SKY_SPAN = TRANSITION_T_OVERVIEW - TRANSITION_T_START; // 0.064
+  const LEG_A_WAYPOINTS = [0.5720, 0.5848, 0.5976, 0.6104, 0.6232, 0.6360];
+  const TRANSITION_T_END = 0.672;     // First constellation arrival (Languages)
   const TRANSITION_SPAN = TRANSITION_T_END - TRANSITION_T_START;
-  const TRANSITION_STEPS = 6;
-  const AUTOPLAY_DURATION_MS = 3500;
-  const SKIP_DURATION_MS = 600;
+  const TRANSITION_STEPS = 5;
+  const AUTOPLAY_DURATION_MS = 4500;  // 4.5s autoplay for Leg A
+  const SKIP_DURATION_MS = 600;       // 0.6s skip on Esc or reduced motion
   const AU_PER_LIGHT_YEAR = 63241;
 
-  // 7 Verified Technology Constellation Waypoints across Sector 04
+  // Constellation Journey Constants (Shortest Winding Path Order)
+  const ZOOM_IN_STEPS = 2; // Sky Map -> Languages (0.636 -> 0.672)
+  const GLIDE_STEPS = 3;   // 3 travel scrolls per constellation glide (takeoff, cruise, arrive)
   const CONSTELLATION_WAYPOINTS = [
-    { idx: 0, key: 'languages', title: 'Programming Languages', t: 0.670 },
-    { idx: 1, key: 'backend',   title: 'Backend Development',   t: 0.710 },
-    { idx: 2, key: 'frontend',  title: 'Front End',             t: 0.750 },
-    { idx: 3, key: 'databases', title: 'Databases & Storage',   t: 0.790 },
-    { idx: 4, key: 'ai',        title: 'Applied AI & ML',       t: 0.830 },
-    { idx: 5, key: 'tools',     title: 'Developer Tools',       t: 0.870 },
-    { idx: 6, key: 'cs',        title: 'CS Fundamentals',       t: 0.910 }
+    { idx: 0, key: 'languages', title: 'Programming Languages',          techCount: 6, t: 0.672 },
+    { idx: 1, key: 'backend',   title: 'Backend Development',            techCount: 7, t: 0.708 },
+    { idx: 2, key: 'frontend',  title: 'Front End',                      techCount: 5, t: 0.744 },
+    { idx: 3, key: 'tools',     title: 'Developer Tools & Platforms',    techCount: 5, t: 0.780 },
+    { idx: 4, key: 'cs',        title: 'Computer Science Fundamentals',  techCount: 5, t: 0.816 },
+    { idx: 5, key: 'ai',        title: 'Applied AI & Machine Learning',  techCount: 6, t: 0.852 },
+    { idx: 6, key: 'databases', title: 'Databases & Storage',            techCount: 5, t: 0.888 }
   ];
-  const CONSTELLATION_WAYPOINT_T = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
+  const CONSTELLATION_WAYPOINT_T = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+  const SECTOR4_WAYPOINTS = [0.636, 0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+  const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
+
+  // Complete Discrete Step Points across Sector 04:
+  // Direct unbroken flight from Planet 07 (Neptune) -> Sky Map -> Full Constellations 1..7
+  const ALL_SECTOR4_STEPS = [
+    0.5720, // 0: Planet 07 (Neptune)
+    0.6360, // 1: Sky Map Overview (wide sky view of all constellations)
+    0.6720, // 2: Constellation 1 (Programming Languages)
+    0.7080, // 3: Constellation 2 (Backend Development)
+    0.7440, // 4: Constellation 3 (Front End)
+    0.7800, // 5: Constellation 4 (Developer Tools & Platforms)
+    0.8160, // 6: Constellation 5 (CS Fundamentals)
+    0.8520, // 7: Constellation 6 (Applied AI & Machine Learning)
+    0.8880  // 8: Constellation 7 (Databases & Storage)
+  ];
 
   // Transition Playback & Step Gesture State
   let autoPlayState = null;           // { startP, endP, startMs, durationMs, isSkip }
   let wheelStepLockUntil = 0;
   let constellationWheelLockUntil = 0;
+  let planetDockLockUntil = 0;
+  let leg3EntryLockUntil = 0;
+  let constellationTakeoffAccum = 0;
+  let glideStepQueue = 0;             // Max 1 pending queued step (Gate 1)
+  let glideStepInProgress = false;
+  let glideStepStartMs = 0;
+  let glideStepDurationMs = 2600;
+  let glideStepStartP = 0.6720;
+  let glideStepEndP = 0.6758;
   let lastWheelMagnitude = 0;
   let lastWheelTimeMs = 0;
   let skipBtnEl = null;
@@ -250,6 +280,8 @@
 
   function isInputLocked() {
     // Also auto-query external engines for active interactions
+    const contactDialog = document.getElementById('spaceContactDialog');
+    if (contactDialog && contactDialog.open) return true;
     if (window.SpaceBlackHoleHero3D && typeof window.SpaceBlackHoleHero3D.isDragging === 'function') {
       if (window.SpaceBlackHoleHero3D.isDragging()) return true;
     }
@@ -290,6 +322,8 @@
    * Immediately Jump Progress
    */
   function jumpToProgress(t) {
+    autoPlayState = null;
+    hideSkipButton();
     const clamped = Math.max(0.0, Math.min(1.0, t));
     targetProgress = clamped;
     currentProgress = clamped;
@@ -394,11 +428,11 @@
   function formatHomeTelemetry(p) {
     const stepNum = Math.min(HOME_STEPS, Math.max(1, Math.ceil(Math.max(0.01, p) * HOME_STEPS)));
     let phaseLabel = 'Leaving the black hole';
-    if (p >= 0.88) {
+    if (p >= 0.75) {
       phaseLabel = 'Solar system';
-    } else if (p >= 0.58) {
-      phaseLabel = 'Approaching the Sun';
-    } else if (p >= 0.22) {
+    } else if (p >= 0.29) {
+      phaseLabel = 'Approaching Sun & Planets';
+    } else if (p >= 0.18) {
       phaseLabel = 'Deep space';
     }
     return {
@@ -409,15 +443,15 @@
   }
 
   /**
-   * Pure normalized transitionProgress ∈ [0, 1] from Planet 07 (0.572) -> Sky Map (0.850)
+   * Pure normalized transitionProgress ∈ [0, 1] for Leg A from Planet 07 (0.572) -> Sky Map (0.636)
    */
   function getTransitionProgress(t = currentProgress) {
-    return Math.max(0.0, Math.min(1.0, (t - TRANSITION_T_START) / TRANSITION_SPAN));
+    return Math.max(0.0, Math.min(1.0, (t - TRANSITION_T_START) / SKY_SPAN));
   }
 
   function setTransitionProgress(p, instant = false) {
     const clampedP = Math.max(0.0, Math.min(1.0, p));
-    const mappedT = TRANSITION_T_START + clampedP * TRANSITION_SPAN;
+    const mappedT = TRANSITION_T_START + clampedP * SKY_SPAN;
     if (instant) {
       autoPlayState = null;
       hideSkipButton();
@@ -428,32 +462,56 @@
   }
 
   function isInTransitionCorridor(t) {
-    return t >= (TRANSITION_T_START - 0.002) && t <= (TRANSITION_T_END + 0.002);
+    return t >= (TRANSITION_T_START - 0.002) && t <= 0.895;
   }
 
   function stepTransition(direction) {
-    const curTargetP = getTransitionProgress(targetProgress);
-    const stepFrac = 1.0 / TRANSITION_STEPS; // 0.25 per step
-
-    // If at Sky Map (p >= 0.995) scrolling DOWN -> hold comfortably on Sky Map unless user explicitly scrolls into Contact
-    if (curTargetP >= 0.995 && direction > 0) {
-      if (targetProgress < 0.93) {
-        setTargetProgress(Math.min(0.93, targetProgress + 0.015), true);
-        return true;
+    // Sector 04 Discrete Stepping (Planet 07 -> Sky Map -> 7 Constellations -> Contact)
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    for (let i = 0; i < ALL_SECTOR4_STEPS.length; i++) {
+      const diff = Math.abs(currentProgress - ALL_SECTOR4_STEPS[i]);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = i;
       }
-      setTargetProgress(Math.min(1.0, targetProgress + 0.035), true);
-      return true;
     }
-    // If at Planet 07 (p <= 0.005) scrolling UP -> return to Planet 06 transit
-    if (curTargetP <= 0.005 && direction < 0) {
+
+    if (closestIdx === 0 && direction < 0) {
       setTargetProgress(Math.max(0.0, TRANSITION_T_START - 0.032), true);
       return true;
     }
 
-    const snappedIdx = Math.round(curTargetP * TRANSITION_STEPS);
-    const nextIdx = Math.max(0, Math.min(TRANSITION_STEPS, snappedIdx + (direction > 0 ? 1 : -1)));
-    const nextP = nextIdx * stepFrac;
-    setTransitionProgress(nextP, false);
+    if (closestIdx === ALL_SECTOR4_STEPS.length - 1 && direction > 0) {
+      setTargetProgress(1.000, true);
+      return true;
+    }
+
+    const nextIdx = Math.max(0, Math.min(ALL_SECTOR4_STEPS.length - 1, closestIdx + (direction > 0 ? 1 : -1)));
+    if (nextIdx === closestIdx) return true;
+
+    // Deliberate, continuous deep-space flight duration (smooth unbroken glide from Neptune -> Sky Map, 1.75s between constellations)
+    const targetEndP = ALL_SECTOR4_STEPS[nextIdx];
+    const isDepartureHop = Math.abs(targetEndP - currentProgress) > 0.05;
+    const durationSec = isDepartureHop ? 2.35 : 1.75;
+
+    if (glideStepInProgress) {
+      // Drop stacked extra impulses while mid-flight so fast scroll never skips destinations
+      glideStepQueue = 0;
+      return true;
+    }
+
+    glideStepInProgress = true;
+    glideStepStartMs = performance.now();
+    glideStepDurationMs = durationSec * 1000;
+    glideStepStartP = currentProgress;
+    glideStepEndP = targetEndP;
+    targetProgress = glideStepEndP;
+    const isDwellStep = SECTOR4_WAYPOINTS.some(wp => Math.abs(glideStepEndP - wp) <= 0.002);
+    constellationWheelLockUntil = performance.now() + Math.round(durationSec * 1000 + (isDwellStep ? 220 : 120));
+    if (Math.abs(glideStepEndP - 0.8880) <= 0.002) {
+      leg3EntryLockUntil = performance.now() + 2000;
+    }
     return true;
   }
 
@@ -467,30 +525,146 @@
     return `${ly.toFixed(2)} LY`;
   }
 
-  function formatTransitionTelemetry(p) {
-    const stepNum = Math.min(TRANSITION_STEPS, Math.max(1, Math.ceil(Math.max(0.01, p) * TRANSITION_STEPS)));
-    let phaseLabel = 'Leaving the solar system';
-    if (p >= 0.75) {
-      phaseLabel = 'Sky map';
-    } else if (p >= 0.25) {
-      phaseLabel = 'Deep space';
+  function formatSector4Telemetry(t) {
+    // Leg A: Continuous unbroken flight Neptune -> Sky Map (0.572 <= t <= 0.636)
+    if (t <= 0.636) {
+      const pA = Math.max(0.0, Math.min(1.0, (t - 0.572) / (0.636 - 0.572)));
+      let phaseLabel = 'Leaving the solar system';
+      if (pA >= 0.96) {
+        phaseLabel = 'Sky map';
+      } else if (pA >= 0.68) {
+        phaseLabel = 'Entering constellation sky map';
+      } else if (pA >= 0.28) {
+        phaseLabel = 'Navigating to sky map';
+      }
+      return {
+        phaseLabel,
+        stepText: pA >= 0.96 ? 'SKY MAP' : 'IN FLIGHT',
+        distText: computeDistanceReadout(pA)
+      };
     }
-    return {
-      phaseLabel,
-      stepText: `${stepNum}/${TRANSITION_STEPS}`,
-      distText: computeDistanceReadout(p)
-    };
+
+    // Sky Map Dwell (around 0.636)
+    if (t < 0.642) {
+      return {
+        phaseLabel: 'Sky map',
+        stepText: 'SKY MAP',
+        distText: '18.42 LY'
+      };
+    }
+
+    // Leg B: Sky Map -> First Constellation (0.636 < t <= 0.672, ZOOM_IN_STEPS = 2)
+    if (t <= 0.675) {
+      if (Math.abs(t - 0.672) <= 0.003) {
+        return {
+          phaseLabel: 'Constellation 1 of 7 - Programming Languages',
+          stepText: '2/2',
+          distText: '6 technologies'
+        };
+      }
+      if (Math.abs(t - 0.6710) <= 0.003) {
+        return {
+          phaseLabel: 'Constellation 1 of 7 - Programming Languages',
+          stepText: '1/2',
+          distText: '6 technologies'
+        };
+      }
+      return {
+        phaseLabel: 'Approaching Programming Languages',
+        stepText: '1/2',
+        distText: '18.62 LY'
+      };
+    }
+
+    // Leg C: Inter-constellation glides & detail views (0.6715 <= t <= 0.8885)
+    if (t >= 0.6715 && t <= 0.8885) {
+      const WAYPOINTS_T = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+      let k = 0;
+      for (let i = 0; i < 6; i++) {
+        if (t >= WAYPOINTS_T[i] - 0.002 && t <= WAYPOINTS_T[i + 1] + 0.002) {
+          k = i;
+          break;
+        }
+      }
+      const wK = WAYPOINTS_T[k];
+      const wNext = WAYPOINTS_T[k + 1];
+      const u = Math.max(0.0, Math.min(1.0, (t - wK) / (wNext - wK)));
+      const infoK = CONSTELLATION_WAYPOINTS[k];
+      const infoNext = CONSTELLATION_WAYPOINTS[k + 1];
+
+      if (u <= 0.05) {
+        return {
+          phaseLabel: `Constellation ${infoK.idx + 1} of 7 - ${infoK.title}`,
+          stepText: `${infoK.idx + 1}/7`,
+          distText: `${infoK.techCount} technologies`
+        };
+      }
+      if (u <= 0.35) {
+        return {
+          phaseLabel: `Leaving ${infoK.title}`,
+          stepText: `${infoK.idx + 1}/7`,
+          distText: `${(18.82 + (k + u) * 0.28).toFixed(2)} LY`
+        };
+      }
+      if (u <= 0.75) {
+        return {
+          phaseLabel: `Cruising to ${infoNext.title}`,
+          stepText: `${infoNext.idx + 1}/7`,
+          distText: `${(18.82 + (k + u) * 0.28).toFixed(2)} LY`
+        };
+      }
+      return {
+        phaseLabel: `Constellation ${infoNext.idx + 1} of 7 - ${infoNext.title}`,
+        stepText: `${infoNext.idx + 1}/7`,
+        distText: `${infoNext.techCount} technologies`
+      };
+    }
+
+    // Leg D: Final Constellation -> Continuous Star Identity & Contact Projection (0.888 < t <= 1.000)
+    if (t > 0.8885) {
+      if (t >= 0.990) {
+        return {
+          phaseLabel: 'Identity Lock · Beacon Nexus',
+          stepText: '4/4',
+          distText: 'CARRIER: 1420.405 MHz'
+        };
+      }
+      if (t >= 0.955) {
+        return {
+          phaseLabel: 'Projecting Telemetry Modules',
+          stepText: '3/4',
+          distText: 'GAIN: +18dB'
+        };
+      }
+      if (t >= 0.916) {
+        return {
+          phaseLabel: 'Converging Star Identity',
+          stepText: '2/4',
+          distText: '20.72 LY'
+        };
+      }
+      return {
+        phaseLabel: 'Departing Databases & Storage',
+        stepText: '1/4',
+        distText: '20.48 LY'
+      };
+    }
+  }
+
+  function formatTransitionTelemetry(p) {
+    const t = TRANSITION_T_START + Math.max(0.0, Math.min(1.0, p)) * SKY_SPAN;
+    return formatSector4Telemetry(t);
   }
 
   function updateCockpitHud(s, t) {
     if (!isSpaceTheme()) return;
 
     const inHomeWindow = t >= 0.002 && t <= (HOME_T_END + 0.005);
-    const inTransitionWindow = t >= (TRANSITION_T_START + 0.002) && t <= (TRANSITION_T_END + 0.005);
-    const pSky = getTransitionProgress(t);
+    const inSector4 = t >= (TRANSITION_T_START - 0.002) && t < 0.996;
     const pHome = getHomeProgress(t);
-    const tInfo = inHomeWindow ? formatHomeTelemetry(pHome) : formatTransitionTelemetry(pSky);
-    const inFlight = inHomeWindow || inTransitionWindow;
+    const pSky = getTransitionProgress(t);
+    const tInfo = inHomeWindow ? formatHomeTelemetry(pHome) : formatSector4Telemetry(t);
+    const inFlight = inHomeWindow || inSector4;
 
     // 1. Cockpit Section Label (Bottom-left plain status during flight, or standard sector label)
     const cockpitSection = document.getElementById('cockpitSectionLabel');
@@ -520,17 +694,15 @@
 
     // 3. Telemetry Deck Values (plain distance & step counter during flight)
     const sysModeEl = document.getElementById('cockpitSysMode');
-    const expectedSys = inFlight ? `TRANSIT ${tInfo.stepText}` : s.sysMode;
+    const expectedSys = inFlight ? tInfo.phaseLabel : s.sysMode;
     if (sysModeEl && sysModeEl.textContent !== expectedSys) {
       sysModeEl.textContent = expectedSys;
     }
 
     const coordsEl = document.getElementById('cockpitFlightCoords');
     if (coordsEl) {
-      const targetCoords = inHomeWindow
-        ? `DISTANCE TO SUN // ${tInfo.distText}`
-        : (inTransitionWindow ? `DISTANCE FROM SUN // ${tInfo.distText}` : s.coords);
-      if ((inFlight || s.id !== 2 || !coordsEl.getAttribute('data-target-locked')) && coordsEl.textContent !== targetCoords) {
+      const targetCoords = inFlight ? tInfo.distText : s.coords;
+      if (coordsEl.textContent !== targetCoords) {
         coordsEl.textContent = targetCoords;
       }
     }
@@ -538,7 +710,7 @@
     const statusEl = document.getElementById('cockpitStatusVal');
     if (statusEl) {
       const targetStatus = inFlight ? `STEP ${tInfo.stepText}` : s.status;
-      if ((inFlight || s.id !== 2 || !statusEl.getAttribute('data-target-locked')) && statusEl.textContent !== targetStatus) {
+      if (statusEl.textContent !== targetStatus) {
         statusEl.textContent = targetStatus;
       }
     }
@@ -560,6 +732,14 @@
       if (t <= HOME_T_END + 0.005) {
         if (homeSliderEl) homeSliderEl.value = pHome.toFixed(3);
         debugValEl.textContent = `Home p=${pHome.toFixed(2)} | ${tInfo.stepText} | ${tInfo.distText}`;
+      } else if (t >= 0.636 && t <= 0.890) {
+        const cSlider = document.getElementById('constellationDebugSlider');
+        if (cSlider) cSlider.value = t.toFixed(3);
+        debugValEl.textContent = `${tInfo.phaseLabel} | ${tInfo.stepText} | ${tInfo.distText}`;
+      } else if (t > 0.890) {
+        const legSlider = document.getElementById('contactDebugSlider');
+        if (legSlider) legSlider.value = t.toFixed(3);
+        debugValEl.textContent = `Contact t=${t.toFixed(3)} | ${tInfo ? tInfo.phaseLabel : 'Settled'}`;
       } else {
         if (debugSliderEl) debugSliderEl.value = pSky.toFixed(3);
         debugValEl.textContent = `Sky p=${pSky.toFixed(2)} | ${tInfo.stepText} | ${tInfo.distText}`;
@@ -755,8 +935,8 @@
       '#hero': 0.00,
       '#works': 0.205,
       '#projects': 0.205,
-      '#disciplines': TRANSITION_T_END,
-      '#skills': TRANSITION_T_END,
+      '#disciplines': TRANSITION_T_OVERVIEW,
+      '#skills': TRANSITION_T_OVERVIEW,
       '#dispatch': 1.00,
       '#contact': 1.00
     };
@@ -873,11 +1053,19 @@
         heroSyncAlpha = Math.max(0.0, 1.0 - smoothU);
       }
 
-      // Black Hole canvas remains visible throughout flight (shader shrinks black hole to 4px orange speck)
+      // Black Hole canvas removes cleanly on mobile & half-screen viewports (<= 960px) and at p = 0.20
+      const isCompactHeroViewport = window.innerWidth <= 960;
       if (heroCanvas) {
-        heroCanvas.style.opacity = '1';
-        heroCanvas.style.visibility = 'visible';
-        heroCanvas.style.pointerEvents = homeP > 0.03 ? 'none' : 'auto';
+        if (!isCompactHeroViewport && homeP <= 0.20) {
+          const bhAlpha = Math.max(0.0, 1.0 - Math.pow(homeP / 0.20, 2.5));
+          heroCanvas.style.opacity = bhAlpha.toFixed(3);
+          heroCanvas.style.visibility = bhAlpha > 0.005 ? 'visible' : 'hidden';
+          heroCanvas.style.pointerEvents = homeP > 0.03 ? 'none' : 'auto';
+        } else {
+          heroCanvas.style.opacity = '0';
+          heroCanvas.style.visibility = 'hidden';
+          heroCanvas.style.pointerEvents = 'none';
+        }
       }
 
       const monographEl = document.querySelector('.space-hero-monograph');
@@ -981,17 +1169,18 @@
 
     // ── 2B. SECTOR 02 -> SKY MAP CONTINUOUS SYNCHRONIZATION ──
     if (window.GalaxyJourney && typeof window.GalaxyJourney.setProgress === 'function') {
+      const snapImmediate = !isMoving && !glideStepInProgress && !autoPlayState;
       if (t < 0.18) {
         window.GalaxyJourney.setProgress(0.0, true);
         window.GalaxyJourney.setHomeTransitionProgress(homeP, false);
       } else if (t <= TRANSITION_T_START) {
         const frac = (t - 0.18) / Math.max(0.001, TRANSITION_T_START - 0.18);
-        window.GalaxyJourney.setProgress(frac * 0.835, false);
+        window.GalaxyJourney.setProgress(frac * 0.835, snapImmediate);
       } else if (t <= TRANSITION_T_END) {
         const tp = getTransitionProgress(t);
-        window.GalaxyJourney.setProgress(0.835 + tp * (1.0 - 0.835), false);
+        window.GalaxyJourney.setProgress(0.835 + tp * (1.0 - 0.835), snapImmediate);
       } else {
-        window.GalaxyJourney.setProgress(1.0, false);
+        window.GalaxyJourney.setProgress(1.0, snapImmediate);
       }
     }
 
@@ -1008,9 +1197,9 @@
           const isAtPlanetDwell = PLANET_WAYPOINTS.some(wp => Math.abs(t - wp) <= 0.014);
           // Subtle cinematic star streaks when cruising through interplanetary void
           motionBlur = isAtPlanetDwell ? 0.0 : Math.min(0.50, absVel * 85.0 + (isMoving ? 0.08 : 0.0));
-        } else if (t >= 0.88 && t <= 0.94) {
-          // Subtle cinematic star streaks during Leg 3 approach cruise (similar to Leg 1)
-          motionBlur = Math.min(0.50, absVel * 75.0 + (isMoving ? 0.10 : 0.0));
+        } else if (t > 0.888 && t <= 0.960) {
+          // Subtle velocity-driven star shimmer strictly while actively scrolling toward star face
+          motionBlur = isMoving ? Math.min(0.32, absVel * 55.0) : 0.0;
         } else {
           // Strict zero warp streaks / zero tunnel effect in Solar -> Deep Space -> Sky Map
           motionBlur = 0.0;
@@ -1074,7 +1263,7 @@
         mappedT = HOME_T_START + curP * HOME_SPAN;
       } else {
         const curP = autoPlayState.startP + (autoPlayState.endP - autoPlayState.startP) * easedU;
-        mappedT = TRANSITION_T_START + curP * TRANSITION_SPAN;
+        mappedT = TRANSITION_T_START + curP * SKY_SPAN;
       }
       previousProgress = currentProgress;
       currentProgress = mappedT;
@@ -1108,6 +1297,57 @@
       return;
     }
 
+    // Gate 1 Glide Step Easing (Smooth quintic with enforced speed limit and max 1 pending queue)
+    if (glideStepInProgress) {
+      const now = performance.now();
+      const elapsed = now - glideStepStartMs;
+      const rawU = Math.max(0.0, Math.min(1.0, elapsed / Math.max(1, glideStepDurationMs)));
+      const easedU = rawU * rawU * rawU * (rawU * (rawU * 6.0 - 15.0) + 10.0);
+
+      previousProgress = currentProgress;
+      currentProgress = glideStepStartP + (glideStepEndP - glideStepStartP) * easedU;
+      targetProgress = glideStepEndP;
+      velocity = currentProgress - previousProgress;
+      isMoving = rawU < 1.0;
+
+      updateSectorState();
+      triggerEvent('update', currentProgress);
+      updateTelemetryHud();
+
+      if (rawU >= 1.0) {
+        currentProgress = glideStepEndP;
+        velocity = 0.0;
+        isMoving = false;
+        glideStepInProgress = false;
+        const arrivedAtDwell = CONSTELLATION_WAYPOINT_T.some(wp => Math.abs(currentProgress - wp) <= 0.002);
+        if (arrivedAtDwell) {
+          constellationWheelLockUntil = Math.max(constellationWheelLockUntil, performance.now() + 580);
+          if (Math.abs(currentProgress - 0.8880) <= 0.002) {
+            leg3EntryLockUntil = Math.max(leg3EntryLockUntil, performance.now() + 650);
+          }
+        }
+        if (scrollDriverEl && isSpaceTheme()) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const targetScrollY = currentProgress * maxScroll;
+          if (Math.abs(window.scrollY - targetScrollY) > 2) {
+            window.scrollTo({ top: targetScrollY, behavior: 'instant' });
+          }
+        }
+        triggerEvent('settled', currentProgress);
+
+        if (glideStepQueue !== 0) {
+          const queuedDir = glideStepQueue;
+          glideStepQueue = 0;
+          stepTransition(queuedDir);
+        }
+      }
+      syncVisualHandoff(currentProgress, velocity);
+      if (window.SpaceStarfield && typeof window.SpaceStarfield.setJourneyState === 'function') {
+        window.SpaceStarfield.setJourneyState(currentProgress, velocity, isMoving);
+      }
+      return;
+    }
+
     // 2. Critically Damped Solver with Deadband Snap (Longer ease-out in 0.85-1.00 arrival zone)
     const diff = targetProgress - currentProgress;
     const absDiff = Math.abs(diff);
@@ -1125,7 +1365,9 @@
     } else {
       previousProgress = currentProgress;
       const transP = getTransitionProgress(currentProgress);
-      const damp = (isInTransitionCorridor(currentProgress) && transP >= 0.78) ? ARRIVAL_DAMPING : DAMPING_FACTOR;
+      const isSector02Travel = !isInTransitionCorridor(currentProgress) && currentProgress > 0.175 && currentProgress <= 0.575;
+      const baseDamp = isSector02Travel ? 0.036 : DAMPING_FACTOR;
+      const damp = (isInTransitionCorridor(currentProgress) && transP >= 0.78) ? ARRIVAL_DAMPING : baseDamp;
       const frameDamp = 1.0 - Math.pow(1.0 - damp, deltaMs / 16.67);
       currentProgress += diff * frameDamp;
       velocity = currentProgress - previousProgress;
@@ -1145,6 +1387,7 @@
    */
   function onWindowScroll() {
     if (!isSpaceTheme() || isInputLocked()) return;
+    if (glideStepInProgress || autoPlayState || currentProgress >= 0.570 || targetProgress >= 0.570) return;
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const rawProgress = Math.max(0.0, Math.min(1.0, window.scrollY / maxScroll));
@@ -1161,16 +1404,10 @@
     const targetEl = (e.target && typeof e.target.closest === 'function') ? e.target : null;
     const modalContainer = targetEl && (
       targetEl.closest('#projectExperienceModal') ||
-      targetEl.closest('.modal-scrollable-body') ||
-      targetEl.closest('.blackhole-intro-hud') ||
-      targetEl.closest('#galaxyDossierCard') ||
-      targetEl.closest('#galaxySpacecraftDossier') ||
-      targetEl.closest('.dossier-panel-scroll') ||
-      targetEl.closest('.experience-dossier-grid') ||
-      targetEl.closest('.dossier-screen-panel')
+      targetEl.closest('.modal-scrollable-body')
     );
 
-    const cardScroller = targetEl && targetEl.closest('.dossier-scroll-pane, #projectDossierCard');
+    const cardScroller = targetEl && targetEl.closest('.dossier-scroll-pane, #projectDossierCard, #dispatch textarea, #dispatch [data-projection-scroll]');
     const canScrollCard = Boolean(
       cardScroller && cardScroller.scrollHeight > cardScroller.clientHeight + 2 && (
         (e.deltaY > 0 && cardScroller.scrollTop + cardScroller.clientHeight < cardScroller.scrollHeight - 2) ||
@@ -1178,8 +1415,17 @@
       )
     );
 
-    if (modalContainer || (canScrollCard && !autoPlayState)) {
-      // Allow internal scrolling on open modal or scrollable card interior without advancing journey
+    // On compact/mobile viewports, allow scrolling inside settled #dispatch panel if taller than viewport
+    const dispatchContainer = targetEl && targetEl.closest('#dispatch.is-dispatch-settled');
+    const canScrollDispatch = Boolean(
+      dispatchContainer && dispatchContainer.scrollHeight > dispatchContainer.clientHeight + 4 && (
+        (e.deltaY > 0 && dispatchContainer.scrollTop + dispatchContainer.clientHeight < dispatchContainer.scrollHeight - 2) ||
+        (e.deltaY < 0 && dispatchContainer.scrollTop > 2)
+      )
+    );
+
+    if (modalContainer || (canScrollCard && !autoPlayState) || (canScrollDispatch && !autoPlayState)) {
+      // Allow internal scrolling on open modal, scrollable card, or compact #dispatch interior without advancing journey
       return;
     }
 
@@ -1205,94 +1451,118 @@
     const dir = delta > 0 ? 1 : (delta < 0 ? -1 : 0);
     if (!dir) return;
 
-    // ── PLANET WAYPOINT DOCKING & SINGLE-SCROLL TAKEOFF ──
+    const CONTACT_DOCK_T = 0.8880;
+    const nowWheel = performance.now();
+    const isLeg3Continuous = targetProgress > (CONTACT_DOCK_T + 0.0005) ||
+      (Math.abs(targetProgress - CONTACT_DOCK_T) <= 0.0025 && dir > 0);
+
+    // ── LEG 3 CONTINUOUS CONTACT SCROLL (0.8880 -> 1.0000): scroll-driven star merge & projection ──
+    if (isLeg3Continuous) {
+      if (Math.abs(targetProgress - CONTACT_DOCK_T) <= 0.0025 && nowWheel < leg3EntryLockUntil) {
+        return;
+      }
+      const clampedLeg3Delta = Math.max(-110, Math.min(110, delta));
+      const baseT = (dir > 0 && targetProgress < CONTACT_DOCK_T) ? CONTACT_DOCK_T : targetProgress;
+      let prospectiveLeg3 = baseT + (clampedLeg3Delta / 4800);
+      if (dir < 0 && targetProgress > CONTACT_DOCK_T && prospectiveLeg3 <= CONTACT_DOCK_T) {
+        // Dock cleanly back onto Constellation 7 Dwell (Databases & Storage) on reverse scroll
+        setTargetProgress(CONTACT_DOCK_T, true);
+        leg3EntryLockUntil = nowWheel + 420;
+        constellationWheelLockUntil = nowWheel + 420;
+        return;
+      }
+      prospectiveLeg3 = Math.max(CONTACT_DOCK_T, Math.min(1.0, prospectiveLeg3));
+      const leadDiff = prospectiveLeg3 - currentProgress;
+      const MAX_LEG3_LEAD = 0.045;
+      const newLeg3Target = Math.abs(leadDiff) <= MAX_LEG3_LEAD
+        ? prospectiveLeg3
+        : currentProgress + Math.sign(leadDiff) * MAX_LEG3_LEAD;
+      setTargetProgress(Math.max(CONTACT_DOCK_T, Math.min(1.0, newLeg3Target)), true);
+      return;
+    }
+
+    // ── PLANET WAYPOINT DOCKING & RESPONSIVE TAKEOFF (Planets 1 through 7: Mercury -> Neptune) ──
+    if (nowWheel < planetDockLockUntil) {
+      return;
+    }
+
+    // ── SECTOR 04 DISCRETE STEPS (Neptune -> Sky Map -> 7 Constellations) ──
+    if (targetProgress >= 0.5725) {
+      if (nowWheel < constellationWheelLockUntil) return;
+      stepTransition(dir);
+      return;
+    }
+
     const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
-    const dockedPlanetWp = PLANET_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.008);
+    const dockedPlanetWp = PLANET_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.004);
 
     if (dockedPlanetWp !== undefined) {
-      // User is docked at a planet viewing the project dossier.
-      // A SINGLE deliberate scroll movement initiates the takeoff sequence immediately!
-      const takeoffOffset = 0.016; // Propels past dwell threshold [wp - 0.012, wp + 0.012]
+      if (dockedPlanetWp >= 0.570 && Math.abs(currentProgress - 0.572) <= 0.012 && dir > 0) {
+        stepTransition(1);
+        return;
+      }
+      const takeoffOffset = 0.0115; // Leaves dwell smoothly without lurching across interplanetary space
       if (dir > 0) {
-        // Forward takeoff toward next planet / destination
         const newTarget = Math.min(1.0, dockedPlanetWp + takeoffOffset);
         setTargetProgress(newTarget, true);
         return;
       } else if (dir < 0) {
-        // Reverse takeoff toward previous sector / planet
         const newTarget = Math.max(0.0, dockedPlanetWp - takeoffOffset);
         setTargetProgress(newTarget, true);
         return;
       }
     }
 
-    // ── CONSTELLATION WAYPOINT DOCKING & SINGLE-SCROLL TAKEOFF (Phase 2 Continuous Journey) ──
-    const dockedConstellationWp = CONSTELLATION_WAYPOINT_T.find(wp => Math.abs(targetProgress - wp) <= 0.008);
-    if (dockedConstellationWp !== undefined) {
-      // User is settled at a technology constellation exploring its details.
-      // A SINGLE deliberate scroll movement initiates departure immediately!
-      const takeoffOffset = 0.016;
-      if (dir > 0) {
-        const newTarget = Math.min(1.0, dockedConstellationWp + takeoffOffset);
-        setTargetProgress(newTarget, true);
-        return;
-      } else if (dir < 0) {
-        const newTarget = Math.max(0.0, dockedConstellationWp - takeoffOffset);
-        setTargetProgress(newTarget, true);
-        return;
-      }
-    }
+    // ── BALANCED PROGRESSION ACROSS HERO -> PLANETARY CORRIDOR (Works cleanly on slow & fast scroll) ──
+    const clampedDelta = Math.max(-90, Math.min(90, delta));
 
-    // ── CALIBRATED SLOW & CINEMATIC PROGRESSION ACROSS ALL JOURNEY SECTORS ──
-    const clampedDelta = Math.max(-50, Math.min(50, delta));
-
-    let divisor = 14000;
+    let divisor = 7200;
     if (targetProgress >= 0.000 && targetProgress < 0.185) {
-      // Sector 01: Deliberate, smooth, slow departure from Black Hole singularity to Solar System
-      divisor = 14000;
+      // Sector 01: Measured departure from Black Hole singularity to Solar System
+      divisor = 6800;
     } else if (targetProgress >= 0.185 && targetProgress <= TRANSITION_T_START) {
-      // Sector 02: Interplanetary travel between planets
+      // Sector 02: Deliberate, serene interplanetary cruise between worlds
       const isNearPlanet = PLANET_WAYPOINTS.some(wp => Math.abs(targetProgress - wp) <= 0.014);
-      divisor = isNearPlanet ? 9000 : 16000;
-    } else if (targetProgress > TRANSITION_T_START && targetProgress < 0.650) {
-      // Sector 03: Interstellar void departure from Sol-7 to Constellation Field Discovery
-      divisor = 18000;
-    } else if (targetProgress >= 0.650 && targetProgress <= 0.920) {
-      // Sector 04: Astrometric Constellations exploration
-      const isNearConstellation = CONSTELLATION_WAYPOINT_T.some(wp => Math.abs(targetProgress - wp) <= 0.012);
-      divisor = isNearConstellation ? 9500 : 16000;
-    } else {
-      // Sector 05: Calm, cinematic approach into Beacon Nexus / 3D Hologram Projector
+      divisor = isNearPlanet ? 12800 : 15500;
+    } else if (targetProgress > TRANSITION_T_START && targetProgress < 0.636) {
+      // Sector 03: Interstellar void departure
       divisor = 14000;
+    } else {
+      divisor = 9500;
     }
 
     let scrollDeltaProgress = (clampedDelta / divisor);
 
-    // ── INPUT ACCUMULATION CLAMPING & MAGNETIC WAYPOINT DOCKING ──
-    const MAX_LEAD_LAG = 0.035;
+    // ── INPUT ACCUMULATION CLAMPING & MAGNETIC WAYPOINT DOCKING (Never skip planets on fast flicks!) ──
+    const MAX_LEAD_LAG = (targetProgress >= 0.180 && targetProgress <= TRANSITION_T_START) ? 0.016 : 0.032;
     const prospectiveTarget = targetProgress + scrollDeltaProgress;
 
-    // Magnetic Docking to Constellation & Planet Waypoints during flight
     if (dir > 0) {
-      const catchConstellation = CONSTELLATION_WAYPOINT_T.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
+      const catchConstellation = SECTOR4_WAYPOINTS.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
       if (catchConstellation !== undefined) {
         setTargetProgress(catchConstellation, true);
+        constellationTakeoffAccum = 0;
+        constellationWheelLockUntil = nowWheel + 750;
         return;
       }
-      const catchPlanet = PLANET_WAYPOINTS.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
+      const catchPlanet = PLANET_WAYPOINTS.find(wp => targetProgress < (wp - 0.004) && prospectiveTarget >= (wp - 0.012));
       if (catchPlanet !== undefined) {
         setTargetProgress(catchPlanet, true);
+        planetDockLockUntil = nowWheel + (catchPlanet >= 0.570 ? 920 : 680);
         return;
       }
     } else if (dir < 0) {
-      const catchConstellation = CONSTELLATION_WAYPOINT_T.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
+      const catchConstellation = SECTOR4_WAYPOINTS.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
       if (catchConstellation !== undefined) {
         setTargetProgress(catchConstellation, true);
+        constellationTakeoffAccum = 0;
+        constellationWheelLockUntil = nowWheel + 750;
         return;
       }
-      const catchPlanet = PLANET_WAYPOINTS.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
+      const catchPlanet = PLANET_WAYPOINTS.slice().reverse().find(wp => targetProgress > (wp + 0.004) && prospectiveTarget <= (wp + 0.012));
       if (catchPlanet !== undefined) {
         setTargetProgress(catchPlanet, true);
+        planetDockLockUntil = nowWheel + (catchPlanet >= 0.570 ? 920 : 680);
         return;
       }
     }
@@ -1322,8 +1592,17 @@
         return;
       }
 
-      // If starting inside dossier or modal, let container scroll natively
-      if (targetEl.closest('#projectDossierCard') || targetEl.closest('#projectExperienceModal')) {
+      // If starting inside dossier, modal, or interactive #dispatch control, preserve native interaction/scroll
+      if (
+        targetEl.closest('#projectDossierCard') ||
+        targetEl.closest('#projectExperienceModal') ||
+        targetEl.closest('#dispatch input, #dispatch textarea, #dispatch button, #dispatch a, #dispatch select, #dispatch label, #contactForm')
+      ) {
+        return;
+      }
+
+      const settledDispatch = targetEl.closest('#dispatch.is-dispatch-settled');
+      if (settledDispatch && settledDispatch.scrollHeight > settledDispatch.clientHeight + 4 && settledDispatch.scrollTop > 2) {
         return;
       }
     }
@@ -1337,7 +1616,7 @@
 
   function onTouchMove(e) {
     if (!touchActive || !isSpaceTheme() || isInputLocked() || e.touches.length !== 1) return;
-    if (window.GalaxyJourney && typeof window.GalaxyJourney.isConstellationDetailActive === 'function' && window.GalaxyJourney.isConstellationDetailActive()) return;
+    if (window.GalaxyJourney && typeof window.GalaxyJourney.isConstellationDetailActive === 'function' && window.GalaxyJourney.isConstellationDetailActive() && !(targetProgress >= (TRANSITION_T_START - 0.003) && targetProgress <= 0.895)) return;
 
     if (autoPlayState) {
       interruptAutoPlay();
@@ -1354,13 +1633,53 @@
     lastTouchTime = now;
 
     const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
+    const SECTOR4_WAYPOINTS = [0.636, 0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
     const dockedPlanetWp = PLANET_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.008);
-    const dockedConstellationWp = CONSTELLATION_WAYPOINT_T.find(wp => Math.abs(targetProgress - wp) <= 0.008);
+    const dockedConstellationWp = SECTOR4_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.007);
     const dir = deltaY > 0 ? 1 : (deltaY < 0 ? -1 : 0);
 
+    // Smooth continuous Leg 3 touch scrub past Databases (0.8880 -> 1.0000)
+    const CONTACT_DOCK_T = 0.8880;
+    const isLeg3Touch = targetProgress > (CONTACT_DOCK_T + 0.0005) ||
+      (Math.abs(targetProgress - CONTACT_DOCK_T) <= 0.0025 && dir > 0);
+    if (isLeg3Touch) {
+      const dispatchPanel = document.getElementById('dispatch');
+      if (dispatchPanel && dispatchPanel.classList.contains('is-dispatch-settled') && dispatchPanel.scrollHeight > dispatchPanel.clientHeight + 4) {
+        const atTop = dispatchPanel.scrollTop <= 2;
+        const atBottom = dispatchPanel.scrollTop + dispatchPanel.clientHeight >= dispatchPanel.scrollHeight - 2;
+        if ((deltaY > 0 && !atBottom) || (deltaY < 0 && !atTop)) {
+          return;
+        }
+      }
+      const baseT = (dir > 0 && targetProgress < CONTACT_DOCK_T) ? CONTACT_DOCK_T : targetProgress;
+      let prospectiveLeg3 = baseT + (deltaY * 0.00018);
+      if (dir < 0 && targetProgress > CONTACT_DOCK_T && prospectiveLeg3 <= CONTACT_DOCK_T) {
+        setTargetProgress(CONTACT_DOCK_T, true);
+        return;
+      }
+      prospectiveLeg3 = Math.max(CONTACT_DOCK_T, Math.min(1.0, prospectiveLeg3));
+      const newLeg3Target = Math.abs(prospectiveLeg3 - currentProgress) <= 0.035
+        ? prospectiveLeg3
+        : currentProgress + Math.sign(prospectiveLeg3 - currentProgress) * 0.035;
+      setTargetProgress(Math.max(CONTACT_DOCK_T, Math.min(1.0, newLeg3Target)), true);
+      return;
+    }
+
+    // Seamless continuous flight across Neptune -> Sky Map -> Constellations on touch swipe
+    if (targetProgress >= 0.5725 && Math.abs(deltaY) > 10) {
+      if (now >= constellationWheelLockUntil) {
+        stepTransition(dir);
+      }
+      return;
+    }
+
     if (dockedPlanetWp !== undefined && Math.abs(deltaY) > 10) {
+      if (dockedPlanetWp >= 0.570 && dir > 0) {
+        stepTransition(1);
+        return;
+      }
       // Single swipe takeoff from planet
-      const takeoffOffset = 0.016;
+      const takeoffOffset = 0.0115;
       const newTarget = dir > 0
         ? Math.min(1.0, dockedPlanetWp + takeoffOffset)
         : Math.max(0.0, dockedPlanetWp - takeoffOffset);
@@ -1369,29 +1688,34 @@
     }
 
     if (dockedConstellationWp !== undefined && Math.abs(deltaY) > 10) {
-      // Single swipe takeoff from constellation
-      const takeoffOffset = 0.016;
-      const newTarget = dir > 0
-        ? Math.min(1.0, dockedConstellationWp + takeoffOffset)
-        : Math.max(0.0, dockedConstellationWp - takeoffOffset);
+      // Single swipe takeoff from constellation or sky map
+      const takeoffOffset = 0.0038;
+      let newTarget;
+      if (dir > 0) {
+        newTarget = Math.min(1.0, dockedConstellationWp + takeoffOffset);
+      } else {
+        newTarget = Math.abs(dockedConstellationWp - 0.636) <= 0.005 ? 0.620 : Math.max(0.0, dockedConstellationWp - takeoffOffset);
+      }
       setTargetProgress(newTarget, true);
       return;
     }
 
     let touchFactor = TOUCH_SENSITIVITY;
     const isNearPlanet = PLANET_WAYPOINTS.some(wp => Math.abs(targetProgress - wp) <= 0.014);
-    const isNearConstellation = CONSTELLATION_WAYPOINT_T.some(wp => Math.abs(targetProgress - wp) <= 0.014);
+    const isNearConstellation = SECTOR4_WAYPOINTS.some(wp => Math.abs(targetProgress - wp) <= 0.010);
     if (isNearPlanet || isNearConstellation) {
-      touchFactor *= 1.15;
+      touchFactor *= 0.85;
     }
 
     const prospectiveTarget = targetProgress + (deltaY * touchFactor);
 
     // Magnetic Docking to Constellation & Planet Waypoints during touch gesture
     if (dir > 0) {
-      const catchConstellation = CONSTELLATION_WAYPOINT_T.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
+      const catchConstellation = SECTOR4_WAYPOINTS.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
       if (catchConstellation !== undefined) {
         setTargetProgress(catchConstellation, true);
+        constellationTakeoffAccum = 0;
+        constellationWheelLockUntil = performance.now() + 600;
         return;
       }
       const catchPlanet = PLANET_WAYPOINTS.find(wp => targetProgress < wp && prospectiveTarget >= (wp - 0.006));
@@ -1400,9 +1724,11 @@
         return;
       }
     } else if (dir < 0) {
-      const catchConstellation = CONSTELLATION_WAYPOINT_T.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
+      const catchConstellation = SECTOR4_WAYPOINTS.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
       if (catchConstellation !== undefined) {
         setTargetProgress(catchConstellation, true);
+        constellationTakeoffAccum = 0;
+        constellationWheelLockUntil = performance.now() + 600;
         return;
       }
       const catchPlanet = PLANET_WAYPOINTS.slice().reverse().find(wp => targetProgress > wp && prospectiveTarget <= (wp + 0.006));
@@ -1413,7 +1739,7 @@
     }
 
     const prospectiveDiff = prospectiveTarget - currentProgress;
-    const MAX_LEAD_LAG = 0.035;
+    const MAX_LEAD_LAG = (targetProgress >= 0.180 && targetProgress <= TRANSITION_T_START) ? 0.018 : 0.035;
     let newTarget;
     if (Math.abs(prospectiveDiff) <= MAX_LEAD_LAG) {
       newTarget = prospectiveTarget;
@@ -1428,6 +1754,7 @@
     touchActive = false;
 
     if (isInputLocked()) return;
+
     if (window.GalaxyJourney && typeof window.GalaxyJourney.isConstellationDetailActive === 'function' && window.GalaxyJourney.isConstellationDetailActive()) {
       const totalSwipeY = touchStartY - lastTouchY;
       const dir = totalSwipeY > 28 ? 1 : (totalSwipeY < -28 ? -1 : 0);
@@ -1473,6 +1800,7 @@
       return;
     }
 
+
     const totalSwipeY = touchStartY - lastTouchY;
     const dir = totalSwipeY > 28 ? 1 : (totalSwipeY < -28 ? -1 : 0);
 
@@ -1488,7 +1816,24 @@
    */
   function onKeyDown(e) {
     if (!isSpaceTheme()) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const targetEl = (e.target && typeof e.target.closest === 'function') ? e.target : null;
+    const isEditable = Boolean(targetEl && (
+      targetEl.tagName === 'INPUT' ||
+      targetEl.tagName === 'TEXTAREA' ||
+      targetEl.tagName === 'SELECT' ||
+      targetEl.isContentEditable
+    ));
+    if (isEditable) return;
+
+    const isInteractiveControl = Boolean(targetEl && targetEl.closest(
+      'input, textarea, select, button, a[href], summary, [role="button"], [role="link"], [contenteditable="true"], #contactForm, #spaceContactDialog'
+    ));
+    if (isInteractiveControl && (
+      e.key === ' ' || e.code === 'Space' || e.key === 'Enter' ||
+      e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight'
+    )) {
+      return;
+    }
 
     if (e.key === 't' || e.key === 'T') {
       toggleHudMinimization();
@@ -1508,7 +1853,7 @@
     }
 
     if (isInputLocked()) return;
-    if (window.GalaxyJourney && typeof window.GalaxyJourney.isConstellationDetailActive === 'function' && window.GalaxyJourney.isConstellationDetailActive()) return;
+    if (window.GalaxyJourney && typeof window.GalaxyJourney.isConstellationDetailActive === 'function' && window.GalaxyJourney.isConstellationDetailActive() && !(targetProgress >= (TRANSITION_T_START - 0.003) && targetProgress <= 0.895)) return;
 
     const isFwd = e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.code === 'Space';
     const isBwd = e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp';
@@ -1521,25 +1866,37 @@
       }
       const dir = isFwd ? 1 : -1;
 
-      // Single-action takeoff from docked planet or constellation waypoint
-      const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
-      const dockedPlanetWp = PLANET_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.008);
-      const dockedConstellationWp = CONSTELLATION_WAYPOINT_T.find(wp => Math.abs(targetProgress - wp) <= 0.008);
-
-      if (dockedPlanetWp !== undefined) {
-        const takeoffOffset = 0.016;
-        const newTarget = dir > 0
-          ? Math.min(1.0, dockedPlanetWp + takeoffOffset)
-          : Math.max(0.0, dockedPlanetWp - takeoffOffset);
-        setTargetProgress(newTarget, true);
+      // Leg 3 Continuous Contact Scrubbing via Arrow/Page keys past Databases (0.888 -> 1.000)
+      const CONTACT_DOCK_T = 0.8880;
+      const isLeg3Key = targetProgress > (CONTACT_DOCK_T + 0.0005) ||
+        (Math.abs(targetProgress - CONTACT_DOCK_T) <= 0.0025 && dir > 0);
+      if (isLeg3Key) {
+        const LEG3_KEY_STEP = 0.012;
+        const baseT = (dir > 0 && targetProgress < CONTACT_DOCK_T) ? CONTACT_DOCK_T : targetProgress;
+        let nextLeg3 = baseT + dir * LEG3_KEY_STEP;
+        if (dir < 0 && targetProgress > CONTACT_DOCK_T && nextLeg3 <= CONTACT_DOCK_T) {
+          setTargetProgress(CONTACT_DOCK_T, true);
+          return;
+        }
+        setTargetProgress(Math.max(CONTACT_DOCK_T, Math.min(1.0, nextLeg3)), true);
         return;
       }
 
-      if (dockedConstellationWp !== undefined) {
-        const takeoffOffset = 0.016;
+      // Sector 04 Discrete Stepping (Neptune -> Sky Map -> Constellations)
+      if (targetProgress >= 0.570) {
+        stepTransition(dir);
+        return;
+      }
+
+      // Single-action takeoff from docked planet
+      const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
+      const dockedPlanetWp = PLANET_WAYPOINTS.find(wp => Math.abs(targetProgress - wp) <= 0.008);
+
+      if (dockedPlanetWp !== undefined) {
+        const takeoffOffset = 0.0115;
         const newTarget = dir > 0
-          ? Math.min(1.0, dockedConstellationWp + takeoffOffset)
-          : Math.max(0.0, dockedConstellationWp - takeoffOffset);
+          ? Math.min(1.0, dockedPlanetWp + takeoffOffset)
+          : Math.max(0.0, dockedPlanetWp - takeoffOffset);
         setTargetProgress(newTarget, true);
         return;
       }
@@ -1756,17 +2113,33 @@
           `<button type="button" data-dbg-home="${v}" style="padding:2px 6px;font-size:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#e2e8f0;border-radius:3px;cursor:pointer;">${v}</button>`
         ).join('')}
       </div>
-      <div style="font-size:11px;color:#94a3b8;margin-top:6px;">LEG 2: Solar System -> Sky Map</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px;">LEG A: Solar System -> Sky Map (0.572 -> 0.636)</div>
       <input id="transitionDebugSlider" type="range" min="0" max="1" step="0.005" value="0" style="width:100%;cursor:pointer;" />
       <div style="display:flex;gap:4px;flex-wrap:wrap;">
         ${[0, 0.25, 0.55, 0.65, 0.75, 0.85, 1.0].map(v =>
           `<button type="button" data-dbg-p="${v}" style="padding:2px 6px;font-size:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#e2e8f0;border-radius:3px;cursor:pointer;">${v}</button>`
         ).join('')}
       </div>
-      <div style="font-size:11px;color:#38bdf8;margin-top:6px;">LEG 3: Skills -> Contact</div>
-      <input id="contactDebugSlider" type="range" min="0.85" max="1.00" step="0.002" value="0.85" style="width:100%;cursor:pointer;" />
+      <div style="font-size:11px;color:#a78bfa;margin-top:6px;">LEGS B & C: Constellations 1 -> 7 (0.636 -> 0.888)</div>
+      <input id="constellationDebugSlider" type="range" min="0.636" max="0.888" step="0.002" value="0.636" style="width:100%;cursor:pointer;" />
+      <div style="display:flex;gap:3px;flex-wrap:wrap;">
+        ${[
+          { label: 'Map', t: 0.636 },
+          { label: 'Lang', t: 0.672 },
+          { label: 'Back', t: 0.708 },
+          { label: 'Front', t: 0.744 },
+          { label: 'Tools', t: 0.780 },
+          { label: 'CS', t: 0.816 },
+          { label: 'AI', t: 0.852 },
+          { label: 'DB', t: 0.888 }
+        ].map(item =>
+          `<button type="button" data-dbg-const="${item.t}" style="padding:2px 5px;font-size:10px;background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.35);color:#ede9fe;border-radius:3px;cursor:pointer;">${item.label}</button>`
+        ).join('')}
+      </div>
+      <div style="font-size:11px;color:#38bdf8;margin-top:6px;">LEG D: Star Identity & Contact (0.888 -> 1.000)</div>
+      <input id="contactDebugSlider" type="range" min="0.888" max="1.00" step="0.002" value="0.888" style="width:100%;cursor:pointer;" />
       <div style="display:flex;gap:4px;flex-wrap:wrap;">
-        ${[0.85, 0.88, 0.91, 0.94, 0.97, 0.99, 1.00].map(v =>
+        ${[0.888, 0.904, 0.920, 0.940, 0.958, 0.978, 1.00].map(v =>
           `<button type="button" data-dbg-contact="${v}" style="padding:2px 6px;font-size:11px;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.4);color:#e0f7fa;border-radius:3px;cursor:pointer;">${v}</button>`
         ).join('')}
       </div>
@@ -1775,6 +2148,7 @@
 
     debugSliderEl = document.getElementById('transitionDebugSlider');
     homeSliderEl = document.getElementById('homeDebugSlider');
+    const constellationSliderEl = document.getElementById('constellationDebugSlider');
     const contactSliderEl = document.getElementById('contactDebugSlider');
     debugValEl = document.getElementById('transitionDebugVal');
 
@@ -1797,6 +2171,19 @@
     debugBarEl.querySelectorAll('[data-dbg-p]').forEach(btn => {
       btn.addEventListener('click', () => {
         setTransitionProgress(parseFloat(btn.getAttribute('data-dbg-p')), true);
+      });
+    });
+
+    if (constellationSliderEl) {
+      constellationSliderEl.addEventListener('input', (e) => {
+        interruptAutoPlay();
+        setTargetProgress(parseFloat(e.target.value), true);
+      });
+    }
+    debugBarEl.querySelectorAll('[data-dbg-const]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        interruptAutoPlay();
+        setTargetProgress(parseFloat(btn.getAttribute('data-dbg-const')), true);
       });
     });
 
@@ -1840,7 +2227,7 @@
         setTargetProgress(0.205, true);
       } else if (hash === '#disciplines' || hash === '#skills') {
         interruptAutoPlay();
-        setTargetProgress(TRANSITION_T_END, true);
+        setTargetProgress(TRANSITION_T_OVERVIEW, true);
       } else if (hash === '#dispatch' || hash === '#contact') {
         interruptAutoPlay();
         setTargetProgress(1.0, true);
@@ -1875,15 +2262,17 @@
       } else if (hash === '#works' || hash === '#projects') {
         currentProgress = targetProgress = 0.205; // Direct load on Projects skips flight
       } else if (hash === '#disciplines' || hash === '#skills') {
-        currentProgress = targetProgress = TRANSITION_T_END;
+        currentProgress = targetProgress = TRANSITION_T_OVERVIEW;
       }
     }
     updateSectorState();
     updateTelemetryHud();
+    triggerEvent('update', currentProgress);
     syncVisualHandoff(currentProgress, 0.0);
     if (window.GalaxyJourney && typeof window.GalaxyJourney.updateSector01VisualStaging === 'function') {
       window.GalaxyJourney.updateSector01VisualStaging(currentProgress);
     }
+    triggerEvent('settled', currentProgress);
 
     // Start RAF update loop
     lastFrameTime = performance.now();
