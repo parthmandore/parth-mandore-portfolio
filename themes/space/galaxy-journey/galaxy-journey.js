@@ -47,7 +47,7 @@
       sector: 'SECTOR // ALPHA • FLAGSHIP ARTIFACT',
       constellation: 'RAG ARCHITECTURE & SEMANTIC VECTORS',
       description: 'An AI-powered GitHub repository analysis platform that performs static code analysis, architecture topology detection, semantic repository search, RAG-based Q&A, security insights, and recruiter-friendly repository reports.',
-      image: 'assets/repomentor.png',
+      image: 'shared/assets/repomentor.png',
       demo: 'https://repomentor.vercel.app',
       github: 'https://github.com/parthmandore/RepoMentor-AI',
       technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'pgvector', 'ONNX FastEmbed', 'Docker'],
@@ -79,7 +79,7 @@
       sector: 'SECTOR // BETA • VISION MATRIX',
       constellation: 'COMPUTER VISION & BIOMECHANICS',
       description: 'A real-time, browser-based AI personal trainer and workout tracking application using high-frequency computer vision pose tracking to monitor biomechanics, count repetitions, assess posture, and offer instant audio-visual coaching cues.',
-      image: 'assets/gymbuddy.png',
+      image: 'shared/assets/gymbuddy.png',
       github: 'https://github.com/parthmandore/GymBuddy-AI-Trainer',
       technologies: ['MediaPipe Vision', 'TypeScript', 'Next.js', 'Supabase', 'Web Audio API'],
       color: '#22D3EE',
@@ -109,7 +109,7 @@
       sector: 'SECTOR // GAMMA • GENERATIVE SYNTHESIS',
       constellation: 'GENERATIVE NLP & ATS OPTIMIZATION',
       description: 'An AI-powered career development platform that helps users analyze resumes, optimize ATS compatibility, and streamline professional workflows with automated generative insights.',
-      image: 'assets/career-ai.png',
+      image: 'shared/assets/career-ai.png',
       github: 'https://github.com/parthmandore/career-ai-platform',
       technologies: ['LangGraph', 'Gemini API', 'Python', 'Django REST', 'React', 'Docker'],
       color: '#A78BFA',
@@ -138,7 +138,7 @@
       sector: 'SECTOR // DELTA • REGRESSION CURRENT',
       constellation: 'MACHINE LEARNING & PREDICTIVE REGRESSION',
       description: 'Machine Learning-based burnout risk prediction and proactive wellness advisory platform predicting risk from sleep, stress, exercise, screen time, and work hours using Random Forest regression models.',
-      image: 'assets/mindpulse.png',
+      image: 'shared/assets/mindpulse.png',
       github: 'https://github.com/parthmandore/MindPulse-AI',
       technologies: ['Python', 'Scikit-Learn', 'Random Forest', 'Pandas', 'NumPy'],
       color: '#06D6A0',
@@ -168,7 +168,7 @@
       sector: 'SECTOR // EPSILON • RESONANT FIELD',
       constellation: 'AUDIO STREAMING & PRECISION INTERFACE',
       description: 'A responsive, pixel-perfect frontend replica of the Spotify web player interface engineered for intuitive music discovery, interactive playback controls, and playlist navigation.',
-      image: 'assets/spotify.png',
+      image: 'shared/assets/spotify.png',
       github: 'https://github.com/parthmandore/Spotify_Clone',
       technologies: ['JavaScript ES6+', 'HTML5 Audio', 'CSS3 Flexbox/Grid', 'Web Audio API'],
       color: '#1DB954',
@@ -198,7 +198,7 @@
       sector: 'SECTOR // ZETA • KINETIC VOLCANO',
       constellation: 'HIGH-THROUGHPUT BACKEND & REDIRECTION',
       description: 'A high-throughput URL shortening service converting long URLs into unique short links with sub-millisecond redirection, optimized short-code generation, and clean layered architecture.',
-      image: 'assets/url-shortner.jpeg',
+      image: 'shared/assets/url-shortner.jpeg',
       github: 'https://github.com/parthmandore/url-shortener-api',
       technologies: ['Java 17', 'Spring Boot 3', 'Spring Data JPA', 'REST APIs', 'Swagger / OpenAPI'],
       color: '#F97316',
@@ -227,7 +227,7 @@
       sector: 'SECTOR // ETA • COGNITIVE HORIZON',
       constellation: 'ACCESSIBILITY & LOCALIZED SPEECH SYSTEMS',
       description: 'An offline-first assistive mobile app designed for children with dyslexia and dysgraphia. Selected as a Top 25 National Finalist at Ideathon 2025 out of hundreds of entries across India.',
-      image: 'assets/gyan.svg',
+      image: 'shared/assets/gyan.svg',
       demo: 'https://github.com/parthmandore/Gyan-Deployed',
       github: 'https://github.com/parthmandore/Gyan',
       technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zustand', 'Expo Speech'],
@@ -1088,20 +1088,27 @@
     }
 
     if (t <= 0.19) {
-      // 1. Central Star (Sun) - Visible ONLY when Black Hole has fully left the screen (p > 0.52)
-      // On the front page (Home, p=0.00 to p<=0.52), the Sun is completely hidden.
-      // Once the camera has turned and the black hole has fully exited the screen (p > 0.52),
-      // the Sun fades in and grows smoothly as we approach the Solar System.
-      if (p <= 0.52) {
+      // 1. Central Star (Sun) & Planetary System - Emerges together at p = 0.29 per user specification
+      // On the front page (Home, p=0.00 to p<=0.20), Black Hole zooms out and vanishes at p=0.20.
+      // From p=0.21 to 0.28, camera yawing occurs.
+      // At p >= 0.29, Sun + Planets emerge TOGETHER in smooth emergence movement.
+      if (p < 0.29) {
         if (centralStarGroup) centralStarGroup.visible = false;
         if (centralStarMesh) centralStarMesh.visible = false;
         if (starCoronaMesh) starCoronaMesh.visible = false;
         if (coreLight) coreLight.intensity = 0.0;
         if (coreWarmLight) coreWarmLight.intensity = 0.0;
         if (ambientLight) ambientLight.intensity = 0.015;
+        if (planetsGroup) {
+          planetsGroup.visible = false;
+          planetsGroup.scale.set(0.001, 0.001, 0.001);
+          planetMeshes.forEach(pm => { if (pm.group) pm.group.visible = false; });
+        }
+        if (orbitalRingsGroup) orbitalRingsGroup.visible = false;
+        if (asteroidBeltGroup) asteroidBeltGroup.visible = false;
       } else {
-        const sunP = Math.min(1.0, (p - 0.52) / 0.48);
-        const sunScale = 0.08 + 0.92 * Math.pow(sunP, 1.75);
+        const sunP = Math.min(1.0, (p - 0.29) / 0.71);
+        const sunScale = 0.20 + 0.80 * Math.pow(sunP, 1.15);
         if (centralStarGroup) {
           centralStarGroup.visible = true;
           centralStarGroup.scale.set(sunScale, sunScale, sunScale);
@@ -1111,28 +1118,21 @@
         }
         if (starCoronaMesh) {
           starCoronaMesh.visible = true;
-          const coronaOpacity = Math.min(1.0, sunP * 1.6) * (0.35 + 0.65 * sunP);
+          const coronaOpacity = Math.min(1.0, sunP * 1.5) * (0.50 + 0.50 * sunP);
           if (starCoronaMesh.material) starCoronaMesh.material.opacity = coronaOpacity;
-          const coronaScale = 0.10 + 0.90 * Math.pow(sunP, 1.6);
+          const coronaScale = 0.22 + 0.78 * Math.pow(sunP, 1.15);
           starCoronaMesh.scale.set(coronaScale, coronaScale, coronaScale);
         }
-        if (coreLight) coreLight.intensity = 0.3 + 2.5 * sunP;
-        if (coreWarmLight) coreWarmLight.intensity = 0.15 + 1.25 * sunP;
-        if (ambientLight) ambientLight.intensity = 0.015 + 0.035 * sunP;
-      }
+        if (coreLight) coreLight.intensity = 0.6 + 2.4 * sunP;
+        if (coreWarmLight) coreWarmLight.intensity = 0.35 + 1.25 * sunP;
+        if (ambientLight) ambientLight.intensity = 0.020 + 0.035 * sunP;
 
-      // 2. Planets (0.75 - 0.92 Approach): resolve as small lit discs (crescents facing the Sun)
-      if (planetsGroup) {
-        if (p < 0.72) {
-          planetsGroup.visible = false;
-          planetsGroup.scale.set(0.001, 0.001, 0.001);
-          planetMeshes.forEach(pm => {
-            if (pm.group) pm.group.visible = false;
-          });
-        } else {
+        // 2. Planets: Emerge alongside the Sun immediately (user: "bring planets with it too")
+        if (planetsGroup) {
           planetsGroup.visible = true;
-          const pAlpha = Math.min(1.0, (p - 0.72) / 0.18);
-          planetsGroup.scale.set(1.0, 1.0, 1.0);
+          const pAlpha = Math.min(1.0, sunP * 1.5);
+          const pScale = 0.30 + 0.70 * Math.pow(sunP, 1.15);
+          planetsGroup.scale.set(pScale, pScale, pScale);
           planetMeshes.forEach(pm => {
             if (pm.group) pm.group.visible = true;
             if (pm.mesh && pm.mesh.material) {
@@ -1141,15 +1141,11 @@
             }
           });
         }
-      }
 
-      // 3. Orbit Lines (fade in last 0.85 - 0.96 and stay very faint)
-      if (orbitalRingsGroup) {
-        if (p < 0.84) {
-          orbitalRingsGroup.visible = false;
-        } else {
+        // 3. Orbit Lines (fade in with the planets and stay subtle)
+        if (orbitalRingsGroup) {
           orbitalRingsGroup.visible = true;
-          const rAlpha = Math.min(1.0, (p - 0.84) / 0.12);
+          const rAlpha = Math.min(1.0, sunP * 1.3);
           orbitalRingsGroup.children.forEach(ring => {
             if (ring.material) {
               ring.material.opacity = 0.18 * rAlpha;
@@ -1157,18 +1153,18 @@
             }
           });
         }
-      }
 
-      // 4. Asteroid Belt (fades in 0.88 - 0.98)
-      if (asteroidBeltGroup) {
-        if (p < 0.88) {
-          asteroidBeltGroup.visible = false;
-        } else {
-          asteroidBeltGroup.visible = true;
-          const aAlpha = Math.min(1.0, (p - 0.88) / 0.10);
-          if (instancedAsteroidMesh && instancedAsteroidMesh.material) {
-            instancedAsteroidMesh.material.opacity = aAlpha;
-            instancedAsteroidMesh.material.transparent = true;
+        // 4. Asteroid Belt (fades in as approach deepens)
+        if (asteroidBeltGroup) {
+          if (sunP < 0.20) {
+            asteroidBeltGroup.visible = false;
+          } else {
+            asteroidBeltGroup.visible = true;
+            const aAlpha = Math.min(1.0, (sunP - 0.20) / 0.80);
+            if (instancedAsteroidMesh && instancedAsteroidMesh.material) {
+              instancedAsteroidMesh.material.opacity = aAlpha;
+              instancedAsteroidMesh.material.transparent = true;
+            }
           }
         }
       }
@@ -1190,7 +1186,7 @@
         dossier.style.opacity = '0';
         dossier.style.pointerEvents = 'none';
       }
-    } else if (t <= 0.572) {
+    } else if (t < 0.570) {
       // Sector 02: Sol-7 Planetary Survey (Full solar system visibility up to Planet 07)
       if (scene && scene.fog) scene.fog.density = 0.00065;
       if (camera && Math.abs(camera.near - 1.0) > 0.05) {
@@ -1241,25 +1237,47 @@
         hudEl.style.visibility = 'visible';
         hudEl.style.pointerEvents = 'auto';
       }
-    } else {
-      // Planet 07 -> Sky Map Continuous Transition (p in [0, 1]): NO POP-OUT!
-      // Every visual element fades strictly as a continuous function of transitionProgress.
-      const p = Math.max(0.0, Math.min(1.0, (t - 0.572) / (0.850 - 0.572)));
+    } else if (t <= 0.636) {
+      // ── LEG A: SOLAR SYSTEM DEPARTURE -> SKY MAP (0.572 -> 0.636) ──
+      const pA = Math.max(0.0, Math.min(1.0, (t - 0.572) / (0.636 - 0.572)));
       const smooth = (a, b, x) => {
         const u = Math.max(0.0, Math.min(1.0, (x - a) / Math.max(0.0001, b - a)));
         return u * u * (3.0 - 2.0 * u);
       };
 
-      const orbitAlpha = 1.0 - smooth(0.00, 0.24, p);
-      const planetAlpha = 1.0 - smooth(0.18, 0.56, p);
-      const sunAlpha = 1.0 - smooth(0.24, 0.64, p);
-      const hudAlpha = 1.0 - smooth(0.00, 0.10, p);
+      // Step 1: Planet card and reticle fade smoothly as continuous functions of progress
+      const cardAlpha = 1.0 - smooth(0.00, 0.16, pA);
+      const reticle = document.getElementById('galaxyPlanetReticle');
+      if (reticle) {
+        reticle.style.opacity = cardAlpha.toFixed(3);
+        if (cardAlpha <= 0.005) {
+          reticle.classList.remove('is-sector02-active', 'is-scanning', 'is-locked');
+        }
+      }
+      const dossier = document.getElementById('galaxyDossierCard');
+      if (dossier) {
+        dossier.style.opacity = cardAlpha.toFixed(3);
+        dossier.style.pointerEvents = cardAlpha > 0.05 ? 'auto' : 'none';
+        dossier.style.transform = `translateY(${((1.0 - cardAlpha) * 24).toFixed(1)}px) scale(${(0.96 + 0.04 * cardAlpha).toFixed(3)})`;
+        if (cardAlpha <= 0.005) {
+          dossier.style.display = 'none';
+        } else {
+          dossier.style.display = 'flex';
+        }
+      }
+
+      // Step 1: Planet recedes by perspective, then fades smoothly across Step 1 into Step 2
+      const planetAlpha = 1.0 - smooth(0.00, 0.42, pA);
+      const sunAlpha = 1.0 - smooth(0.04, 0.42, pA);
+
+      // By pA >= 0.42, camera has turned ~25° away; solar system leaves frame -> FULL CULL
+      const solVis = pA < 0.42;
 
       if (scene && scene.fog) {
-        scene.fog.density = 0.00065 * (1.0 - smooth(0.0, 0.28, p));
+        scene.fog.density = 0.00065 * (1.0 - smooth(0.0, 0.28, pA));
       }
       if (camera) {
-        const desiredNear = 1.0 + 7.0 * smooth(0.12, 0.40, p);
+        const desiredNear = 1.0 + 7.0 * smooth(0.12, 0.40, pA);
         if (Math.abs(camera.near - desiredNear) > 0.15) {
           camera.near = desiredNear;
           camera.updateProjectionMatrix();
@@ -1267,66 +1285,57 @@
       }
 
       if (centralStarGroup) {
-        const sunVis = sunAlpha > 0.003;
-        centralStarGroup.visible = sunVis;
-        centralStarGroup.scale.setScalar(Math.max(0.01, 1.0 - smooth(0.20, 0.65, p) * 0.72));
+        centralStarGroup.visible = solVis;
+        centralStarGroup.scale.setScalar(solVis ? Math.max(0.01, 1.0 - smooth(0.0, 0.28, pA) * 0.88) : 0.0);
       }
       if (centralStarMesh) {
-        centralStarMesh.visible = sunAlpha > 0.003;
+        centralStarMesh.visible = solVis;
         if (centralStarMesh.material) {
           centralStarMesh.material.transparent = true;
           centralStarMesh.material.opacity = sunAlpha;
         }
       }
       if (starCoronaMesh) {
-        starCoronaMesh.visible = sunAlpha > 0.003;
+        starCoronaMesh.visible = solVis;
         if (starCoronaMesh.material) {
           starCoronaMesh.material.transparent = true;
           starCoronaMesh.material.opacity = sunAlpha;
         }
-        starCoronaMesh.scale.setScalar(Math.max(0.01, 1.0 - smooth(0.20, 0.65, p) * 0.65));
+        starCoronaMesh.scale.setScalar(Math.max(0.01, 1.0 - smooth(0.0, 0.28, pA) * 0.88));
       }
       if (coreLight) coreLight.intensity = 2.8 * sunAlpha;
       if (coreWarmLight) coreWarmLight.intensity = 1.4 * sunAlpha;
       if (ambientLight) ambientLight.intensity = 0.015 + 0.265 * planetAlpha;
 
       if (planetsGroup) {
-        const pVis = planetAlpha > 0.003;
-        planetsGroup.visible = pVis;
-        planetsGroup.scale.set(1, 1, 1); // Real 3D camera pullback provides true perspective shrinkage
+        planetsGroup.visible = solVis;
+        planetsGroup.scale.set(1, 1, 1);
         planetMeshes.forEach(pm => {
-          if (pm.group) pm.group.visible = pVis;
+          if (pm.group) pm.group.visible = solVis;
           if (pm.mesh && pm.mesh.material) {
             pm.mesh.material.transparent = true;
             pm.mesh.material.opacity = planetAlpha;
           }
-        });
-      }
-      if (orbitalRingsGroup) {
-        const oVis = orbitAlpha > 0.003;
-        orbitalRingsGroup.visible = oVis;
-        orbitalRingsGroup.children.forEach(ring => {
-          if (ring.material) {
-            ring.material.transparent = true;
-            if (!ring.userData.baseOpacity) ring.userData.baseOpacity = ring.material.opacity || 0.45;
-            ring.material.opacity = ring.userData.baseOpacity * orbitAlpha;
+          if (pm.atmosMesh && pm.atmosMesh.material) {
+            pm.atmosMesh.material.transparent = true;
+            pm.atmosMesh.material.opacity = planetAlpha;
           }
         });
       }
+      if (orbitalRingsGroup) {
+        orbitalRingsGroup.visible = solVis;
+      }
       if (asteroidBeltGroup) {
-        asteroidBeltGroup.visible = planetAlpha > 0.003;
-        if (instancedAsteroidMesh && instancedAsteroidMesh.material) {
-          instancedAsteroidMesh.material.transparent = true;
-          instancedAsteroidMesh.material.opacity = planetAlpha;
-        }
+        asteroidBeltGroup.visible = solVis;
       }
 
       if (hudEl) {
-        if (hudAlpha > 0.005) {
+        // Sol-7 dossier HUD elements fade out cleanly
+        if (cardAlpha > 0.005) {
           hudEl.style.display = 'flex';
-          hudEl.style.opacity = hudAlpha.toFixed(3);
+          hudEl.style.opacity = cardAlpha.toFixed(3);
           hudEl.style.visibility = 'visible';
-          hudEl.style.pointerEvents = hudAlpha > 0.4 ? 'auto' : 'none';
+          hudEl.style.pointerEvents = cardAlpha > 0.4 ? 'auto' : 'none';
         } else {
           hudEl.style.display = 'none';
           hudEl.style.opacity = '0';
@@ -1334,14 +1343,44 @@
           hudEl.style.pointerEvents = 'none';
         }
       }
-      if (hudAlpha <= 0.005) {
-        const reticle = document.getElementById('galaxyPlanetReticle');
-        if (reticle) reticle.style.opacity = '0';
-        const dossier = document.getElementById('galaxyDossierCard');
-        if (dossier) {
-          dossier.style.opacity = '0';
-          dossier.style.pointerEvents = 'none';
-        }
+    } else {
+      // Past Sky Map: Solar System is permanently culled (0 solar-system pixels on screen)
+      if (centralStarGroup) {
+        centralStarGroup.visible = false;
+        centralStarGroup.scale.set(0, 0, 0);
+      }
+      if (centralStarMesh) centralStarMesh.visible = false;
+      if (starCoronaMesh) {
+        starCoronaMesh.visible = false;
+        starCoronaMesh.scale.set(0, 0, 0);
+      }
+      if (planetsGroup) {
+        planetsGroup.visible = false;
+        planetsGroup.scale.set(0.001, 0.001, 0.001);
+        planetMeshes.forEach(pm => { if (pm.group) pm.group.visible = false; });
+      }
+      if (orbitalRingsGroup) orbitalRingsGroup.visible = false;
+      if (asteroidBeltGroup) asteroidBeltGroup.visible = false;
+      if (coreLight) coreLight.intensity = 0.0;
+      if (coreWarmLight) coreWarmLight.intensity = 0.0;
+      if (hudEl) {
+        hudEl.style.display = 'none';
+        hudEl.style.opacity = '0';
+        hudEl.style.visibility = 'hidden';
+        hudEl.style.pointerEvents = 'none';
+      }
+      const reticle = document.getElementById('galaxyPlanetReticle');
+      if (reticle) {
+        reticle.style.display = 'none';
+        reticle.style.opacity = '0';
+        reticle.classList.remove('is-sector02-active', 'is-scanning', 'is-locked');
+      }
+      const dossier = document.getElementById('galaxyDossierCard');
+      if (dossier) {
+        dossier.style.opacity = '0';
+        dossier.style.pointerEvents = 'none';
+        dossier.style.display = 'none';
+        dossier.classList.remove('is-arrival-active', 'is-active');
       }
     }
   }
@@ -1365,16 +1404,29 @@
       databases: { x: -0.64, y: -0.38, scale: 0.130, rotation:  0.52 },
       cs:        { x:  0.18, y: -0.26, scale: 0.135, rotation: -0.35 },
       tools:     { x:  0.72, y: -0.14, scale: 0.130, rotation:  0.44 }
+    },
+    // Portrait mobile / narrow vertical sky layout: staggered top-to-bottom distribution
+    SKY_MAP_PORTRAIT: {
+      languages: { x: -0.40, y:  0.63, scale: 0.088, rotation: -0.35 },
+      backend:   { x:  0.40, y:  0.46, scale: 0.094, rotation:  0.30 },
+      frontend:  { x: -0.40, y:  0.27, scale: 0.090, rotation: -0.45 },
+      ai:        { x:  0.40, y:  0.09, scale: 0.094, rotation: -0.18 },
+      tools:     { x: -0.40, y: -0.09, scale: 0.088, rotation:  0.38 },
+      cs:        { x:  0.40, y: -0.27, scale: 0.090, rotation: -0.32 },
+      databases: { x: -0.04, y: -0.46, scale: 0.088, rotation:  0.42 }
     }
   };
 
   let skyMapGroup = null;
   let skyMapMilkyWayMesh = null;
   let skyMapMilkyWayMat = null;
+  let skySkyboxMesh = null;
   let skyMapPoints = null;
   let skyMapPointsMat = null;
   let skyMapLines = null;
   let skyMapLinesMat = null;
+  let skyMapDashedRing = null;
+  let skyMapDashedRingMat = null;
   let skyMapLabelsOverlay = null;
   let skyMapHintEl = null;
   let skyMapBasePositions = null;
@@ -1387,6 +1439,13 @@
   let skyMouseNormY = 0;
   let smoothSkyMouseX = 0;
   let smoothSkyMouseY = 0;
+  let skyFaceStarCount = 0;
+  let skyFaceTierACount = 0;
+  let skyFaceFirstVertexIdx = 0;
+  let skyFaceViewportRect = null;
+  let skyContactConstellationLayout = null;
+  let skyFaceLastComputedRectKey = '';
+  let skyFaceDataCache = null;
 
   // Phase 3 & Phase 4: Interactive Sky Map + Open/Close Zoom + 0.4s 3D-to-2D Handoff
   const DETAIL_ZOOM_FRAC = 0.50;       // Swift, responsive zoom flight with seamless crossfade
@@ -1406,6 +1465,13 @@
     const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
     const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
     return { cam, fwd, right, up };
+  }
+
+  function getSkyMapSlot(secKey, aspect) {
+    if (aspect < 0.78 && SKY_MAP_CONFIG.SKY_MAP_PORTRAIT && SKY_MAP_CONFIG.SKY_MAP_PORTRAIT[secKey]) {
+      return SKY_MAP_CONFIG.SKY_MAP_PORTRAIT[secKey];
+    }
+    return SKY_MAP_CONFIG.SKY_MAP[secKey];
   }
 
   function createMilkyWayCanvasTexture() {
@@ -1541,7 +1607,7 @@
     scene.add(skyMapGroup);
 
     const basis = getSkyMapBasis();
-    const aspect = Math.max(0.55, Math.min(2.1, (containerEl?.clientWidth || window.innerWidth) / Math.max(1, containerEl?.clientHeight || window.innerHeight)));
+    const aspect = Math.max(0.45, Math.min(2.1, (containerEl?.clientWidth || window.innerWidth) / Math.max(1, containerEl?.clientHeight || window.innerHeight)));
 
     // 1. Procedural Milky Way Plane (disabled to ensure deep pure black cosmic sky with zero white fade)
     const mwTex = createMilkyWayCanvasTexture();
@@ -1606,7 +1672,7 @@
 
     // 2A. Constellation Stars (placed along SKY_CAM_POS -> SKY_MAP rays at varied depths)
     sectors.forEach((sec, secIdx) => {
-      const slot = SKY_MAP_CONFIG.SKY_MAP[sec.key];
+      const slot = getSkyMapSlot(sec.key, aspect);
       if (!slot) return;
 
       const cosR = Math.cos(slot.rotation);
@@ -1621,6 +1687,7 @@
       itemContainer.className = 'sky-map-item';
       itemContainer.setAttribute('data-sector-key', sec.key);
       itemContainer.setAttribute('data-sector-idx', String(secIdx));
+      itemContainer.style.opacity = '0';
       itemContainer.setAttribute('role', 'button');
       itemContainer.setAttribute('tabindex', '0');
       itemContainer.setAttribute('aria-label', `Open ${sec.title} constellation (${sec.techCount} technologies)`);
@@ -1703,12 +1770,14 @@
       });
 
       // Exact bounding-box bottom placement (~32px below lowest star of this constellation for clean separation)
+      const labelGap = aspect < 0.78 ? 0.048 : 0.076;
       const labelNdcX = sec.stars.length > 0 ? (sumStarNdcX / sec.stars.length) : slot.x;
-      const labelNdcY = (Number.isFinite(minStarNdcY) ? minStarNdcY : (slot.y - slot.scale)) - 0.076;
+      const labelNdcY = (Number.isFinite(minStarNdcY) ? minStarNdcY : (slot.y - slot.scale)) - labelGap;
       const centerWorld = ndcToSkyWorld(labelNdcX, labelNdcY, 2200, basis, aspect);
 
       const pillBtn = document.createElement('div');
       pillBtn.className = 'sky-map-label-pill';
+      pillBtn.style.opacity = '0';
       pillBtn.setAttribute('aria-label', `${sec.title} constellation (${sec.techCount} technologies)`);
       pillBtn.style.setProperty('--sector-color', sec.color || '#F59E0B');
       pillBtn.style.setProperty('--sector-rgb', sec.rgb || '245, 158, 11');
@@ -1766,94 +1835,189 @@
       });
     });
 
-    // 2B. 3 Spatial Depth Layers for Genuine 3D Cosmic Depth
-    // Spectral colors: authentic B-V temperatures (O/B blue-white, A/F pure white, G yellow-white, K warm amber)
+    // 2B. Starfield Architecture & Integrated Scroll-Driven Element Convergence
+    // Order inside BufferGeometry (ONE draw call, FPS-watchdog safe):
+    //   1) Constellation stars (skyMapStarMeta, 0 .. M-1)
+    //   2) Tier A Merge Stars: 340 existing background parallax stars across Layers 1 & 2
+    //   3) Tier B Merge Stars: 620 deep-sky stars streaking from all corners into every Contact element
+    //   4) Persistent Ambient Stars (Layers 0, 1, 2) remaining free in cosmic parallax
     const temps = ['blue-white', 'white', 'white', 'yellow', 'orange'];
+    const faceCount = 960;
+    const faceTierACount = 340;
+    skyFaceStarCount = faceCount;
+    skyFaceTierACount = faceTierACount;
+    skyFaceFirstVertexIdx = starRecords.length;
 
-    // Layer 0: Immense Distance Field (480 tiny faint stars with near-zero parallax)
-    // Includes 2 faint distant open star clusters (Messier-style natural celestial grouping)
-    const cluster1Center = { x: 0.82, y: 0.55 };
-    const cluster2Center = { x: -0.92, y: -0.68 };
+    const contactPose = getContactCameraPose(basis, aspect);
+    const contactBasisFwd = contactPose.lookContact.clone().sub(contactPose.camContact).normalize();
+    const contactBasisRight = new THREE.Vector3().crossVectors(contactBasisFwd, new THREE.Vector3(0, 1, 0)).normalize();
+    const contactBasisUp = new THREE.Vector3().crossVectors(contactBasisRight, contactBasisFwd).normalize();
 
-    for (let i = 0; i < 480; i++) {
-      let ndcX, ndcY;
-      // 18% of distant stars form natural stellar clusters
-      if (i < 45) {
-        // Cluster 1 (Pleiades-like open cluster)
-        ndcX = cluster1Center.x + (rand() - 0.5) * 0.28;
-        ndcY = cluster1Center.y + (rand() - 0.5) * 0.22;
-      } else if (i < 85) {
-        // Cluster 2 (Hyades-like open cluster)
-        ndcX = cluster2Center.x + (rand() - 0.5) * 0.32;
-        ndcY = cluster2Center.y + (rand() - 0.5) * 0.26;
-      } else {
-        // Broad cosmic field
-        ndcX = (rand() * 2 - 1) * 2.35;
-        ndcY = (rand() * 2 - 1) * 1.95;
+    // Helper: deterministic point along camera-to-contact corridor so travelling stars fill the flight
+    const sampleCorridorStar = (layer, idxSeed, towardContact) => {
+      if (towardContact) {
+        const spanU = ((idxSeed * 0.6180339887) % 1.0);
+        const rx = (rand() * 2 - 1) * 1.95;
+        const ry = (rand() * 2 - 1) * 1.55;
+        const dist = layer === 2 ? (820 + rand() * 980) : (1650 + rand() * 1950);
+        const orig = basis.cam.clone().lerp(contactPose.camContact, 0.25 + spanU * 0.75);
+        return orig
+          .addScaledVector(contactBasisFwd, dist)
+          .addScaledVector(contactBasisRight, rx * dist * 0.56 * Math.max(1.0, aspect * 0.65))
+          .addScaledVector(contactBasisUp, ry * dist * 0.42);
       }
+      const spanX = layer === 0 ? 2.45 : (layer === 1 ? 1.95 : 1.55);
+      const spanY = layer === 0 ? 2.05 : (layer === 1 ? 1.65 : 1.35);
+      const depth = layer === 0 ? (3600 + rand() * 1650) : (layer === 1 ? (1850 + rand() * 1550) : (850 + rand() * 920));
+      return ndcToSkyWorld((rand() * 2 - 1) * spanX, (rand() * 2 - 1) * spanY, depth, basis, aspect);
+    };
 
-      // Immense distance: 3600 to 5200 AU
-      const depth = 3600 + rand() * 1600;
-      const worldPos = ndcToSkyWorld(ndcX, ndcY, depth, basis, aspect);
-      const rgb = tempToRgbArray(temps[Math.floor(rand() * temps.length)]);
-      const lum = Math.pow(rand(), 4.2);
+    // Pass A: Tier A Merge Stars (existing visible background stars from Layers 1 & 2 across full sky)
+    const faceStartRecordIdx = starRecords.length;
+    for (let f = 0; f < faceTierACount; f++) {
+      const layer = (f % 3 === 0) ? 2 : 1;
+      const rx = (rand() * 2 - 1) * 2.25;
+      const ry = (rand() * 2 - 1) * 1.75;
+      const depth = layer === 2 ? (860 + rand() * 960) : (1850 + rand() * 1650);
+      const origBase = (f % 2 === 0) ? basis.cam : contactPose.camContact;
+      const worldPos = origBase.clone()
+        .addScaledVector(contactBasisFwd, depth)
+        .addScaledVector(contactBasisRight, rx * depth * 0.46 * Math.max(1.0, aspect * 0.7))
+        .addScaledVector(contactBasisUp, ry * depth * 0.40);
+      const tempIdx = (f % 7 === 0) ? 3 : ((f % 11 === 0) ? 0 : 1);
+      const rgb = tempToRgbArray(temps[tempIdx]);
+      const su = (f * 0.6180339887) % 1.0;
+      const sv = (f * 0.3819660113) % 1.0;
+      const angle = (su * 13.7 + sv * 23.1 + f * 1.618) * Math.PI * 2.0;
+      const radialArc = new THREE.Vector3(Math.cos(angle), Math.sin(angle), (rand() - 0.5) * 0.75).normalize();
 
       starRecords.push({
         kind: 2,
-        layer: 0,
+        layer,
         worldPos,
         rgb,
-        size: 3.2 + lum * 2.8,
-        brightness: 0.15 + lum * 0.28,
+        size: layer === 2 ? (7.2 + rand() * 3.0) : (5.4 + rand() * 3.6),
+        brightness: layer === 2 ? (0.58 + rand() * 0.34) : (0.36 + rand() * 0.38),
         hasSpikes: 0.0,
         phase: rand() * Math.PI * 2,
-        revealOrder: 0
+        revealOrder: 0,
+        faceIdx: f,
+        faceRole: 1.0,
+        faceVNorm: sv,
+        faceBright: 0.72 + (f % 5) * 0.06,
+        faceDelay: Math.min(1.0, (f / Math.max(1, faceTierACount)) * 0.56 + sv * 0.24 + rand() * 0.14),
+        faceScale: 0.85,
+        faceCurve: radialArc
       });
     }
 
-    // Layer 1: Intermediate Field (240 medium stars with gentle parallax)
-    for (let i = 0; i < 240; i++) {
-      const ndcX = (rand() * 2 - 1) * 1.85;
-      const ndcY = (rand() * 2 - 1) * 1.55;
-      // Mid distance: 1900 to 3400 AU
-      const depth = 1900 + rand() * 1500;
-      const worldPos = ndcToSkyWorld(ndcX, ndcY, depth, basis, aspect);
-      const rgb = tempToRgbArray(temps[Math.floor(rand() * temps.length)]);
-      const lum = Math.pow(rand(), 3.2);
+    // Pass B: Tier B Merge Stars (hidden until Leg 3 departure, stream from all sky corners into icons/elements)
+    for (let f = faceTierACount; f < faceCount; f++) {
+      const depth = 2200 + rand() * 2900;
+      const spanX = (rand() * 2 - 1) * 2.35;
+      const spanY = (rand() * 2 - 1) * 1.85;
+      const worldPos = contactPose.camContact.clone()
+        .addScaledVector(contactBasisFwd, depth)
+        .addScaledVector(contactBasisRight, spanX * depth * 0.46 * Math.max(1.0, aspect * 0.7))
+        .addScaledVector(contactBasisUp, spanY * depth * 0.40);
+      const su = (f * 0.7548776662) % 1.0;
+      const sv = (f * 0.5698402910) % 1.0;
+      const angle = (su * 19.3 + sv * 31.7 + f * 0.754) * Math.PI * 2.0;
+      const radialArc = new THREE.Vector3(Math.cos(angle), Math.sin(angle), (rand() - 0.4) * 0.85).normalize();
+      const fracB = (f - faceTierACount) / Math.max(1, faceCount - faceTierACount);
 
       starRecords.push({
         kind: 2,
         layer: 1,
         worldPos,
-        rgb,
-        size: 5.5 + lum * 4.5,
-        brightness: 0.32 + lum * 0.45,
+        rgb: [0.97, 0.985, 1.0],
+        size: 3.6 + ((f % 7) * 0.35),
+        brightness: 0.0,
         hasSpikes: 0.0,
         phase: rand() * Math.PI * 2,
-        revealOrder: 0
+        revealOrder: 0,
+        faceIdx: f,
+        faceRole: 2.0,
+        faceVNorm: sv,
+        faceBright: 0.78 + (f % 4) * 0.05,
+        faceDelay: Math.min(1.0, fracB * 0.56 + sv * 0.24 + rand() * 0.16),
+        faceScale: 0.90,
+        faceCurve: radialArc
       });
     }
 
-    // Layer 2: Foreground Stardust & Near Stars (65 stars with noticeable parallax)
-    for (let i = 0; i < 65; i++) {
-      const ndcX = (rand() * 2 - 1) * 1.45;
-      const ndcY = (rand() * 2 - 1) * 1.25;
-      // Near distance: 850 to 1750 AU (close to camera)
-      const depth = 850 + rand() * 900;
-      const worldPos = ndcToSkyWorld(ndcX, ndcY, depth, basis, aspect);
+    // Pass C: Persistent Ambient Background Stars (3 true depth layers; placed last for safe watchdog culling)
+    const cluster1Center = { x: 0.82, y: 0.55 };
+    const cluster2Center = { x: -0.92, y: -0.68 };
+
+    // Layer 0: Distant ambient stars (380 across sky map + contact vista)
+    for (let i = 0; i < 380; i++) {
+      let worldPos;
+      if (i < 42) {
+        const ndcX = cluster1Center.x + (rand() - 0.5) * 0.28;
+        const ndcY = cluster1Center.y + (rand() - 0.5) * 0.22;
+        worldPos = ndcToSkyWorld(ndcX, ndcY, 3700 + rand() * 1450, basis, aspect);
+      } else if (i < 78) {
+        const ndcX = cluster2Center.x + (rand() - 0.5) * 0.32;
+        const ndcY = cluster2Center.y + (rand() - 0.5) * 0.26;
+        worldPos = ndcToSkyWorld(ndcX, ndcY, 3700 + rand() * 1450, basis, aspect);
+      } else {
+        worldPos = sampleCorridorStar(0, i, i % 3 === 0);
+      }
+      const rgb = tempToRgbArray(temps[Math.floor(rand() * temps.length)]);
+      const lum = Math.pow(rand(), 4.0);
+      starRecords.push({
+        kind: 2,
+        layer: 0,
+        worldPos,
+        rgb,
+        size: 3.1 + lum * 2.8,
+        brightness: 0.16 + lum * 0.28,
+        hasSpikes: 0.0,
+        phase: rand() * Math.PI * 2,
+        revealOrder: 0,
+        faceIdx: -1,
+        faceRole: 0.0
+      });
+    }
+
+    // Layer 1: Intermediate Parallax Ambient Field (180 stars)
+    for (let i = 0; i < 180; i++) {
+      const worldPos = sampleCorridorStar(1, i + 400, i % 2 === 0);
+      const rgb = tempToRgbArray(temps[Math.floor(rand() * temps.length)]);
+      const lum = Math.pow(rand(), 3.1);
+      starRecords.push({
+        kind: 2,
+        layer: 1,
+        worldPos,
+        rgb,
+        size: 5.2 + lum * 4.2,
+        brightness: 0.30 + lum * 0.44,
+        hasSpikes: 0.0,
+        phase: rand() * Math.PI * 2,
+        revealOrder: 0,
+        faceIdx: -1,
+        faceRole: 0.0
+      });
+    }
+
+    // Layer 2: Foreground Stardust & Near Ambient Stars (70 stars with vivid 3D travel parallax)
+    for (let i = 0; i < 70; i++) {
+      const worldPos = sampleCorridorStar(2, i + 700, i % 2 === 0);
       const rgb = tempToRgbArray(temps[Math.floor(rand() * temps.length)]);
       const lum = Math.pow(rand(), 2.8);
-
       starRecords.push({
         kind: 2,
         layer: 2,
         worldPos,
         rgb,
-        size: 7.5 + lum * 3.5,
-        brightness: 0.62 + lum * 0.35,
+        size: 7.4 + lum * 3.4,
+        brightness: 0.58 + lum * 0.34,
         hasSpikes: 0.0,
         phase: rand() * Math.PI * 2,
-        revealOrder: 0
+        revealOrder: 0,
+        faceIdx: -1,
+        faceRole: 0.0
       });
     }
 
@@ -1864,7 +2028,11 @@
     const sizes = new Float32Array(total);
     const detailSizes = new Float32Array(total);
     const secIds = new Float32Array(total);
-    const attrsMeta = new Float32Array(total * 4); // x: brightness, y: phase, z: hasSpikes, w: kind/reveal
+    const attrsMeta = new Float32Array(total * 4);   // x: brightness, y: phase, z: layer(0/1/2), w: kind/reveal
+    const facePositions = new Float32Array(total * 3); // x,y,z target in world space at P_CONTACT
+    const faceMeta = new Float32Array(total * 4);      // x: vNorm(0..1), y: faceBright, z: delay, w: faceScale
+    const faceCurve = new Float32Array(total * 3);     // radial/spiral detour vector during flight
+    const faceRoles = new Float32Array(total);         // 0=ambient/constellation, 1=Tier A, 2=Tier B
 
     for (let i = 0; i < total; i++) {
       const r = starRecords[i];
@@ -1879,8 +2047,19 @@
       secIds[i] = r.kind === 0 ? r.secIdx : -1.0;
       attrsMeta[i * 4 + 0] = r.brightness;
       attrsMeta[i * 4 + 1] = r.phase;
-      attrsMeta[i * 4 + 2] = r.hasSpikes;
+      attrsMeta[i * 4 + 2] = (r.layer !== undefined) ? r.layer : 1.0;
       attrsMeta[i * 4 + 3] = r.kind === 0 ? (0.1 + r.revealOrder) : (r.kind === 1 ? -1.0 : -2.0);
+      faceRoles[i] = r.faceRole || 0.0;
+
+      if (r.faceRole > 0.5) {
+        faceMeta[i * 4 + 0] = r.faceVNorm;
+        faceMeta[i * 4 + 1] = r.faceBright;
+        faceMeta[i * 4 + 2] = r.faceDelay;
+        faceMeta[i * 4 + 3] = r.faceScale;
+        faceCurve[i * 3 + 0] = r.faceCurve.x;
+        faceCurve[i * 3 + 1] = r.faceCurve.y;
+        faceCurve[i * 3 + 2] = r.faceCurve.z;
+      }
     }
 
     skyMapBasePositions = new Float32Array(positions);
@@ -1892,7 +2071,13 @@
     ptsGeo.setAttribute('aDetailSize', new THREE.BufferAttribute(detailSizes, 1));
     ptsGeo.setAttribute('aSecIdx', new THREE.BufferAttribute(secIds, 1));
     ptsGeo.setAttribute('aMeta', new THREE.BufferAttribute(attrsMeta, 4));
+    ptsGeo.setAttribute('aFacePos', new THREE.BufferAttribute(facePositions, 3));
+    ptsGeo.setAttribute('aFaceMeta', new THREE.BufferAttribute(faceMeta, 4));
+    ptsGeo.setAttribute('aFaceCurve', new THREE.BufferAttribute(faceCurve, 3));
+    ptsGeo.setAttribute('aFaceRole', new THREE.BufferAttribute(faceRoles, 1));
     ptsGeo.userData.totalCount = total;
+    ptsGeo.userData.faceStartIdx = faceStartRecordIdx;
+    ptsGeo.userData.faceEndIdx = faceStartRecordIdx + faceCount;
 
     skyMapPointsMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -1905,7 +2090,18 @@
         uActiveDetailSec: { value: -1.0 },
         uDetailZoom: { value: 0.0 },
         uDetailFadeOut: { value: 1.0 },
-        uGather: { value: 0.0 }
+        uStarZoomDim: { value: 1.0 },
+        uGather: { value: 0.0 },
+        uLeg3Fly: { value: 0.0 },
+        uLeg3Gather: { value: 0.0 },
+        uLeg3DepartFade: { value: 1.0 },
+        uWaveGate: { value: 0.0 },
+        uHoloSettle: { value: 0.0 },
+        uFaceSizeScale: { value: 1.0 },
+        uMouseOffset: { value: new THREE.Vector2(0.0, 0.0) },
+        uCamFwd: { value: contactBasisFwd.clone() },
+        uCamRight: { value: contactBasisRight.clone() },
+        uCamUp: { value: contactBasisUp.clone() }
       },
       vertexShader: `
         attribute vec3 aColor;
@@ -1913,6 +2109,11 @@
         attribute float aDetailSize;
         attribute float aSecIdx;
         attribute vec4 aMeta;
+        attribute vec3 aFacePos;
+        attribute vec4 aFaceMeta;
+        attribute vec3 aFaceCurve;
+        attribute float aFaceRole;
+
         uniform float uPixelRatio;
         uniform float uTransitionP;
         uniform float uTime;
@@ -1921,10 +2122,23 @@
         uniform float uActiveDetailSec;
         uniform float uDetailZoom;
         uniform float uDetailFadeOut;
+        uniform float uStarZoomDim;
         uniform float uGather;
+        uniform float uLeg3Fly;
+        uniform float uLeg3Gather;
+        uniform float uLeg3DepartFade;
+        uniform float uWaveGate;
+        uniform float uHoloSettle;
+        uniform float uFaceSizeScale;
+        uniform vec2 uMouseOffset;
+        uniform vec3 uCamFwd;
+        uniform vec3 uCamRight;
+        uniform vec3 uCamUp;
+
         varying vec3 vColor;
         varying float vAlpha;
         varying float vSpikes;
+        varying float vFaceMix;
 
         float smoothstepLocal(float a, float b, float x) {
           float u = clamp((x - a) / max(0.0001, b - a), 0.0, 1.0);
@@ -1932,13 +2146,13 @@
         }
 
         void main() {
-          vColor = aColor;
-
+          vec3 col = aColor;
           float baseBright = aMeta.x;
           float phase = aMeta.y;
+          float layerIdx = aMeta.z;
           float kindTag = aMeta.w;
 
-          // Star brightness curve across transitionProgress:
+          // Star brightness curve across Sky Map entry transitionProgress
           float vis = smoothstepLocal(0.15, 0.45, uTransitionP);
           if (kindTag > 0.0) {
             float seqStart = 0.44 + (kindTag - 0.1) * 0.62;
@@ -1953,41 +2167,100 @@
           if (aSecIdx >= 0.0) {
             if (uHoveredSector >= -0.5 && uDetailZoom <= 0.01) {
               float isHov = 1.0 - step(0.25, abs(aSecIdx - uHoveredSector));
-              // Balanced contrast: hovered constellation is crisp and distinct (1.35x), other constellations gently dimmed (0.32x)
               hoverBoost = mix(0.32, 1.35, isHov);
             }
             if (uActiveDetailSec >= -0.5) {
               activeMatch = 1.0 - step(0.25, abs(aSecIdx - uActiveDetailSec));
               float otherFade = 1.0 - smoothstepLocal(0.0, 0.45, uDetailZoom);
-              detailVis = mix(otherFade, uDetailFadeOut, activeMatch);
+              detailVis = mix(otherFade, 1.0, activeMatch);
+              if (activeMatch > 0.5) {
+                hoverBoost = mix(1.0, 1.45, uDetailZoom);
+              }
             }
+            // Gently fade constellation stars into cosmic background on final departure toward Contact
+            detailVis *= uLeg3DepartFade;
+            // Completely hide behind constellation cluster when user inspects a specific technology star
+            detailVis *= uStarZoomDim;
+          } else {
+            // Completely dim ambient corridor stars while technology detail inspection view is open
+            hoverBoost *= mix(0.0, 1.0, uStarZoomDim);
           }
 
-          vSpikes = 0.0; // Strictly realistic round point stars with zero artificial cross spikes
+          vSpikes = 0.0;
 
-          // Scintillation / atmospheric twinkling with asynchronous frequencies per star:
-          float freq = 1.1 + fract(phase * 4.3) * 2.5;
-          float twinkle = uReducedMotion > 0.5 ? 1.0 : (1.0 + 0.07 * sin(uTime * freq + phase) + 0.03 * cos(uTime * (freq * 1.6) + phase * 2.1));
-          vAlpha = baseBright * vis * twinkle * hoverBoost * detailVis;
+          float freq = 1.2 + fract(phase * 4.3) * 2.8;
+          float twinkle = uReducedMotion > 0.5
+            ? 1.0
+            : (1.0 + 0.13 * sin(uTime * freq + phase) + 0.06 * cos(uTime * (freq * 1.7) + phase * 2.3));
+          float starBrightness = mix(baseBright, baseBright * 1.35 + 0.25, activeMatch * uDetailZoom);
 
-          float ptSize = mix(aSize * (0.90 + 0.15 * vis), aDetailSize, activeMatch * uDetailZoom);
+          float detailBaseSize = aDetailSize * 1.35;
+          float ptSize = mix(aSize * (0.90 + 0.15 * vis), detailBaseSize, activeMatch * uDetailZoom);
           if (hoverBoost > 1.15) {
-            ptSize *= 1.12; // Subtle, elegant expansion - never an explosive blob
+            ptSize *= (1.0 + (hoverBoost - 1.0) * 0.28);
           } else if (hoverBoost < 0.45) {
-            ptSize *= 0.88; // Subtle dim
+            ptSize *= 0.88;
           }
 
           vec3 displacedPos = position;
-          if (uGather > 0.001) {
-            float distToBeam = length(position.xy - vec2(280.0, -180.0));
-            float influence = smoothstep(340.0, 40.0, distToBeam) * uGather;
-            vec3 gatherOffset = vec3(
-              sin(aMeta.y * 12.3) * 16.0,
-              cos(aMeta.y * 8.7) * 18.0,
-              0.0
-            );
-            displacedPos += gatherOffset * influence;
+          float alpha = starBrightness * vis * twinkle * hoverBoost * detailVis;
+          float faceBlend = 0.0;
+
+          if (aFaceRole > 0.5) {
+            // Tier A (1.0): existing background stars; Tier B (2.0): emerging deep-corridor stars
+            float isTierB = step(1.5, aFaceRole);
+            float s0 = isTierB > 0.5 ? (0.12 + aFaceMeta.z * 0.44) : (0.03 + aFaceMeta.z * 0.30);
+            float span = isTierB > 0.5 ? 0.40 : 0.46;
+            float localU = clamp((uLeg3Gather - s0) / span, 0.0, 1.0);
+            float conv = localU * localU * localU * (localU * (localU * 6.0 - 15.0) + 10.0);
+            faceBlend = conv;
+
+            // Curved trajectory bending from broad background star paths into the facial constellation
+            vec3 flightPos = position - uCamFwd * (uLeg3Fly * mix(190.0, 310.0, 1.0 - isTierB));
+            float arcAmp = sin(conv * 3.14159265) * mix(165.0, 250.0, isTierB);
+            displacedPos = mix(flightPos, aFacePos, conv) + aFaceCurve * arcAmp;
+
+            // Subtle top-to-bottom scanning wave: coherent shimmer without distorting facial identity
+            float waveCycle = fract(uTime / 3.8);
+            float waveHeadY = mix(-0.18, 1.18, waveCycle);
+            float dy = aFaceMeta.x - waveHeadY;
+            float waveEnv = exp(-(dy * dy) / (2.0 * 0.095 * 0.095));
+            float activeWave = (uReducedMotion > 0.5 ? 0.0 : waveEnv) * uWaveGate * smoothstepLocal(0.55, 1.0, conv);
+
+            float groupWaveX = sin(aFacePos.x * 0.015 + aFaceMeta.x * 10.0 + uTime * 2.5);
+            float groupWaveY = cos(aFacePos.y * 0.017 - aFacePos.x * 0.011 + uTime * 2.0);
+            displacedPos += (-uCamFwd * 20.0 + uCamRight * (groupWaveX * 4.6) + uCamUp * (groupWaveY * 3.4 - dy * 12.0)) * activeWave;
+
+            // Natural astronomical convergence: faint cosmic flare along the landing perimeter/underline, then dissolve smoothly as solid UI appears
+            float starModeAlpha = isTierB > 0.5
+              ? (smoothstepLocal(0.0, 0.24, localU) * (0.45 + 0.55 * conv))
+              : starBrightness * vis * twinkle * (1.0 + 0.55 * sin(conv * 3.14159265));
+            float mergePulse = exp(-pow((uHoloSettle - 0.26) / 0.24, 2.0)) * 0.35;
+            float fadeIntoSolid = 1.0 - smoothstepLocal(0.28, 0.90, uHoloSettle);
+            float faceBright = (0.58 + 0.42 * aFaceMeta.y) * (1.0 + mergePulse) * (0.90 + 0.10 * twinkle) * fadeIntoSolid;
+            alpha = mix(starModeAlpha, faceBright, smoothstepLocal(0.20, 0.88, conv));
+
+            // Realistic warm-ivory & pale-gold starlight (matches hexagonal yellow aesthetic naturally)
+            vec3 crispStarCol = mix(vec3(0.95, 0.96, 1.0), vec3(1.0, 0.93, 0.78), clamp(conv * 0.75, 0.0, 1.0));
+            col = mix(col, crispStarCol, smoothstepLocal(0.16, 0.82, conv));
+
+            float flyPulse = 1.0 + 0.32 * sin(conv * 3.14159265);
+            float facePtSize = (1.8 + aFaceMeta.w * 1.4) * uFaceSizeScale * mix(1.0, 0.35, uHoloSettle);
+            float flyStartSize = (isTierB > 0.5 ? (1.8 + localU * 2.4) : ptSize) * flyPulse;
+            ptSize = mix(flyStartSize, facePtSize, smoothstepLocal(0.18, 0.92, conv));
+          } else if (aSecIdx < -0.5) {
+            // Free persistent ambient background stars: 3D differential speed relative to moving camera in Leg 3
+            float layerSpeed = layerIdx > 1.5 ? 430.0 : (layerIdx > 0.5 ? 195.0 : 48.0);
+            displacedPos -= uCamFwd * (uLeg3Fly * layerSpeed);
+            float ambParallax = smoothstepLocal(0.35, 1.0, uWaveGate) * (1.0 - uReducedMotion);
+            float depthMult = layerIdx > 1.5 ? 16.0 : (layerIdx > 0.5 ? 7.5 : 2.2);
+            displacedPos += (uCamRight * uMouseOffset.x + uCamUp * uMouseOffset.y) * depthMult * ambParallax;
+            alpha *= (1.0 + 0.32 * uLeg3Fly);
           }
+
+          vColor = col;
+          vAlpha = alpha;
+          vFaceMix = faceBlend;
 
           vec4 mvPos = modelViewMatrix * vec4(displacedPos, 1.0);
           gl_PointSize = ptSize * uPixelRatio;
@@ -1999,17 +2272,22 @@
         varying vec3 vColor;
         varying float vAlpha;
         varying float vSpikes;
+        varying float vFaceMix;
 
         void main() {
           vec2 uv = gl_PointCoord - vec2(0.5);
           float d = length(uv) * 2.0;
           if (d > 1.0) discard;
 
-          // High-fidelity astronomical point-source PSF (Airy disk pinpoint core + Moffat atmospheric halo):
-          float core = exp(-d * d * 56.0);
-          float halo = pow(1.0 + d * d * 18.0, -2.4) * 0.42;
+          // Bright pinpoint stellar PSF with tight warm-white optical halo (crystal crisp facial features)
+          float core = exp(-d * d * mix(52.0, 28.0, vFaceMix));
+          float halo = mix(
+            pow(1.0 + d * d * 16.0, -2.1) * 0.58,
+            exp(-d * d * 6.8) * 0.42,
+            vFaceMix
+          );
           float intensity = clamp(core + halo, 0.0, 1.0);
-          vec3 col = mix(vColor, vec3(1.0), core * 0.88);
+          vec3 col = mix(vColor, vec3(1.0), core * mix(0.94, 1.0, vFaceMix));
           gl_FragColor = vec4(col, intensity * vAlpha * uOpacity);
         }
       `,
@@ -2047,7 +2325,56 @@
     skyMapLines.renderOrder = 6;
     skyMapGroup.add(skyMapLines);
 
-    // 4. Distant Contact Transmission Beacon (Leg 3 approach cruise, 0.88 <= t <= 0.94)
+    // 3B. 3D Broken Dashed Orbital Guide Ring with Radial Ticks (Gate 1 Requirement #3)
+    const ringVerts = [];
+    const arcSegments = [
+      { start: 0.12, end: 1.48 },
+      { start: 1.78, end: 3.12 },
+      { start: 3.44, end: 4.92 },
+      { start: 5.18, end: 6.12 }
+    ];
+    // Unit radius ring in XY plane, scaled and positioned dynamically in updateSkyMapStage
+    arcSegments.forEach(seg => {
+      const arcLen = seg.end - seg.start;
+      const numDashes = Math.max(3, Math.floor(arcLen * 20));
+      const dashStep = arcLen / numDashes;
+      for (let d = 0; d < numDashes; d++) {
+        const a0 = seg.start + d * dashStep;
+        const a1 = a0 + dashStep * 0.50;
+        ringVerts.push(Math.cos(a0), Math.sin(a0), 0.0);
+        ringVerts.push(Math.cos(a1), Math.sin(a1), 0.0);
+      }
+    });
+    // Radial tick marks every 30 degrees (inside active arcs)
+    for (let deg = 0; deg < 360; deg += 30) {
+      const theta = (deg * Math.PI) / 180;
+      const inArc = arcSegments.some(seg => theta >= seg.start && theta <= seg.end);
+      if (!inArc) continue;
+      const rIn = 0.976;
+      const rOut = 1.024;
+      ringVerts.push(Math.cos(theta) * rIn, Math.sin(theta) * rIn, 0.0);
+      ringVerts.push(Math.cos(theta) * rOut, Math.sin(theta) * rOut, 0.0);
+    }
+    const ringGeo = new THREE.BufferGeometry();
+    ringGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ringVerts), 3));
+    skyMapDashedRingMat = new THREE.LineBasicMaterial({
+      color: 0xcedaf0,
+      transparent: true,
+      opacity: 0.0,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    skyMapDashedRing = new THREE.LineSegments(ringGeo, skyMapDashedRingMat);
+    skyMapDashedRing.renderOrder = 7;
+    skyMapGroup.add(skyMapDashedRing);
+
+    // Precompute detail positions for ALL 7 constellations & final star portrait targets
+    skyFaceLastComputedRectKey = '';
+    computeAllDetailStarTargets();
+    computeFaceStarTargets();
+
+    // 4. Hidden/legacy beacon placeholder kept inactive so only astronomical stars appear in Leg 3
     const beaconCanvas = document.createElement('canvas');
     beaconCanvas.width = 64;
     beaconCanvas.height = 64;
@@ -2139,12 +2466,15 @@
     refCam.updateProjectionMatrix();
 
     // Read exact 2D Detail View pixel targets from TechnologyConstellation so last 3D frame matches within <1px
-    const metrics = (window.TechnologyConstellation && typeof window.TechnologyConstellation.getLayoutMetrics === 'function')
-      ? window.TechnologyConstellation.getLayoutMetrics()
-      : null;
+    const metrics = (window.TechnologyConstellation && typeof window.TechnologyConstellation.getSectorLayoutMetrics === 'function')
+      ? window.TechnologyConstellation.getSectorLayoutMetrics(secIdx)
+      : ((window.TechnologyConstellation && typeof window.TechnologyConstellation.getLayoutMetrics === 'function')
+          ? window.TechnologyConstellation.getLayoutMetrics()
+          : null);
     if (!metrics || !metrics.stars) return;
 
     const starByLocal = new Map(metrics.stars.map(s => [s.idx, s]));
+    let anyMoved = false;
     skyMapStarMeta.forEach(m => {
       if (m.secIdx !== secIdx) return;
       const tStar = starByLocal.get(m.localIdx);
@@ -2154,7 +2484,264 @@
       const p3 = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(refCam);
       const rayDir = p3.sub(camZoom).normalize();
       m.detailWorldPos.copy(camZoom).addScaledVector(rayDir, 2200.0);
+      anyMoved = true;
     });
+
+    if (anyMoved && skyMapPoints) {
+      const mCtrl = window.MasterJourneyController;
+      const masterT = mCtrl ? mCtrl.getProgress() : null;
+      const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+      if (typeof masterT === 'number' && Math.abs(masterT - WAYPOINTS[secIdx]) <= 0.010) {
+        const ptsPosAttr = skyMapPoints.geometry.getAttribute('position');
+        skyMapStarMeta.forEach(m => {
+          if (m.secIdx === secIdx) {
+            m.worldPos.copy(m.detailWorldPos);
+            const i3 = m.recordIndex * 3;
+            ptsPosAttr.array[i3 + 0] = m.worldPos.x;
+            ptsPosAttr.array[i3 + 1] = m.worldPos.y;
+            ptsPosAttr.array[i3 + 2] = m.worldPos.z;
+          }
+        });
+        ptsPosAttr.needsUpdate = true;
+      }
+    }
+  }
+
+  function getContactCameraPose(basis, aspect) {
+    const b = basis || getSkyMapBasis();
+    const camContact = b.cam.clone()
+      .addScaledVector(b.fwd, 1100)
+      .addScaledVector(b.right, 820)
+      .addScaledVector(b.up, -480);
+    const lookContact = camContact.clone()
+      .addScaledVector(b.fwd, 1200)
+      .addScaledVector(b.right, 260)
+      .addScaledVector(b.up, -120);
+    return { camContact, lookContact, fov: 46.0 };
+  }
+
+  function getDefaultContactLayout(w, h) {
+    if (w <= 900) {
+      const centerRect = {
+        left: Math.round(w * 0.5 - 165),
+        top: Math.round(Math.max(82, h * 0.10)),
+        width: 330,
+        height: 118
+      };
+      const hexRects = [];
+      const metaRects = [];
+      const startY = 232;
+      for (let i = 0; i < 6; i++) {
+        hexRects.push({ left: 22, top: startY + i * 74, width: 56, height: 63 });
+        metaRects.push({ left: 92, top: startY + i * 74 + 12, width: 210, height: 38 });
+      }
+      return { centerRect, hexRects, metaRects };
+    }
+
+    const arenaW = h <= 850 ? Math.min(1290, w * 0.95) : Math.min(1320, w * 0.95);
+    const arenaH = h <= 850 ? Math.min(560, h - 118) : Math.min(650, h - 128);
+    const arenaL = (w - arenaW) * 0.5;
+    const arenaT = (h - arenaH) * 0.5;
+    const hexW = h <= 850 ? 68 : 80;
+    const hexH = h <= 850 ? 76 : 90;
+    const centerRect = {
+      left: Math.round(w * 0.5 - (h <= 850 ? 190 : 220)),
+      top: Math.round(h * 0.5 - 70),
+      width: h <= 850 ? 380 : 440,
+      height: 140
+    };
+    const cy1 = Math.round(arenaT + arenaH * 0.18 - hexH * 0.5);
+    const cy2 = Math.round(arenaT + arenaH * 0.50 - hexH * 0.5);
+    const cy3 = Math.round(arenaT + arenaH * 0.82 - hexH * 0.5);
+    const hexRects = [
+      { left: Math.round(arenaL + arenaW * 0.105), top: cy1, width: hexW, height: hexH },
+      { left: Math.round(arenaL + arenaW * 0.895 - 265), top: cy1, width: hexW, height: hexH },
+      { left: Math.round(arenaL + arenaW * 0.03), top: cy2, width: hexW, height: hexH },
+      { left: Math.round(arenaL + arenaW * 0.965 - 220), top: cy2, width: hexW, height: hexH },
+      { left: Math.round(arenaL + arenaW * 0.105), top: cy3, width: hexW, height: hexH },
+      { left: Math.round(arenaL + arenaW * 0.895 - 190), top: cy3, width: hexW, height: hexH }
+    ];
+    const metaRects = hexRects.map(hr => ({
+      left: hr.left + hexW + 14,
+      top: hr.top + Math.round(hexH * 0.22),
+      width: 170,
+      height: 44
+    }));
+    return { centerRect, hexRects, metaRects };
+  }
+
+  function computeFaceStarTargets(rectOverride) {
+    if (typeof THREE === 'undefined' || !skyMapPoints || !skyMapPoints.geometry) return;
+
+    const w = window.innerWidth || (containerEl && containerEl.clientWidth) || 1366;
+    const h = window.innerHeight || (containerEl && containerEl.clientHeight) || 768;
+    const aspect = Math.max(0.45, Math.min(2.4, w / Math.max(1, h)));
+
+    const fallbackLayout = getDefaultContactLayout(w, h);
+    const layout = skyContactConstellationLayout || {
+      centerRect: rectOverride || skyFaceViewportRect || fallbackLayout.centerRect,
+      hexRects: fallbackLayout.hexRects,
+      metaRects: fallbackLayout.metaRects
+    };
+    const centerRect = layout.centerRect || fallbackLayout.centerRect;
+    const hexRects = (layout.hexRects && layout.hexRects.length === 6) ? layout.hexRects : fallbackLayout.hexRects;
+    const metaRects = (layout.metaRects && layout.metaRects.length === 6) ? layout.metaRects : fallbackLayout.metaRects;
+
+    const rectKey = `${w}x${h}:${Math.round(centerRect.left)},${Math.round(centerRect.top)},${Math.round(centerRect.width)}|` +
+      hexRects.map(r => `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)}`).join(';');
+    if (rectKey === skyFaceLastComputedRectKey) return;
+    skyFaceLastComputedRectKey = rectKey;
+
+    const basis = getSkyMapBasis();
+    const { camContact, lookContact, fov } = getContactCameraPose(basis, aspect);
+    const refCam = new THREE.PerspectiveCamera(fov, aspect, 1.0, 7500);
+    refCam.position.copy(camContact);
+    refCam.up.set(0, 1, 0);
+    refCam.lookAt(lookContact);
+    refCam.updateMatrixWorld();
+    refCam.updateProjectionMatrix();
+
+    const facePosAttr = skyMapPoints.geometry.getAttribute('aFacePos');
+    const faceMetaAttr = skyMapPoints.geometry.getAttribute('aFaceMeta');
+    if (!facePosAttr || !faceMetaAttr) return;
+
+    const startIdx = skyMapPoints.geometry.userData.faceStartIdx || 0;
+    const totalCount = skyFaceStarCount || ((skyMapPoints.geometry.userData.faceEndIdx || startIdx) - startIdx);
+
+    // Exact pointy-top hexagon vertices matching SVG viewBox="0 0 100 112" polygon="50,3 95,28 95,84 50,109 5,84 5,28"
+    const HEX_VERTS = [
+      [0.50, 0.027],
+      [0.95, 0.250],
+      [0.95, 0.750],
+      [0.50, 0.973],
+      [0.05, 0.750],
+      [0.05, 0.250]
+    ];
+
+    const perHexTotal = 104;
+    const perHexEdge = 86;
+    const totalHexStars = Math.min(totalCount, 6 * perHexTotal);
+    const perMetaStars = 28;
+    const totalMetaStars = Math.min(totalCount - totalHexStars, 6 * perMetaStars);
+
+    const pVec = new THREE.Vector3();
+    const rayDir = new THREE.Vector3();
+
+    for (let i = 0; i < totalCount; i++) {
+      let sx, sy, starDepthZ, scaleTag;
+
+      if (i < totalHexStars) {
+        // Stars converge naturally onto the 6 yellow hexagonal borders (no overlapping center blob)
+        const hIdx = i % 6;
+        const localK = Math.floor(i / 6);
+        const hr = hexRects[hIdx];
+
+        if (localK < perHexEdge) {
+          const edgeIdx = localK % 6;
+          const segT = (Math.floor(localK / 6) + 0.5) / Math.ceil(perHexEdge / 6);
+          const vA = HEX_VERTS[edgeIdx];
+          const vB = HEX_VERTS[(edgeIdx + 1) % 6];
+          sx = hr.left + (vA[0] + (vB[0] - vA[0]) * segT) * hr.width;
+          sy = hr.top + (vA[1] + (vB[1] - vA[1]) * segT) * hr.height;
+          starDepthZ = ((localK % 5) - 2) * 7.0;
+          scaleTag = 0.72;
+        } else {
+          // Subtle delicate inner hexagon guide trace
+          const icIdx = localK - perHexEdge;
+          const icTotal = Math.max(1, perHexTotal - perHexEdge);
+          const edgeIdx = icIdx % 6;
+          const segT = (Math.floor(icIdx / 6) + 0.5) / Math.max(1, Math.ceil(icTotal / 6));
+          const vA = HEX_VERTS[edgeIdx];
+          const vB = HEX_VERTS[(edgeIdx + 1) % 6];
+          const shrink = 0.84;
+          const px = 0.5 + (vA[0] + (vB[0] - vA[0]) * segT - 0.5) * shrink;
+          const py = 0.5 + (vA[1] + (vB[1] - vA[1]) * segT - 0.5) * shrink;
+          sx = hr.left + px * hr.width;
+          sy = hr.top + py * hr.height;
+          starDepthZ = ((icIdx % 4) - 1.5) * 6.0;
+          scaleTag = 0.56;
+        }
+      } else if (i < totalHexStars + totalMetaStars) {
+        // Stars gather smoothly along the sleek contact underline baseline beneath each label (NO fake letter dots)
+        const mRel = i - totalHexStars;
+        const mIdx = mRel % 6;
+        const localM = Math.floor(mRel / 6);
+        const mr = metaRects[mIdx];
+        const frac = (localM + 0.5) / perMetaStars;
+        sx = mr.left + frac * mr.width;
+        sy = mr.top + mr.height - 1.5;
+        starDepthZ = ((localM % 4) - 1.5) * 6.0;
+        scaleTag = 0.55;
+      } else {
+        // Center identity: realistic elliptical cosmic constellation aura & thin bottom accent framing PARTH MANDORE (zero dotted typewriter rows across text)
+        const cRel = i - (totalHexStars + totalMetaStars);
+        const cTotal = Math.max(1, totalCount - (totalHexStars + totalMetaStars));
+        const cx = centerRect.left + centerRect.width * 0.5;
+        const cy = centerRect.top + centerRect.height * 0.5;
+        const fracC = (cRel + 0.5) / cTotal;
+        if (cRel % 5 === 0) {
+          // Delicate golden-white divider ray beneath centered bio
+          const spanU = ((cRel / 5) * 0.6180339) % 1.0;
+          sx = cx + (spanU - 0.5) * centerRect.width * 0.56;
+          sy = centerRect.top + centerRect.height + 10;
+          scaleTag = 0.54;
+        } else {
+          // Soft organic elliptical cosmic halo framing the centered identity without obscuring letters
+          const theta = fracC * Math.PI * 2.0 + (cRel % 7) * 0.11;
+          const ringScale = 1.06 + ((cRel % 4) * 0.045);
+          sx = cx + Math.cos(theta) * (centerRect.width * 0.54 * ringScale);
+          sy = cy + Math.sin(theta) * (centerRect.height * 0.60 * ringScale);
+          scaleTag = 0.58;
+        }
+        starDepthZ = ((cRel % 7) - 3) * 14.0;
+      }
+
+      const ndcX = (sx / Math.max(1, w)) * 2.0 - 1.0;
+      const ndcY = 1.0 - (sy / Math.max(1, h)) * 2.0;
+
+      pVec.set(ndcX, ndcY, 0.5).unproject(refCam);
+      rayDir.copy(pVec).sub(camContact).normalize();
+      const faceDist = 1750.0 - starDepthZ;
+      const targetPos = camContact.clone().addScaledVector(rayDir, faceDist);
+      const vIdx = startIdx + i;
+      if (vIdx < facePosAttr.count) {
+        facePosAttr.setXYZ(vIdx, targetPos.x, targetPos.y, targetPos.z);
+        faceMetaAttr.setW(vIdx, scaleTag);
+      }
+    }
+    facePosAttr.needsUpdate = true;
+    faceMetaAttr.needsUpdate = true;
+
+    if (skyMapPointsMat && skyMapPointsMat.uniforms && skyMapPointsMat.uniforms.uFaceSizeScale) {
+      const sizeScale = w < 900 ? 0.56 : 0.90;
+      skyMapPointsMat.uniforms.uFaceSizeScale.value = sizeScale;
+    }
+  }
+
+  function setContactConstellationLayout(layout) {
+    if (!layout || !layout.centerRect) return;
+    skyContactConstellationLayout = layout;
+    skyFaceViewportRect = layout.centerRect;
+    computeFaceStarTargets(layout.centerRect);
+  }
+
+  function setPortraitViewportRect(rect) {
+    if (!rect || typeof rect.width !== 'number' || typeof rect.height !== 'number' || rect.width < 20 || rect.height < 20) {
+      return;
+    }
+    skyFaceViewportRect = {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height
+    };
+    computeFaceStarTargets(skyFaceViewportRect);
+  }
+
+  function computeAllDetailStarTargets() {
+    for (let s = 0; s < 7; s++) {
+      computeDetailStarTargets(s);
+    }
   }
 
   function openConstellation(keyOrIdx) {
@@ -2164,7 +2751,7 @@
       : skyMapSectorCenters.findIndex(s => s.key === keyOrIdx);
     if (idx < 0 || idx >= skyMapSectorCenters.length) return;
 
-    const WAYPOINTS = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
+    const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
     if (window.MasterJourneyController && typeof window.MasterJourneyController.setTargetProgress === 'function') {
       window.MasterJourneyController.setTargetProgress(WAYPOINTS[idx], true);
     }
@@ -2177,7 +2764,7 @@
       detailProgress = 0.0;
       detailMode = 'skymap';
       if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
-        window.TechnologyConstellation.setSharedBackdropMode(false);
+        window.TechnologyConstellation.setSharedBackdropMode(true);
       }
       const discEl = document.getElementById('disciplines');
       if (discEl) {
@@ -2220,7 +2807,7 @@
         detailProgress = 0.0;
         detailMode = 'skymap';
         if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
-          window.TechnologyConstellation.setSharedBackdropMode(false);
+          window.TechnologyConstellation.setSharedBackdropMode(true);
         }
       }
     }
@@ -2234,10 +2821,36 @@
       return u * u * (3.0 - 2.0 * u);
     };
 
-    // Continuous Starfield across all sectors: Stars stay 100% visible across Leg 3 (0.85 -> 1.00)
-    // ONLY constellation lines and interactive labels fade out over 0.85 -> 0.88
-    const lineLeg3Fade = (typeof masterT === 'number' && masterT >= 0.85)
-      ? (1.0 - smooth(0.85, 0.88, masterT))
+    const SECTOR4_WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+    let activeWp = -1;
+    let activeConstellationIdx = -1;
+    const isLeg3Departure = typeof masterT === 'number' && masterT > 0.8882;
+    if (typeof masterT === 'number') {
+      for (let i = 0; i < SECTOR4_WAYPOINTS.length; i++) {
+        const tol = (i === 6) ? 0.0004 : 0.007;
+        if (Math.abs(masterT - SECTOR4_WAYPOINTS[i]) <= tol) {
+          activeWp = i;
+          break;
+        }
+      }
+      if (masterT >= 0.650 && masterT <= 0.920) {
+        let minD = Infinity;
+        for (let i = 0; i < SECTOR4_WAYPOINTS.length; i++) {
+          const d = Math.abs(masterT - SECTOR4_WAYPOINTS[i]);
+          if (d < minD) {
+            minD = d;
+            activeConstellationIdx = i;
+          }
+        }
+      }
+    }
+
+    // Continuous Starfield across all sectors: only constellation wire lines & constellation stars recede past 0.8885
+    const lineLeg3Fade = isLeg3Departure
+      ? (1.0 - smooth(0.889, 0.922, masterT))
+      : 1.0;
+    const departBlend7 = isLeg3Departure
+      ? (1.0 - smooth(0.8882, 0.916, masterT))
       : 1.0;
 
     const disciplinesEl = document.getElementById('disciplines');
@@ -2263,6 +2876,8 @@
 
     skyMapGroup.visible = true;
 
+    const isStarZoomed = Boolean(window.TechnologyConstellation && typeof window.TechnologyConstellation.isStarDetailZoomed === 'function' && window.TechnologyConstellation.isStarDetailZoomed());
+
     const zoomU = Math.max(0.0, Math.min(1.0, detailProgress / DETAIL_ZOOM_FRAC));
     const handoffAlpha = smooth(DETAIL_ZOOM_FRAC, 1.0, detailProgress);
     const activeSecForShader = detailProgress > 0.001 ? detailSectorIdx : -1.0;
@@ -2273,14 +2888,50 @@
       if (skyMapMilkyWayMesh) skyMapMilkyWayMesh.visible = false;
     }
 
-    // 2. Interpolate selected constellation star 3D positions smoothly from Sky Map rays to exact 2D layout targets
+    // 2. Interpolate selected constellation star 3D positions smoothly between Sky Map rays and exact 2D layout targets
+    let activeGlideLeg = -1;
+    let uGlide = 0.0;
+    if (typeof masterT === 'number' && masterT > 0.6725 && masterT <= 0.8890) {
+      for (let k = 0; k < 6; k++) {
+        const wK = SECTOR4_WAYPOINTS[k];
+        const wNext = SECTOR4_WAYPOINTS[k + 1];
+        if (masterT >= (wK - 0.001) && masterT <= (wNext + 0.001)) {
+          activeGlideLeg = k;
+          uGlide = Math.max(0.0, Math.min(1.0, (masterT - wK) / (wNext - wK)));
+          break;
+        }
+      }
+    }
+    const hasActiveGlide = activeGlideLeg >= 0;
+
     if (skyMapPoints && skyMapBasePositions) {
       const ptsPosAttr = skyMapPoints.geometry.getAttribute('position');
       const posBlend = smooth(0.22, 0.96, zoomU);
       let anyMoved = false;
+
+      // Two Views, One Set of Stars - smooth blend between poses across all constellation hops
+      const blendDepart = hasActiveGlide ? Math.max(0.0, 1.0 - smooth(0.0, 0.35, uGlide)) : 0.0;
+      const blendArrive = hasActiveGlide ? smooth(0.40, 0.88, uGlide) : 0.0;
+
       skyMapStarMeta.forEach(m => {
         const i3 = m.recordIndex * 3;
-        if (detailProgress > 0.001 && m.secIdx === detailSectorIdx) {
+        if (hasActiveGlide) {
+          if (m.secIdx === activeGlideLeg) {
+            m.worldPos.copy(m.baseWorldPos).lerp(m.detailWorldPos, blendDepart);
+            anyMoved = true;
+          } else if (m.secIdx === (activeGlideLeg + 1)) {
+            m.worldPos.copy(m.baseWorldPos).lerp(m.detailWorldPos, blendArrive);
+            anyMoved = true;
+          } else {
+            m.worldPos.copy(m.baseWorldPos);
+          }
+        } else if (isLeg3Departure && m.secIdx === 6) {
+          m.worldPos.copy(m.baseWorldPos).lerp(m.detailWorldPos, departBlend7);
+          anyMoved = true;
+        } else if (activeWp >= 0 && m.secIdx === activeWp) {
+          m.worldPos.copy(m.detailWorldPos);
+          anyMoved = true;
+        } else if (detailProgress > 0.001 && m.secIdx === detailSectorIdx) {
           m.worldPos.copy(m.baseWorldPos).lerp(m.detailWorldPos, posBlend);
           anyMoved = true;
         } else {
@@ -2290,44 +2941,195 @@
         ptsPosAttr.array[i3 + 1] = m.worldPos.y;
         ptsPosAttr.array[i3 + 2] = m.worldPos.z;
       });
-      if (anyMoved || detailMode !== 'skymap') {
+      if (anyMoved || hasActiveGlide || detailMode !== 'skymap') {
         ptsPosAttr.needsUpdate = true;
       }
     }
 
-    // 3. Point Cloud Uniforms (identical 1,410 deep-sky stars stay opaque behind Detail View and during Contact)
-    const WAYPOINTS = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
-    let activeConstellationIdx = -1;
-    if (typeof masterT === 'number' && masterT >= 0.650 && masterT <= 0.920) {
-      let minD = Infinity;
-      for (let i = 0; i < WAYPOINTS.length; i++) {
-        const d = Math.abs(masterT - WAYPOINTS[i]);
-        if (d < minD) {
-          minD = d;
-          activeConstellationIdx = i;
+    // 2B. 3D Dashed Ring with Radial Ticks
+    if (skyMapDashedRing && skyMapDashedRingMat) {
+      let ringOpacity = 0.0;
+      let targetRingSec = 0;
+
+      if (hasActiveGlide) {
+        if (uGlide <= 0.12) {
+          targetRingSec = activeGlideLeg;
+          ringOpacity = 0.38 * (1.0 - smooth(0.0, 0.10, uGlide));
+        } else if (uGlide >= 0.88) {
+          targetRingSec = activeGlideLeg + 1;
+          ringOpacity = 0.38 * smooth(0.88, 0.96, uGlide);
+        } else {
+          ringOpacity = 0.0;
+        }
+      } else if (detailMode === 'detail' || (typeof masterT === 'number' && activeWp >= 0) || (typeof masterT === 'number' && Math.abs(masterT - 0.6710) <= 0.0007)) {
+        targetRingSec = (activeWp >= 0) ? activeWp : detailSectorIdx;
+        ringOpacity = 0.38;
+      }
+
+      skyMapDashedRing.visible = !isStarZoomed && (ringOpacity > 0.005);
+      skyMapDashedRingMat.opacity = ringOpacity;
+
+      if (skyMapDashedRing.visible) {
+        const basis = getSkyMapBasis();
+        const w = window.innerWidth || containerEl?.clientWidth || 1366;
+        const h = window.innerHeight || containerEl?.clientHeight || 768;
+        const aspect = Math.max(0.45, Math.min(2.4, w / Math.max(1, h)));
+        const pose = getZoomCameraPose(targetRingSec, basis, aspect);
+        const metrics = (window.TechnologyConstellation && typeof window.TechnologyConstellation.getSectorLayoutMetrics === 'function')
+          ? window.TechnologyConstellation.getSectorLayoutMetrics(targetRingSec)
+          : null;
+        const rPx = metrics ? metrics.ringRadius : 175;
+        const targetCx = metrics ? metrics.absCx : w * 0.5;
+        const targetCy = metrics ? metrics.absCy : h * 0.5;
+
+        const activeFov = (camera && camera.fov) ? camera.fov : 42.0;
+        const refCam = new THREE.PerspectiveCamera(activeFov, aspect, 1.0, 7500);
+        refCam.position.copy(pose.camZoom);
+        refCam.up.set(0, 1, 0);
+        refCam.lookAt(pose.lookZoom);
+        refCam.updateMatrixWorld();
+        refCam.updateProjectionMatrix();
+
+        const ndcX = (targetCx / Math.max(1, w)) * 2.0 - 1.0;
+        const ndcY = 1.0 - (targetCy / Math.max(1, h)) * 2.0;
+        const ringPt = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(refCam);
+        const ringRay = ringPt.sub(pose.camZoom).normalize();
+        const camFwd = pose.lookZoom.clone().sub(pose.camZoom).normalize();
+        const planeDist = 2200.0;
+        const rayDist = planeDist / Math.max(0.25, ringRay.dot(camFwd));
+        const rWorld = (rPx / Math.max(1, h)) * (2.0 * planeDist * Math.tan((activeFov * Math.PI / 180) * 0.5));
+
+        skyMapDashedRing.position.copy(pose.camZoom).addScaledVector(ringRay, rayDist);
+        skyMapDashedRing.scale.set(rWorld, rWorld, rWorld);
+        skyMapDashedRing.quaternion.copy(camera.quaternion);
+        skyMapDashedRing.rotateZ(elapsedSec * 0.006); // Slow organic rotation ~0.35 deg/s
+      }
+    }
+
+    // 2C. Coordinate HTML/SVG Cards & Tabs with TechnologyConstellation
+    if (window.TechnologyConstellation) {
+      if (hasActiveGlide) {
+        const targetSec = activeGlideLeg + 1;
+        if (uGlide <= 0.20) {
+          // Takeoff: cards fade out smoothly from 1.0 to 0.0
+          const cAlpha = Math.max(0.0, 1.0 - uGlide / 0.20);
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(cAlpha, cAlpha);
+          }
+        } else if (uGlide < 0.58) {
+          // Deep space cruise: cards hidden while flying across space
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(0.0, 0.0);
+          }
+          if (uGlide >= 0.42 && typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== targetSec) {
+            window.TechnologyConstellation.switchSector(targetSec, { instant: true, skipEntrance: true });
+          }
+        } else if (uGlide < 0.92) {
+          // Approach & Arrival: leader lines draw outward, cards fade in smoothly before settling
+          if (typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== targetSec) {
+            window.TechnologyConstellation.switchSector(targetSec, { instant: true, skipEntrance: true });
+          }
+          const arriveProg = (uGlide - 0.58) / 0.34;
+          const cardA = 0.25 + 0.75 * arriveProg;
+          const leaderA = 0.50 + 0.50 * arriveProg;
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(cardA, leaderA);
+          }
+        } else {
+          // Full Detail reached
+          if (typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== targetSec) {
+            window.TechnologyConstellation.switchSector(targetSec, { instant: true, skipEntrance: true });
+          }
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(1.0, 1.0);
+          }
+        }
+      } else if (typeof masterT === 'number') {
+        const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+        const ARRIVAL_STEPS = [0.670, 0.706, 0.742, 0.778, 0.814, 0.850, 0.886];
+        const arrIdx = ARRIVAL_STEPS.findIndex(wp => Math.abs(masterT - wp) <= 0.0015);
+        const dwellIdx = WAYPOINTS.findIndex(wp => Math.abs(masterT - wp) <= 0.0015);
+
+        if (arrIdx >= 0) {
+          // Constellation Arrival Framing: light technology cards (0.28), crisp arrows & guide rings (0.85)
+          if (typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== arrIdx) {
+            window.TechnologyConstellation.switchSector(arrIdx);
+          }
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(0.28, 0.85);
+          }
+        } else if (dwellIdx >= 0) {
+          // Constellation Full Detail Dwell: full technology cards (1.00), full arrows (1.00)
+          if (typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== dwellIdx) {
+            window.TechnologyConstellation.switchSector(dwellIdx);
+          }
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(1.0, 1.0);
+          }
+        } else if (activeWp >= 0) {
+          if (typeof window.TechnologyConstellation.switchSector === 'function' && window.TechnologyConstellation.getActiveSectorIdx() !== activeWp) {
+            window.TechnologyConstellation.switchSector(activeWp);
+          }
+          if (typeof window.TechnologyConstellation.setHandoffAlpha === 'function') {
+            window.TechnologyConstellation.setHandoffAlpha(1.0, 1.0);
+          }
         }
       }
     }
 
+    // 3. Point Cloud Uniforms (shared GPU universe across Sky Map -> Constellations -> Star-Formed Contact)
+    smoothSkyMouseX += (skyMouseNormX - smoothSkyMouseX) * 0.08;
+    smoothSkyMouseY += (skyMouseNormY - smoothSkyMouseY) * 0.08;
+
     if (skyMapPointsMat) {
+      const mT = typeof masterT === 'number' ? masterT : 0.0;
+      const leg3Fly = mT > 0.888 ? smooth(0.888, 0.986, mT) : 0.0;
+      const leg3Gather = mT > 0.892 ? Math.max(0.0, Math.min(1.0, (mT - 0.892) / (0.962 - 0.892))) : 0.0;
+      const leg3DepartFade = mT > 0.889 ? (1.0 - smooth(0.889, 0.922, mT)) : 1.0;
+      const waveGate = mT > 0.930 ? smooth(0.930, 0.964, mT) : 0.0;
+      const holoSettle = mT > 0.954 ? smooth(0.954, 0.992, mT) : 0.0;
+
       skyMapPointsMat.uniforms.uTime.value = elapsedSec;
       skyMapPointsMat.uniforms.uTransitionP.value = p;
       skyMapPointsMat.uniforms.uOpacity.value = smooth(0.08, 0.35, p);
-      skyMapPointsMat.uniforms.uHoveredSector.value = (hoveredSkySectorIdx >= 0) ? hoveredSkySectorIdx : activeConstellationIdx;
-      skyMapPointsMat.uniforms.uActiveDetailSec.value = (activeConstellationIdx >= 0) ? activeConstellationIdx : (detailProgress > 0.001 ? detailSectorIdx : -1.0);
-      skyMapPointsMat.uniforms.uDetailZoom.value = smooth(0.0, 1.0, zoomU);
-      skyMapPointsMat.uniforms.uDetailFadeOut.value = 1.0 - handoffAlpha;
+      skyMapPointsMat.uniforms.uReducedMotion.value = isReducedMotion ? 1.0 : 0.0;
+      skyMapPointsMat.uniforms.uHoveredSector.value = isLeg3Departure ? -1.0 : ((hoveredSkySectorIdx >= 0) ? hoveredSkySectorIdx : activeConstellationIdx);
+      skyMapPointsMat.uniforms.uActiveDetailSec.value = isLeg3Departure ? -1.0 : ((activeConstellationIdx >= 0) ? activeConstellationIdx : (detailProgress > 0.001 ? detailSectorIdx : -1.0));
+      skyMapPointsMat.uniforms.uDetailZoom.value = isLeg3Departure ? departBlend7 : ((hasActiveGlide || activeWp >= 0) ? 1.0 : smooth(0.0, 1.0, zoomU));
+      skyMapPointsMat.uniforms.uDetailFadeOut.value = 1.0;
+      if (skyMapPointsMat.uniforms.uStarZoomDim) {
+        const targetDim = isStarZoomed ? 0.0 : 1.0;
+        skyMapPointsMat.uniforms.uStarZoomDim.value += (targetDim - skyMapPointsMat.uniforms.uStarZoomDim.value) * 0.50;
+        if (Math.abs(skyMapPointsMat.uniforms.uStarZoomDim.value - targetDim) < 0.015) {
+          skyMapPointsMat.uniforms.uStarZoomDim.value = targetDim;
+        }
+      }
+      if (skyMapPointsMat.uniforms.uLeg3Fly) skyMapPointsMat.uniforms.uLeg3Fly.value = leg3Fly;
+      if (skyMapPointsMat.uniforms.uLeg3Gather) skyMapPointsMat.uniforms.uLeg3Gather.value = leg3Gather;
+      if (skyMapPointsMat.uniforms.uLeg3DepartFade) skyMapPointsMat.uniforms.uLeg3DepartFade.value = leg3DepartFade;
+      if (skyMapPointsMat.uniforms.uWaveGate) skyMapPointsMat.uniforms.uWaveGate.value = waveGate;
+      if (skyMapPointsMat.uniforms.uHoloSettle) skyMapPointsMat.uniforms.uHoloSettle.value = holoSettle;
+      if (skyMapPointsMat.uniforms.uMouseOffset) {
+        skyMapPointsMat.uniforms.uMouseOffset.value.set(smoothSkyMouseX, smoothSkyMouseY);
+      }
       if (skyMapPointsMat.uniforms.uGather) {
-        skyMapPointsMat.uniforms.uGather.value = (typeof masterT === 'number' && masterT >= 0.93)
-          ? smooth(0.93, 0.98, masterT)
-          : 0.0;
+        skyMapPointsMat.uniforms.uGather.value = leg3Gather;
       }
     }
 
-    // 4. Delicate Constellation Lines Drawing (0.590 -> 0.635) and fade out at 0.915 -> 0.945
+    // 4. Delicate Constellation Lines Drawing:
+    // Screen gap rule: min(12 px, 25% of line length), pale sector tint (35-50% opacity, distance fade)
+    const isLegA = typeof masterT === 'number' && masterT <= 0.636;
+    const pA = isLegA
+      ? Math.max(0.0, Math.min(1.0, (masterT - 0.572) / (0.636 - 0.572)))
+      : (typeof masterT === 'number' && masterT > 0.636 ? 1.0 : smooth(0.68, 0.88, p));
+
     let lineDraw = 1.0;
-    if (typeof masterT === 'number') {
-      lineDraw = smooth(0.590, 0.635, masterT);
+    if (isLegA) {
+      lineDraw = smooth(0.50, 0.75, pA);
+    } else if (typeof masterT === 'number') {
+      // Keep constellation wireframe lines crisp through Constellation 7 (0.888); lineLeg3Fade handles departure fade (0.889..0.922)
+      lineDraw = 1.0;
     } else {
       lineDraw = smooth(0.68, 0.88, p);
     }
@@ -2335,44 +3137,118 @@
     if (skyMapLines && skyMapLinesMat) {
       const otherLinesFade = detailProgress > 0.001 ? (1.0 - smooth(0.0, 0.42, zoomU)) : 1.0;
       const activeLineFade = 1.0 - handoffAlpha;
-      const baseLineAlpha = 0.28 * Math.pow(Math.max(0.0, lineDraw), 0.72) * lineLeg3Fade;
-      skyMapLines.visible = lineDraw > 0.005 && lineLeg3Fade > 0.005 && activeLineFade > 0.005;
+      const baseLineAlpha = isLegA
+        ? (0.36 * Math.pow(Math.max(0.0, lineDraw), 0.80))
+        : (0.36 * Math.pow(Math.max(0.0, lineDraw), 0.72) * lineLeg3Fade);
+      skyMapLines.visible = !isStarZoomed && (!isLegA || pA >= 0.495) && lineDraw > 0.005 && lineLeg3Fade > 0.005;
       skyMapLinesMat.opacity = baseLineAlpha;
 
       if (skyMapLines.visible) {
         const posAttr = skyMapLines.geometry.getAttribute('position');
         const colAttr = skyMapLines.geometry.getAttribute('color');
-        const coolingBlend = smooth(0.35, 0.92, zoomU);
+        const w = window.innerWidth || containerEl?.clientWidth || 1366;
+        const h = window.innerHeight || containerEl?.clientHeight || 768;
+
         for (let i = 0; i < skyMapEdgeList.length; i++) {
           const e = skyMapEdgeList[i];
           const a = e.metaA.worldPos;
           const b = e.metaB.worldPos;
-          const dir = new THREE.Vector3().subVectors(b, a);
-          const len = Math.max(0.001, dir.length());
-          dir.divideScalar(len);
 
-          // Gap smoothly converges to exact 12px-equivalent of 2D Detail View during zoom
-          const isTargetSec = (activeConstellationIdx >= 0 && e.secIdx === activeConstellationIdx) ||
-                              (detailProgress > 0.001 && e.secIdx === detailSectorIdx);
-          const gapFrac = isTargetSec ? (0.012 + (0.0058 - 0.012) * coolingBlend) : 0.012;
-          const gapA = a.distanceTo(camera.position) * gapFrac;
-          const gapB = b.distanceTo(camera.position) * gapFrac;
-          const usableLen = Math.max(1.0, len - gapA - gapB);
-          const pA = a.clone().addScaledVector(dir, gapA);
-          const pB = pA.clone().addScaledVector(dir, usableLen * lineDraw);
+          // Which star is brighter? Line draws outward from brightest star
+          const bA = (e.metaA.brightness !== undefined) ? e.metaA.brightness : 0.6;
+          const bB = (e.metaB.brightness !== undefined) ? e.metaB.brightness : 0.6;
+          const fromA = bA >= bB;
+          const origin = fromA ? a : b;
+          const dest = fromA ? b : a;
 
-          posAttr.setXYZ(i * 2, pA.x, pA.y, pA.z);
-          posAttr.setXYZ(i * 2 + 1, pB.x, pB.y, pB.z);
+          // Screen-space gap rule: min(12 px, 25% of line length)
+          const pA_ndc = origin.clone().project(camera);
+          const pB_ndc = dest.clone().project(camera);
+          const sxA = (pA_ndc.x * 0.5 + 0.5) * w;
+          const syA = (1.0 - (pA_ndc.y * 0.5 + 0.5)) * h;
+          const sxB = (pB_ndc.x * 0.5 + 0.5) * w;
+          const syB = (1.0 - (pB_ndc.y * 0.5 + 0.5)) * h;
+          const lenPx = Math.hypot(sxB - sxA, syB - syA);
+          const gapPx = Math.min(12.0, 0.25 * lenPx);
+          const gapFrac = lenPx > 0.001 ? (gapPx / lenPx) : 0.0;
 
-          let lum = 1.0;
-          let rCol = 0.86, gCol = 0.80, bCol = 0.70; // Restrained celestial silver-gold
-          const targetSec = (activeConstellationIdx >= 0) ? activeConstellationIdx : (detailProgress > 0.001 ? detailSectorIdx : hoveredSkySectorIdx);
-          if (targetSec >= 0) {
-            if (e.secIdx === targetSec) {
-              rCol = 0.96; gCol = 0.76; bCol = 0.36; // Warm luminous gold highlight on active constellation
-              lum = 1.40;
+          const pStart = origin.clone().lerp(dest, gapFrac);
+          const pEndFull = dest.clone().lerp(origin, gapFrac);
+
+          let figU = 1.0;
+          if (isLegA) {
+            const figIdx = Math.max(0, Math.min(6, e.secIdx));
+            const figPStart = 0.50 + figIdx * (0.25 / 7.0);
+            const figPEnd = figPStart + (0.25 / 7.0);
+            figU = Math.max(0.0, Math.min(1.0, (pA - figPStart) / (figPEnd - figPStart)));
+          }
+
+          const pEnd = pStart.clone().lerp(pEndFull, figU);
+
+          posAttr.setXYZ(i * 2, pStart.x, pStart.y, pStart.z);
+          posAttr.setXYZ(i * 2 + 1, pEnd.x, pEnd.y, pEnd.z);
+
+          // Sector tinting & distance fade: pale 35-50% opacity, never bright white wire
+          const camDist = 0.5 * (camera.position.distanceTo(pStart) + camera.position.distanceTo(pEnd));
+          const distFade = Math.max(0.28, Math.min(1.0, 2600.0 / Math.max(200.0, camDist)));
+          let rCol = 0.86, gCol = 0.80, bCol = 0.70;
+          let lum = 0.0;
+
+          const isSkyMapOverview = (typeof masterT === 'number') ? (masterT <= 0.638) : (detailProgress <= 0.001);
+          if (isSkyMapOverview) {
+            // Sky Map Overview: all 7 figures visible
+            const targetSec = (hoveredSkySectorIdx >= 0) ? hoveredSkySectorIdx : -1;
+            if (targetSec >= 0) {
+              if (e.secIdx === targetSec) {
+                rCol = 0.96; gCol = 0.82; bCol = 0.46;
+                lum = 0.70 * distFade;
+              } else {
+                lum = 0.26 * distFade;
+              }
             } else {
-              lum = 0.30; // Soft dim on unhovered constellations
+              lum = 0.40 * distFade;
+            }
+          } else {
+            // In Constellation detail or inter-constellation glide:
+            // STRICT REQUIREMENT: Only the active constellation (or departing/arriving during glide) may have lines.
+            // All other 5-6 constellations MUST have lum = 0.0 so NO background lines are visible!
+            if (hasActiveGlide) {
+              const departSec = activeGlideLeg;
+              const arriveSec = activeGlideLeg + 1;
+              if (e.secIdx === departSec) {
+                rCol = 0.96; gCol = 0.82; bCol = 0.46;
+                const fadeOut = Math.max(0.0, 1.0 - uGlide / 0.30);
+                lum = 0.65 * distFade * fadeOut;
+              } else if (e.secIdx === arriveSec) {
+                rCol = 0.96; gCol = 0.82; bCol = 0.46;
+                const fadeIn = smooth(0.55, 0.90, uGlide);
+                lum = 0.65 * distFade * fadeIn;
+              } else {
+                lum = 0.0; // Strictly zero for all other constellations
+              }
+            } else {
+              let currentSec = 0;
+              if (window.TechnologyConstellation && typeof window.TechnologyConstellation.getActiveSectorIndex === 'function') {
+                currentSec = window.TechnologyConstellation.getActiveSectorIndex();
+              } else if (activeConstellationIdx >= 0) {
+                currentSec = activeConstellationIdx;
+              } else if (typeof masterT === 'number') {
+                if (masterT < 0.68) currentSec = 0;
+                else if (masterT < 0.72) currentSec = 1;
+                else if (masterT < 0.76) currentSec = 2;
+                else if (masterT < 0.80) currentSec = 3;
+                else if (masterT < 0.83) currentSec = 4;
+                else if (masterT < 0.87) currentSec = 5;
+                else currentSec = 6;
+              } else if (detailProgress > 0.001) {
+                currentSec = detailSectorIdx;
+              }
+              if (e.secIdx === currentSec) {
+                rCol = 0.96; gCol = 0.82; bCol = 0.46;
+                lum = 0.65 * distFade * lineLeg3Fade;
+              } else {
+                lum = 0.0; // Strictly zero for inactive constellations! No background lines!
+              }
             }
           }
           const cIdx = i * 6;
@@ -2388,36 +3264,43 @@
       }
     }
 
-    // 4B. Contact Transmission Beacon (Leg 3 approach cruise, 0.92 <= masterT <= 0.96)
+    // 4B. Legacy Contact Transmission Beacon kept strictly hidden (stars themselves form identity)
     if (contactBeaconMesh) {
-      if (typeof masterT === 'number' && masterT >= 0.92 && masterT <= 0.96) {
-        const bPhase = (masterT - 0.92) / 0.04;
-        const bAlpha = Math.sin(bPhase * Math.PI) * 0.95;
-        contactBeaconMesh.material.opacity = bAlpha;
-        const bSize = 35 + 40 * bPhase;
-        contactBeaconMesh.scale.set(bSize, bSize, 1);
-        contactBeaconMesh.visible = true;
-      } else {
-        contactBeaconMesh.material.opacity = 0.0;
-        contactBeaconMesh.visible = false;
-      }
+      contactBeaconMesh.material.opacity = 0.0;
+      contactBeaconMesh.visible = false;
     }
 
-    // 5. Interactive Sky Map Hitboxes & Labels (visible during overview discovery, hides during constellation dwell)
+    // 5. Interactive Sky Map Hitboxes & Labels
+    // In Leg A: Step 4 (0.75 <= pA <= 1.00) fades names in sequentially, one constellation at a time
+    // In Leg B: labels fade out cleanly before masterT reaches 0.648, STRICTLY before cards appear (0.655+)
     const detailMask = 1.0 - smooth(0.0, 0.22, detailProgress);
-    const labelAlpha = (typeof masterT === 'number')
-      ? (smooth(0.615, 0.640, masterT) * (1.0 - smooth(0.665, 0.675, masterT)) * lineLeg3Fade * detailMask)
-      : (smooth(0.80, 0.96, p) * lineLeg3Fade * detailMask);
-    const canClickSky = (detailMode === 'skymap' && p >= 0.84 && lineLeg3Fade > 0.5 && !isDestroyed);
+    const labelLayerVis = isLegA
+      ? (pA >= 0.74)
+      : (typeof masterT === 'number' ? (masterT >= 0.620 && masterT <= 0.646) : (p >= 0.80));
+    const canClickSky = (detailMode === 'skymap' && (isLegA ? pA >= 0.95 : p >= 0.84) && lineLeg3Fade > 0.5 && !isDestroyed);
+
     if (skyMapLabelsOverlay) {
-      if (labelAlpha > 0.01 && !isDestroyed) {
+      if (labelLayerVis && !isDestroyed) {
         skyMapLabelsOverlay.style.visibility = 'visible';
-        skyMapLabelsOverlay.style.opacity = labelAlpha.toFixed(3);
+        skyMapLabelsOverlay.style.opacity = '1';
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const isNarrow = w <= 768;
+        const isNarrow = w <= 820;
+        const isCompact = w <= 1120;
+        const hasBanner = document.documentElement.classList.contains('has-cookie-banner');
+        const safeBottomBound = h - (hasBanner ? 124 : 74);
+        const placedBoxes = [];
 
-        skyMapSectorCenters.forEach(item => {
+        skyMapSectorCenters.forEach((item, k) => {
+          let nameAlpha = 1.0;
+          if (isLegA) {
+            const namePStart = 0.75 + k * (0.22 / 7.0);
+            const namePEnd = namePStart + (0.22 / 7.0);
+            nameAlpha = smooth(namePStart, namePEnd, pA);
+          } else if (typeof masterT === 'number' && masterT > 0.636) {
+            nameAlpha = (1.0 - smooth(0.636, 0.646, masterT)) * lineLeg3Fade * detailMask;
+          }
+
           let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
           if (item.stars && item.stars.length) {
             item.stars.forEach(st => {
@@ -2437,13 +3320,47 @@
             minX = lblX - 60; maxX = lblX + 60; minY = lblY - 70; maxY = lblY;
           }
 
-          const boxW = Math.max(isNarrow ? 112 : 165, Math.min(isNarrow ? 140 : 280, (maxX - minX) + 52));
-          const lblPadBottom = isNarrow ? 34 : 28;
-          const boxH = Math.max(88, (Math.max(maxY, lblY) + lblPadBottom) - (minY - 22));
-          const cxBox = Math.max(boxW * 0.5 + 6, Math.min(w - boxW * 0.5 - 6, lblX));
-          const topBox = Math.max(58, Math.min(h - 64 - boxH, minY - 22));
+          const minTopBound = isNarrow ? 98 : 66;
+          const pillW = (item.pillEl && item.pillEl.offsetWidth > 20) ? item.pillEl.offsetWidth : (isNarrow ? 142 : (isCompact ? 175 : 240));
+          const pillH = (item.pillEl && item.pillEl.offsetHeight > 14) ? item.pillEl.offsetHeight : (isNarrow ? 30 : 32);
+          const boxW = Math.max(pillW + 10, isNarrow ? 136 : (isCompact ? 150 : 165), Math.min(isNarrow ? 168 : (isCompact ? 200 : 280), (maxX - minX) + 34));
+          const lblPadBottom = isNarrow ? 28 : (isCompact ? 34 : 30);
+          const boxH = Math.max(isNarrow ? 72 : 84, (Math.max(maxY, lblY) + lblPadBottom) - (minY - 14));
+
+          let cxBox = Math.max(boxW * 0.5 + 8, Math.min(w - boxW * 0.5 - 8, lblX));
+          let topBox = Math.max(minTopBound, Math.min(safeBottomBound - boxH, minY - 14));
+
+          // Iterative collision push against previously placed pills so none overlap on mobile/tablet/small laptops
+          let pillCenterY = topBox + boxH - pillH * 0.5;
+          for (let pass = 0; pass < 6; pass++) {
+            for (let prevIdx = 0; prevIdx < placedBoxes.length; prevIdx++) {
+              const b = placedBoxes[prevIdx];
+              const dx = cxBox - b.cx;
+              const dy = pillCenterY - b.cy;
+              const reqW = (pillW + b.w) * 0.5 + (isNarrow ? 8 : 10);
+              const reqH = (pillH + b.h) * 0.5 + (isNarrow ? 8 : 10);
+              if (Math.abs(dx) < reqW && Math.abs(dy) < reqH) {
+                const dirY = dy >= 0 ? 1 : -1;
+                const shiftY = dirY * (reqH - Math.abs(dy));
+                let candTop = topBox + shiftY;
+                if (candTop < minTopBound || (candTop + boxH) > safeBottomBound) {
+                  candTop = topBox - shiftY;
+                }
+                if (candTop >= minTopBound && (candTop + boxH) <= safeBottomBound) {
+                  topBox = candTop;
+                  pillCenterY = topBox + boxH - pillH * 0.5;
+                } else {
+                  const dirX = dx >= 0 ? 1 : -1;
+                  const shiftX = dirX * (reqW - Math.abs(dx));
+                  cxBox = Math.max(boxW * 0.5 + 8, Math.min(w - boxW * 0.5 - 8, cxBox + shiftX));
+                }
+              }
+            }
+          }
+          placedBoxes.push({ cx: cxBox, cy: pillCenterY, w: pillW, h: pillH });
           const originLeft = cxBox - boxW * 0.5;
 
+          const itemCanClick = canClickSky && nameAlpha > 0.70;
           item.labelEl.style.background = 'transparent';
           item.labelEl.style.backgroundColor = 'transparent';
           item.labelEl.style.border = 'none';
@@ -2451,73 +3368,69 @@
           item.labelEl.style.boxShadow = 'none';
           item.labelEl.style.width = boxW.toFixed(0) + 'px';
           item.labelEl.style.height = boxH.toFixed(0) + 'px';
-          item.labelEl.style.setProperty('pointer-events', canClickSky ? 'auto' : 'none', 'important');
-          item.labelEl.style.setProperty('cursor', canClickSky ? 'pointer' : 'default', 'important');
-          item.labelEl.tabIndex = canClickSky ? 0 : -1;
+          item.labelEl.style.opacity = nameAlpha.toFixed(3);
+          item.labelEl.style.setProperty('pointer-events', itemCanClick ? 'auto' : 'none', 'important');
+          item.labelEl.style.setProperty('cursor', itemCanClick ? 'pointer' : 'default', 'important');
+          item.labelEl.tabIndex = itemCanClick ? 0 : -1;
           item.labelEl.classList.toggle('is-hovered', hoveredSkySectorIdx === item.secIdx);
           item.labelEl.style.transform = `translate3d(${originLeft.toFixed(1)}px, ${topBox.toFixed(1)}px, 0)`;
 
           if (item.pillEl) {
-            item.pillEl.style.setProperty('pointer-events', canClickSky ? 'auto' : 'none', 'important');
-            item.pillEl.tabIndex = canClickSky ? 0 : -1;
-          }
-
-          // Position individual technology star tags within this constellation
-          if (item.stars && item.stars.length) {
-            item.stars.forEach(st => {
-              if (st.tagEl) {
-                const spr = st.worldPos.clone().project(camera);
-                const spx = (spr.x * 0.5 + 0.5) * w;
-                const spy = (-spr.y * 0.5 + 0.5) * h;
-                const relX = spx - originLeft;
-                const relY = spy - topBox;
-                st.tagEl.style.left = relX.toFixed(1) + 'px';
-                st.tagEl.style.top = relY.toFixed(1) + 'px';
-                const isThisHovered = (hoveredSkySectorIdx === item.secIdx);
-                const showTag = (hoveredSkySectorIdx >= 0) ? isThisHovered : (p >= 0.88);
-                st.tagEl.style.opacity = showTag ? (isThisHovered ? '0.96' : '0.40') : '0.0';
-              }
-            });
+            item.pillEl.style.opacity = nameAlpha.toFixed(3);
+            item.pillEl.style.setProperty('pointer-events', itemCanClick ? 'auto' : 'none', 'important');
+            item.pillEl.tabIndex = itemCanClick ? 0 : -1;
           }
         });
       } else {
         skyMapLabelsOverlay.style.opacity = '0';
         skyMapLabelsOverlay.style.visibility = 'hidden';
         skyMapSectorCenters.forEach(item => {
+          item.labelEl.style.opacity = '0';
           item.labelEl.style.setProperty('pointer-events', 'none', 'important');
-          if (item.pillEl) item.pillEl.style.setProperty('pointer-events', 'none', 'important');
+          if (item.pillEl) {
+            item.pillEl.style.opacity = '0';
+            item.pillEl.style.setProperty('pointer-events', 'none', 'important');
+          }
         });
       }
     }
 
-    // 6. Seamless Crossfade Handoff to 2D Constellation Detail View (#disciplines)
+    // 6. Seamless Handoff to Constellation Detail View (#disciplines)
+    // In Leg A (masterT <= 0.636), Leg B Step 1 (<= 0.654), and past Leg 3 departure (> 0.906): detail layer hides smoothly
     if (disciplinesEl) {
-      const isSector4 = typeof masterT === 'number' && masterT >= 0.635 && masterT <= 0.930;
-      if (isSector4 && !isDestroyed && contactFade > 0.5) {
-        if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
-          window.TechnologyConstellation.setSharedBackdropMode(true);
-        }
-        disciplinesEl.style.visibility = 'visible';
-        disciplinesEl.style.opacity = '1';
-        disciplinesEl.style.pointerEvents = 'auto';
-        disciplinesEl.classList.add('is-interactive');
-      } else if (handoffAlpha > 0.005 && !isDestroyed && contactFade > 0.5) {
-        if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
-          window.TechnologyConstellation.setSharedBackdropMode(true);
-        }
-        disciplinesEl.style.visibility = 'visible';
-        disciplinesEl.style.opacity = handoffAlpha.toFixed(3);
-        const interactive = handoffAlpha >= 0.85 && (detailMode === 'detail' || detailProgress >= 0.95);
-        disciplinesEl.style.setProperty('pointer-events', interactive ? 'auto' : 'none', 'important');
-        disciplinesEl.classList.toggle('is-interactive', interactive);
-        if (window.TechnologyConstellation && typeof window.TechnologyConstellation.forceRenderNow === 'function') {
-          window.TechnologyConstellation.forceRenderNow();
-        }
-      } else {
+      if (isLegA || (typeof masterT === 'number' && masterT <= 0.654)) {
         disciplinesEl.style.opacity = '0';
         disciplinesEl.style.visibility = 'hidden';
         disciplinesEl.style.pointerEvents = 'none';
         disciplinesEl.classList.remove('is-interactive');
+      } else {
+        const isSector4 = typeof masterT === 'number' && masterT >= 0.655 && masterT <= 0.906;
+        if (isSector4 && !isDestroyed && lineLeg3Fade > 0.35) {
+          if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
+            window.TechnologyConstellation.setSharedBackdropMode(true);
+          }
+          disciplinesEl.style.visibility = 'visible';
+          disciplinesEl.style.opacity = isLeg3Departure ? Math.max(0, 1.0 - smooth(0.888, 0.904, masterT)).toFixed(3) : '1';
+          disciplinesEl.style.pointerEvents = masterT > 0.892 ? 'none' : 'auto';
+          disciplinesEl.classList.toggle('is-interactive', masterT <= 0.892);
+        } else if (handoffAlpha > 0.005 && !isDestroyed && !isLeg3Departure) {
+          if (window.TechnologyConstellation && typeof window.TechnologyConstellation.setSharedBackdropMode === 'function') {
+            window.TechnologyConstellation.setSharedBackdropMode(true);
+          }
+          disciplinesEl.style.visibility = 'visible';
+          disciplinesEl.style.opacity = handoffAlpha.toFixed(3);
+          const interactive = handoffAlpha >= 0.85 && (detailMode === 'detail' || detailProgress >= 0.95);
+          disciplinesEl.style.setProperty('pointer-events', interactive ? 'auto' : 'none', 'important');
+          disciplinesEl.classList.toggle('is-interactive', interactive);
+          if (window.TechnologyConstellation && typeof window.TechnologyConstellation.forceRenderNow === 'function') {
+            window.TechnologyConstellation.forceRenderNow();
+          }
+        } else {
+          disciplinesEl.style.opacity = '0';
+          disciplinesEl.style.visibility = 'hidden';
+          disciplinesEl.style.pointerEvents = 'none';
+          disciplinesEl.classList.remove('is-interactive');
+        }
       }
     }
   }
@@ -2542,61 +3455,62 @@
     const P_FIELD = basis.cam.clone();
     const L_FIELD = basis.cam.clone().addScaledVector(basis.fwd, 4200);
 
-    // Contact Terminal Target Pose
-    const P_CONTACT = basis.cam.clone()
-      .addScaledVector(basis.fwd, 1100)
-      .addScaledVector(basis.right, 820)
-      .addScaledVector(basis.up, -480);
-    const L_CONTACT = P_CONTACT.clone()
-      .addScaledVector(basis.fwd, 1200)
-      .addScaledVector(basis.right, 260)
-      .addScaledVector(basis.up, -120);
+    // Contact Terminal Target Pose (shared with computeFaceStarTargets)
+    const contactPose = getContactCameraPose(basis, aspect);
+    const P_CONTACT = contactPose.camContact;
+    const L_CONTACT = contactPose.lookContact;
 
-    // ── STAGE 1: SOLAR SYSTEM DEPARTURE -> DEEP SPACE VOID -> CONSTELLATION FIELD DISCOVERY (0.572 -> 0.635) ──
-    if (masterT < 0.635) {
-      const rawU = Math.max(0.0, Math.min(1.0, (masterT - 0.572) / (0.635 - 0.572)));
-      const easedU = quintic(rawU);
+    // ── STAGE 1: LEG A - SOLAR SYSTEM DEPARTURE -> SKY MAP (0.572 -> 0.636) ──
+    if (masterT <= 0.636) {
+      const pA = Math.max(0.0, Math.min(1.0, (masterT - 0.572) / (0.636 - 0.572)));
 
-      const P_MID = cur.camPos.clone().add(new THREE.Vector3(-20, 140, 520));
-      const P_APPROACH = P_FIELD.clone().add(new THREE.Vector3(-140, -40, -380));
-      const camPos = cubicBezier3(P_SOLAR, P_MID, P_APPROACH, P_FIELD, easedU);
+      const pullDir = P_SOLAR.clone().sub(L_SOLAR).normalize();
+      const P_PULL = P_SOLAR.clone().addScaledVector(pullDir, 280);
+      const P_MID = P_FIELD.clone().add(new THREE.Vector3(-60, -20, -120));
 
-      const L_SUN = new THREE.Vector3(0, 0, 0);
-      let lookTarget;
-      if (rawU < 0.28) {
-        lookTarget = L_SOLAR.clone().lerp(L_SUN, rawU / 0.28);
-      } else if (rawU < 0.65) {
-        const u = quintic((rawU - 0.28) / 0.37);
-        lookTarget = L_SUN.clone().lerp(L_FIELD, u);
-      } else {
-        lookTarget = L_FIELD.clone();
-      }
+      // Single continuous smooth trajectory from Neptune -> Sky Map with zero mid-flight hesitation
+      const u = quintic(pA);
+      const camCurve = new THREE.CatmullRomCurve3([
+        P_SOLAR,
+        P_PULL,
+        P_MID.clone().add(new THREE.Vector3(-30, 10, -30)),
+        P_FIELD
+      ], false, 'centripetal');
+      const camPos = camCurve.getPoint(u);
+      const lookCurve = new THREE.CatmullRomCurve3([
+        L_SOLAR,
+        L_SOLAR.clone().lerp(L_FIELD, 0.42),
+        L_FIELD
+      ], false, 'centripetal');
+      const lookTarget = lookCurve.getPoint(u);
+      const roll = -0.035 * Math.sin(pA * Math.PI);
 
-      const roll = -0.022 * Math.sin(rawU * Math.PI);
-      const fov = 44.0 + 3.0 * Math.sin(rawU * Math.PI);
+      const fov = 44.0 + 2.5 * Math.sin(pA * Math.PI);
 
       return {
         camPos,
         lookTarget,
         segIdx: lastIdx,
-        rawU,
-        easedU,
-        isDwell: false,
+        rawU: pA,
+        easedU: quintic(pA),
+        isDwell: (pA <= 0.02) || (pA >= 0.98),
         roll,
         fov,
         isDeparture: true,
-        transitionProgress: rawU
+        transitionProgress: pA
       };
     }
 
-    // ── STAGE 2: WIDE FIELD DISCOVERY -> APPROACH TO CONSTELLATION 0 (LANGUAGES) (0.635 -> 0.670) ──
+    // ── STAGE 2: WIDE FIELD DISCOVERY -> APPROACH TO CONSTELLATION 0 (LANGUAGES) (0.636 -> 0.672, ZOOM_IN_STEPS = 2) ──
     const pose0 = getZoomCameraPose(0, basis, aspect);
-    if (masterT < 0.670) {
-      const rawU = Math.max(0.0, Math.min(1.0, (masterT - 0.635) / (0.670 - 0.635)));
+    if (masterT < 0.672) {
+      const rawU = Math.max(0.0, Math.min(1.0, (masterT - 0.636) / (0.672 - 0.636)));
       const easedU = quintic(rawU);
 
-      const P_MID0 = P_FIELD.clone().lerp(pose0.camZoom, 0.45).addScaledVector(basis.up, 25);
-      const camPos = cubicBezier3(P_FIELD, P_MID0, pose0.camZoom.clone().addScaledVector(pose0.dir, -40), pose0.camZoom, easedU);
+      // Step 1: Push in, labels fade, other figures slide toward edges (0.636 -> 0.654)
+      // Step 2: Settle into detail pose, cards reveal one by one (0.654 -> 0.672)
+      const P_MID0 = P_FIELD.clone().lerp(pose0.camZoom, 0.48).addScaledVector(basis.up, 18);
+      const camPos = cubicBezier3(P_FIELD, P_MID0, pose0.camZoom.clone().addScaledVector(pose0.dir, -30), pose0.camZoom, easedU);
       const lookTarget = L_FIELD.clone().lerp(pose0.lookZoom, easedU);
       const fov = 46.0 + (42.0 - 46.0) * easedU;
       const roll = 0.0;
@@ -2616,13 +3530,13 @@
       };
     }
 
-    // ── STAGE 3: 7 CONTINUOUS CONSTELLATIONS EXPLORATION & INTER-CONSTELLATION FLIGHTS (0.670 -> 0.910) ──
-    const WAYPOINTS = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
-    const bankAngles = [-0.045, 0.050, -0.045, 0.055, -0.045, 0.050];
+    // ── STAGE 3: 7 CONTINUOUS CONSTELLATIONS EXPLORATION & INTER-CONSTELLATION FLIGHTS (0.672 -> 0.888) ──
+    const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
+    const bankAngles = [-0.070, 0.070, -0.070, 0.070, -0.070, 0.070]; // +-4 degrees (+-0.070 rad)
 
     for (let k = 0; k < 7; k++) {
       const wK = WAYPOINTS[k];
-      const dwellHalf = 0.008;
+      const dwellHalf = 0.007;
 
       // Stable Dwell Plateau at Constellation k
       if (Math.abs(masterT - wK) <= dwellHalf) {
@@ -2649,40 +3563,58 @@
         const tEnd = wNext - dwellHalf;
 
         if (masterT > tStart && masterT < tEnd) {
-          const rawU = Math.max(0.0, Math.min(1.0, (masterT - tStart) / (tEnd - tStart)));
+          const rawU = Math.max(0.0, Math.min(1.0, (masterT - wK) / (wNext - wK)));
           const easedU = quintic(rawU);
 
           const poseA = getZoomCameraPose(k, basis, aspect);
           const poseB = getZoomCameraPose(k + 1, basis, aspect);
 
-          // Flight arc curving back from constellation A and into constellation B
+          const pullDirA = poseA.camZoom.clone().sub(poseA.lookZoom).normalize();
+          const pullDirB = poseB.camZoom.clone().sub(poseB.lookZoom).normalize();
           const chord = poseB.camZoom.clone().sub(poseA.camZoom);
-          const arcSide = new THREE.Vector3().crossVectors(chord, basis.fwd).normalize();
+          const chordLen = chord.length();
+          const crossVec = new THREE.Vector3().crossVectors(chord, basis.fwd).normalize();
           const arcSign = (k % 2 === 0) ? 1.0 : -1.0;
-          const arcOffset = arcSide.multiplyScalar(Math.min(120.0, chord.length() * 0.22) * arcSign);
+          const sideVec = crossVec.clone().multiplyScalar(arcSign);
+          const maxLat = Math.min(125.0, Math.max(75.0, chordLen * 0.22));
 
-          const P0 = poseA.camZoom;
-          const P1 = poseA.camZoom.clone().addScaledVector(poseA.dir, -160).add(arcOffset);
-          const P2 = poseB.camZoom.clone().addScaledVector(poseB.dir, -160).add(arcOffset);
-          const P3 = poseB.camZoom;
+          // Smooth localized 3D chord flight (just like the planetary journey!)
+          // Never pulls thousands of units back to P_FIELD; flies directly through 3D space
+          const P0 = poseA.camZoom.clone();
+          const P1 = poseA.camZoom.clone().addScaledVector(pullDirA, 48.0).addScaledVector(basis.up, 12.0);
+          const PMID = poseA.camZoom.clone().lerp(poseB.camZoom, 0.50).addScaledVector(basis.up, 22.0).addScaledVector(sideVec, Math.min(36.0, chordLen * 0.12));
+          const P2 = poseB.camZoom.clone().addScaledVector(pullDirB, 48.0).addScaledVector(basis.up, 10.0);
+          const P3 = poseB.camZoom.clone();
 
-          const camPos = cubicBezier3(P0, P1, P2, P3, easedU);
+          const L0 = poseA.lookZoom.clone();
+          const L1 = poseA.lookZoom.clone();
+          const LMID = poseA.lookZoom.clone().lerp(poseB.lookZoom, 0.50).addScaledVector(basis.up, 6.0);
+          const L2 = poseB.lookZoom.clone();
+          const L3 = poseB.lookZoom.clone();
 
-          // Look target blending along flight trajectory
-          const tangent = cubicBezierDerivative3(P0, P1, P2, P3, Math.max(0.001, Math.min(0.999, easedU))).normalize();
-          const forwardLook = camPos.clone().addScaledVector(tangent, 300.0);
+          const camCurve = new THREE.CatmullRomCurve3([P0, P1, PMID, P2, P3], false, 'centripetal');
+          const lookCurve = new THREE.CatmullRomCurve3([L0, L1, LMID, L2, L3], false, 'centripetal');
 
-          let lookTarget;
-          if (easedU < 0.22) {
-            lookTarget = poseA.lookZoom.clone().lerp(forwardLook, easedU / 0.22);
-          } else if (easedU <= 0.72) {
-            lookTarget = forwardLook;
+          const camPos = camCurve.getPoint(easedU);
+          const lookTarget = lookCurve.getPoint(easedU);
+
+          // Gentle organic banking roll (~3 deg) during mid-flight, returning cleanly to 0° at destination
+          const targetRoll = bankAngles[k] || -0.052;
+          const roll = targetRoll * Math.sin(Math.pow(rawU, 0.90) * Math.PI);
+
+          // FOV: 42° in steps 1-2 -> expands by +6° (to 48°) at apex in steps 3-5 -> contracts back to 42° in steps 6-8
+          let fov = 42.0;
+          if (rawU > 0.219 && rawU <= 0.476) {
+            const fU = (rawU - 0.219) / (0.476 - 0.219);
+            fov = 42.0 + 6.0 * Math.sin(fU * Math.PI * 0.5);
+          } else if (rawU > 0.476 && rawU <= 0.610) {
+            fov = 48.0;
+          } else if (rawU > 0.610 && rawU <= 0.857) {
+            const fOutU = (rawU - 0.610) / (0.857 - 0.610);
+            fov = 48.0 - 6.0 * Math.sin(fOutU * Math.PI * 0.5);
           } else {
-            lookTarget = forwardLook.clone().lerp(poseB.lookZoom, (easedU - 0.72) / 0.28);
+            fov = 42.0;
           }
-
-          const roll = Math.sin(rawU * Math.PI) * (bankAngles[k] || 0.045);
-          const fov = 42.0 + 3.5 * Math.sin(rawU * Math.PI);
 
           return {
             camPos,
@@ -2690,31 +3622,36 @@
             segIdx: lastIdx,
             rawU,
             easedU,
-            isDwell: false,
+            isDwell: rawU <= 0.005 || rawU >= 0.995,
             roll,
             fov,
             isDeparture: true,
-            constellationIdx: easedU > 0.5 ? (k + 1) : k,
-            constellationProgress: easedU
+            constellationIdx: rawU > 0.5 ? (k + 1) : k,
+            constellationProgress: rawU
           };
         }
       }
     }
 
-    // ── STAGE 4: CONSTELLATION 6 DEPARTURE -> CONTACT BEACON NEXUS / HOLOGRAM PROJECTOR (0.910 -> 1.000) ──
+    // ── STAGE 4: CONSTELLATION 6 (DATABASES) DEPARTURE -> STAR-FORMED IDENTITY & PROJECTION (0.888 -> 1.000) ──
     const pose6 = getZoomCameraPose(6, basis, aspect);
-    const rawU = Math.max(0.0, Math.min(1.0, (masterT - 0.915) / (1.000 - 0.915)));
+    const rawU = Math.max(0.0, Math.min(1.0, (masterT - 0.8880) / (1.0000 - 0.8880)));
     const easedU = quintic(rawU);
 
+    // Smooth camera pull-back from Databases so constellation shrinks away into cosmic depth,
+    // aligning toward P_CONTACT by t~0.948 so the converging star face settles in the left zone before right panels appear
+    const pullDir6 = pose6.camZoom.clone().sub(pose6.lookZoom).normalize();
     const P0 = pose6.camZoom;
-    const P1 = pose6.camZoom.clone().addScaledVector(pose6.dir, -180).addScaledVector(basis.right, 80);
-    const P2 = P_CONTACT.clone().addScaledVector(basis.fwd, -240).addScaledVector(basis.up, 60);
+    const P1 = pose6.camZoom.clone().addScaledVector(pullDir6, 260).addScaledVector(basis.right, 150).addScaledVector(basis.up, 70);
+    const P2 = P_CONTACT.clone().addScaledVector(basis.fwd, -320).addScaledVector(basis.right, -60).addScaledVector(basis.up, -70);
     const P3 = P_CONTACT;
 
-    const camPos = cubicBezier3(P0, P1, P2, P3, easedU);
-    const lookTarget = pose6.lookZoom.clone().lerp(L_CONTACT, easedU);
-    const fov = 42.0 + (46.0 - 42.0) * easedU;
-    const roll = -0.018 * Math.sin(rawU * Math.PI);
+    const camEase = quintic(Math.min(1.0, rawU / 0.88));
+    const camPos = cubicBezier3(P0, P1, P2, P3, camEase);
+    const lookTarget = pose6.lookZoom.clone().lerp(L_CONTACT, quintic(Math.min(1.0, rawU / 0.56)));
+    // Dynamic FOV widens smoothly during departure & deep flight, then settles to crisp 46 deg portrait framing
+    const fov = 42.0 + 4.0 * camEase + 2.8 * Math.sin(Math.min(1.0, rawU / 0.88) * Math.PI);
+    const roll = -0.022 * Math.sin(Math.min(1.0, rawU / 0.88) * Math.PI);
 
     return {
       camPos,
@@ -2722,7 +3659,7 @@
       segIdx: lastIdx,
       rawU,
       easedU,
-      isDwell: rawU >= 0.98,
+      isDwell: rawU >= 0.992,
       roll,
       fov,
       isDeparture: true,
@@ -2847,94 +3784,9 @@
 
   // ── 03D. LEG 3 CAMERA FLIGHT (SKILLS -> CONTACT TERMINAL, 0.85 <= t <= 1.00) ──
   function evaluateContactFlightCamera(t) {
-    const basis = getSkyMapBasis();
-    const clampedT = Math.max(0.85, Math.min(1.00, t));
-    const u = (clampedT - 0.85) / 0.15; // 0.0 to 1.0 across Leg 3
-
-    const quintic = (v) => v * v * v * (v * (v * 6.0 - 15.0) + 10.0);
-
-    // Key Waypoints in Basis coordinates:
-    // P_00: Exact resting position on Sky Map (camPos: 640, 620, 3150)
-    const P_00 = basis.cam.clone();
-    const L_00 = basis.cam.clone().addScaledVector(basis.fwd, 4200);
-
-    // P_20: Pull back slightly and turn right-down (t = 0.85..0.88)
-    const P_20 = basis.cam.clone()
-      .addScaledVector(basis.fwd, -160)
-      .addScaledVector(basis.right, 140)
-      .addScaledVector(basis.up, -90);
-    const L_20 = L_00.clone()
-      .addScaledVector(basis.right, 320)
-      .addScaledVector(basis.up, -220);
-
-    // P_53: Accelerating approach cruise through starfield (t = 0.88..0.93)
-    const P_53 = basis.cam.clone()
-      .addScaledVector(basis.fwd, 580)
-      .addScaledVector(basis.right, 520)
-      .addScaledVector(basis.up, -310);
-    const L_53 = L_00.clone()
-      .addScaledVector(basis.right, 580)
-      .addScaledVector(basis.up, -400);
-
-    // P_87: Deceleration and settle into Contact terminal (t = 0.93..0.98)
-    const P_87 = basis.cam.clone()
-      .addScaledVector(basis.fwd, 1100)
-      .addScaledVector(basis.right, 820)
-      .addScaledVector(basis.up, -480);
-    const L_87 = P_87.clone()
-      .addScaledVector(basis.fwd, 1200)
-      .addScaledVector(basis.right, 260)
-      .addScaledVector(basis.up, -120);
-
-    let camPos;
-    let lookTarget;
-    let fov = 46.0;
-    let roll = 0.0;
-
-    if (u <= 0.20) {
-      // Phase 1 (0.85 -> 0.88): Pull back & turn right-down
-      const raw = u / 0.20;
-      const ease = quintic(raw);
-      camPos = P_00.clone().lerp(P_20, ease);
-      lookTarget = L_00.clone().lerp(L_20, ease);
-      fov = 46.0 - 0.5 * ease;
-      roll = -0.012 * ease;
-    } else if (u <= 0.533) {
-      // Phase 2 (0.88 -> 0.93): Approach cruise + star streaks
-      const raw = (u - 0.20) / 0.333;
-      const ease = quintic(raw);
-      camPos = P_20.clone().lerp(P_53, ease);
-      lookTarget = L_20.clone().lerp(L_53, ease);
-      fov = 45.5 + 2.5 * Math.sin(raw * Math.PI);
-      roll = -0.012 - 0.014 * Math.sin(raw * Math.PI);
-    } else if (u <= 0.867) {
-      // Phase 3 (0.93 -> 0.98): Landing deceleration & terminal alignment
-      const raw = (u - 0.533) / 0.334;
-      const ease = 1.0 - Math.pow(1.0 - raw, 3.0);
-      camPos = P_53.clone().lerp(P_87, ease);
-      lookTarget = L_53.clone().lerp(L_87, ease);
-      fov = 48.0 - 2.0 * ease;
-      roll = -0.012 * (1.0 - ease);
-    } else {
-      // Phase 4 (0.98 -> 1.00): Settle at terminal
-      camPos = P_87.clone();
-      lookTarget = L_87.clone();
-      fov = 46.0;
-      roll = 0.0;
-    }
-
-    return {
-      camPos,
-      lookTarget,
-      segIdx: projects.length - 1,
-      rawU: u,
-      easedU: u,
-      isDwell: false,
-      roll,
-      fov,
-      isDeparture: true,
-      transitionProgress: clampedT
-    };
+    const clampedT = Math.max(0.888, Math.min(1.00, t));
+    const res = evaluateConstellationJourneyCamera(clampedT);
+    return Object.assign({}, res, { transitionProgress: clampedT });
   }
 
   // ── 04. CORE THREE.JS INITIALIZATION ──
@@ -2976,7 +3828,7 @@
     const height = containerEl.clientHeight || window.innerHeight;
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x08070b, 0.00065);
+    scene.fog = new THREE.FogExp2(0x000000, 0.00065);
 
     camera = new THREE.PerspectiveCamera(46, width / height, 1.0, 7500);
     camera.position.set(0, 320, 640);
@@ -3187,7 +4039,7 @@
     starMaterial = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0.0 },
-        uSunTexture: { value: getOrLoadTexture('assets/textures/sun_color.jpg', true) }
+        uSunTexture: { value: getOrLoadTexture('themes/space/assets/textures/sun_color.jpg', true) }
       },
       vertexShader: starVertexShader,
       fragmentShader: starFragmentShader
@@ -3276,7 +4128,7 @@
 
     // 1. High-Resolution NASA Milky Way Skybox Sphere
     const skyGeo = new THREE.SphereGeometry(1800, 64, 48);
-    const milkyWayTex = getOrLoadTexture('assets/textures/milkyway.jpg', true);
+    const milkyWayTex = getOrLoadTexture('themes/space/assets/textures/milkyway.jpg', true);
     const skyMat = new THREE.MeshBasicMaterial({
       map: milkyWayTex,
       side: THREE.BackSide,
@@ -3289,6 +4141,7 @@
     // Subtle axial orientation for cinematic perspective
     skyMesh.rotation.x = 0.35;
     skyMesh.rotation.z = -0.22;
+    skySkyboxMesh = skyMesh;
     deepSpaceStarsGroup.add(skyMesh);
 
     // 2. Multi-Layer Natural Starfield with Realistic Stellar Spectra
@@ -3538,10 +4391,10 @@
 
       if (idx === 0) {
         // ── PLANET 01 (RepoMentor AI): EARTH ──
-        const earthDayTex = getOrLoadTexture('assets/textures/earth_day.jpg', true);
-        const earthNormalTex = getOrLoadTexture('assets/textures/earth_normal.jpg', false);
-        const earthSpecTex = getOrLoadTexture('assets/textures/earth_specular.jpg', false);
-        const earthNightTex = getOrLoadTexture('assets/textures/earth_night.jpg', true);
+        const earthDayTex = getOrLoadTexture('themes/space/assets/textures/earth_day.jpg', true);
+        const earthNormalTex = getOrLoadTexture('themes/space/assets/textures/earth_normal.jpg', false);
+        const earthSpecTex = getOrLoadTexture('themes/space/assets/textures/earth_specular.jpg', false);
+        const earthNightTex = getOrLoadTexture('themes/space/assets/textures/earth_night.jpg', true);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: earthDayTex,
@@ -3600,7 +4453,7 @@
 
         // Separate Cloud Shell rotating at independent speed
         const cloudGeo = new THREE.SphereGeometry(proj.planetRadius * 1.018, 64, 64);
-        const cloudTex = getOrLoadTexture('assets/textures/earth_clouds.png', true);
+        const cloudTex = getOrLoadTexture('themes/space/assets/textures/earth_clouds.png', true);
         const cloudMat = new THREE.MeshStandardMaterial({
           map: cloudTex,
           transparent: true,
@@ -3625,8 +4478,8 @@
       } else if (idx === 1) {
         // ── PLANET 02 (GymBuddy AI): MOON ──
         // Perfect round sphere geometry with high-resolution crater topography & zero atmosphere
-        const moonColorTex = getOrLoadTexture('assets/textures/moon_color.jpg', true);
-        const moonBumpTex = getOrLoadTexture('assets/textures/moon_bump.jpg', false);
+        const moonColorTex = getOrLoadTexture('themes/space/assets/textures/moon_color.jpg', true);
+        const moonBumpTex = getOrLoadTexture('themes/space/assets/textures/moon_bump.jpg', false);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: moonColorTex,
@@ -3638,8 +4491,8 @@
 
       } else if (idx === 2) {
         // ── PLANET 03 (Career AI Platform): MARS ──
-        const marsColorTex = getOrLoadTexture('assets/textures/mars_color.jpg', true);
-        const marsBumpTex = getOrLoadTexture('assets/textures/mars_bump.jpg', false);
+        const marsColorTex = getOrLoadTexture('themes/space/assets/textures/mars_color.jpg', true);
+        const marsBumpTex = getOrLoadTexture('themes/space/assets/textures/mars_bump.jpg', false);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: marsColorTex,
@@ -3657,7 +4510,7 @@
 
       } else if (idx === 3) {
         // ── PLANET 04 (MindPulse AI): JUPITER ──
-        const jupiterColorTex = getOrLoadTexture('assets/textures/jupiter_color.jpg', true);
+        const jupiterColorTex = getOrLoadTexture('themes/space/assets/textures/jupiter_color.jpg', true);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: jupiterColorTex,
@@ -3673,7 +4526,7 @@
 
       } else if (idx === 4) {
         // ── PLANET 05 (Spotify Clone): SATURN (WITH CONCENTRIC RINGS & 2-WAY SHADOWS) ──
-        const saturnColorTex = getOrLoadTexture('assets/textures/saturn_color.jpg', true);
+        const saturnColorTex = getOrLoadTexture('themes/space/assets/textures/saturn_color.jpg', true);
         const innerR = proj.planetRadius * 1.30;
         const outerR = proj.planetRadius * 2.38;
 
@@ -3686,7 +4539,7 @@
         // Ring shadow on Saturn surface
         planetMat.onBeforeCompile = function (shader) {
           shader.uniforms.uSunLocalDir = { value: new THREE.Vector3(0, 0, 1) };
-          shader.uniforms.uRingAlphaMap = { value: getOrLoadTexture('assets/textures/saturn_ring_alpha.png', false) };
+          shader.uniforms.uRingAlphaMap = { value: getOrLoadTexture('themes/space/assets/textures/saturn_ring_alpha.png', false) };
           shader.uniforms.uInnerRadius = { value: innerR };
           shader.uniforms.uOuterRadius = { value: outerR };
           planetMat.userData.shader = shader;
@@ -3743,8 +4596,8 @@
         }
         ringGeo.attributes.uv.needsUpdate = true;
 
-        const ringColorTex = getOrLoadTexture('assets/textures/saturn_ring_color.png', true);
-        const ringAlphaTex = getOrLoadTexture('assets/textures/saturn_ring_alpha.png', false);
+        const ringColorTex = getOrLoadTexture('themes/space/assets/textures/saturn_ring_color.png', true);
+        const ringAlphaTex = getOrLoadTexture('themes/space/assets/textures/saturn_ring_alpha.png', false);
 
         const ringShaderMat = new THREE.ShaderMaterial({
           uniforms: {
@@ -3810,8 +4663,8 @@
 
       } else if (idx === 5) {
         // ── PLANET 06 (URL Shortener): VENUS ──
-        const venusColorTex = getOrLoadTexture('assets/textures/venus_color.jpg', true);
-        const venusBumpTex = getOrLoadTexture('assets/textures/venus_bump.jpg', false);
+        const venusColorTex = getOrLoadTexture('themes/space/assets/textures/venus_color.jpg', true);
+        const venusBumpTex = getOrLoadTexture('themes/space/assets/textures/venus_bump.jpg', false);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: venusColorTex,
@@ -3829,7 +4682,7 @@
 
       } else {
         // ── PLANET 07 (Gyan App): NEPTUNE ──
-        const neptuneColorTex = getOrLoadTexture('assets/textures/neptune_color.jpg', true);
+        const neptuneColorTex = getOrLoadTexture('themes/space/assets/textures/neptune_color.jpg', true);
 
         planetMat = new THREE.MeshStandardMaterial({
           map: neptuneColorTex,
@@ -3902,8 +4755,8 @@
         const moonRadius = Math.max(1.8, proj.planetRadius * 0.18);
         const moonGeo = new THREE.SphereGeometry(moonRadius, 32, 32);
         const moonMat = new THREE.MeshStandardMaterial({
-          map: getOrLoadTexture('assets/textures/moon_color.jpg', true),
-          bumpMap: getOrLoadTexture('assets/textures/moon_bump.jpg', false),
+          map: getOrLoadTexture('themes/space/assets/textures/moon_color.jpg', true),
+          bumpMap: getOrLoadTexture('themes/space/assets/textures/moon_bump.jpg', false),
           bumpScale: 0.60,
           roughness: 0.92,
           metalness: 0.02
@@ -3981,7 +4834,7 @@
     rockGeo.computeVertexNormals();
 
     // 2. NASA Asteroid PBR Material (Dark Gray Rock, Albedo ~0.16, No Pure Black/White Blobs)
-    const asteroidTex = getOrLoadTexture('assets/textures/asteroid.jpg', true);
+    const asteroidTex = getOrLoadTexture('themes/space/assets/textures/asteroid.jpg', true);
     const rockMat = new THREE.MeshStandardMaterial({
       map: asteroidTex,
       color: 0x827d76,
@@ -4180,49 +5033,49 @@
     };
 
     // ═══════════════════════════════════════════════════════════════════════
-    // 3-STAGE CINEMATIC GALAXY ODYSSEY — Identical to Solar -> Sky Map:
-    // Act 1 (0.00 <= p <= 0.25): ZOOM OUT straight back from Black Hole
-    // Act 2 (0.25 < p <= 0.55): TURN CAMERA ANGLE from Black Hole to Sun + Bank
-    // Act 3 (0.55 < p <= 1.00): ZOOM IN / Approach Solar System Overview
+    // 3-STAGE CINEMATIC GALAXY ODYSSEY (Per user timing bounds):
+    // Act 1 (0.00 <= p <= 0.20): ZOOM OUT straight back from Black Hole (BH vanishes at 0.20)
+    // Act 2 (0.21 <= p <= 0.28): CAMERA YAWING from Home gaze to Sun
+    // Act 3 (0.29 <= p <= 1.00): SUN & PLANETS EMERGE & APPROACH SOLAR OVERVIEW
     // ═══════════════════════════════════════════════════════════════════════
 
     const L_HOME = new THREE.Vector3(0, 20, 0); // Natural gaze center on Home (BH on right, text on left)
     const P_00 = new THREE.Vector3(-60, 40, 480); // Camera starting vantage facing Home
-    const P_25 = new THREE.Vector3(-240, 80, 920); // Zoom-Out apex (pure depth retreat)
-    const P_55 = new THREE.Vector3(-520, 280, 820); // Deep space orbital turn vantage
-    const P_85 = P_SOLAR.clone().add(new THREE.Vector3(-80, 50, 140)); // High approach corridor
+    const P_20 = new THREE.Vector3(-140, 60, 680); // Zoom-Out apex (closer, tighter retreat)
+    const P_28 = new THREE.Vector3(-210, 130, 600); // Vantage at end of yaw turn (p = 0.28)
+    const P_75 = P_SOLAR.clone().add(new THREE.Vector3(-45, 30, 80)); // High approach corridor
 
     let camPos, lookTarget, roll = 0.0, fov = 44.0;
 
-    if (clampedP <= 0.25) {
+    if (clampedP <= 0.20) {
       // Act 1: Pure Zoom Out (camera pulls straight back along depth axis away from Home)
-      const u = quintic(clampedP / 0.25);
-      camPos = P_00.clone().lerp(P_25, u);
+      const u = quintic(clampedP / 0.20);
+      camPos = P_00.clone().lerp(P_20, u);
       lookTarget = L_HOME.clone();
-      fov = 44.0 + 4.0 * u;
+      fov = 44.0 + 3.0 * u;
       roll = 0.0;
-    } else if (clampedP <= 0.55) {
-      // Act 2: Turn camera angle from Home to Sun + authentic banking roll
-      const raw = (clampedP - 0.25) / 0.30;
+    } else if (clampedP <= 0.28) {
+      // Act 2 (0.21 - 0.28): Camera Yawing from Home to Sun + banking roll
+      const raw = (clampedP - 0.20) / 0.08;
       const u = quintic(raw);
-      camPos = P_25.clone().lerp(P_55, u);
+      camPos = P_20.clone().lerp(P_28, u);
       lookTarget = L_HOME.clone().lerp(L_SOLAR, u);
-      fov = 48.0 + 4.0 * Math.sin(raw * Math.PI); // peaks at 52° wide lens during the turn
-      roll = -0.048 * Math.sin(raw * Math.PI); // realistic spacecraft banking
-    } else if (clampedP <= 0.85) {
-      // Act 3A: Fast approach glide toward the Solar System
-      const raw = (clampedP - 0.55) / 0.30;
+      fov = 47.0 + 3.0 * Math.sin(raw * Math.PI);
+      roll = -0.028 * Math.sin(raw * Math.PI);
+    } else if (clampedP <= 0.75) {
+      // Act 3A (0.29 - 0.75): Emergence movement & direct approach glide toward Solar System
+      const raw = (clampedP - 0.29) / 0.46;
       const sm = raw * raw * (3.0 - 2.0 * raw);
-      const u = 0.80 * raw + 0.20 * sm;
-      camPos = P_55.clone().lerp(P_85, u);
+      const u = 0.82 * raw + 0.18 * sm;
+      camPos = P_28.clone().lerp(P_75, u);
       lookTarget = L_SOLAR.clone();
-      fov = 48.0 - 3.0 * u;
-      roll = -0.015 * (1.0 - u);
+      fov = 47.0 - 2.0 * u;
+      roll = -0.012 * (1.0 - u);
     } else {
       // Act 3B: Smooth deceleration & arrival into Solar System Overview pose
-      const raw = (clampedP - 0.85) / 0.15;
+      const raw = (clampedP - 0.75) / 0.25;
       const u = 1.0 - Math.pow(1.0 - raw, 3.0);
-      camPos = P_85.clone().lerp(P_SOLAR, u);
+      camPos = P_75.clone().lerp(P_SOLAR, u);
       lookTarget = L_SOLAR.clone();
       fov = 45.0 - 1.0 * u;
       roll = 0.0;
@@ -4278,6 +5131,13 @@
   function evaluateJourneyCamera(progress) {
     if (!arrivalPoses || arrivalPoses.length < projects.length) {
       buildCameraFlightSpline();
+    }
+    const mCtrl = window.MasterJourneyController;
+    const masterT = (mCtrl && typeof mCtrl.getProgress === 'function')
+      ? mCtrl.getProgress()
+      : null;
+    if (typeof masterT === 'number' && masterT >= 0.572) {
+      return evaluateConstellationJourneyCamera(masterT);
     }
     const clampedP = Math.max(0.0, Math.min(1.0, progress));
     const count = projects.length;
@@ -4667,7 +5527,7 @@
 
           <!-- Project Visual Preview Frame -->
           <div class="discovery-preview-frame">
-            <img id="galaxyProjectPreviewImg" class="discovery-preview-img" src="assets/repomentor.webp" alt="Project Visual Telemetry" />
+            <img id="galaxyProjectPreviewImg" class="discovery-preview-img" src="shared/assets/repomentor.webp" alt="Project Visual Telemetry" />
             <div class="discovery-preview-overlay" aria-hidden="true">
               <span class="preview-status-tag">TELEMETRY // OPTICAL FEED</span>
             </div>
@@ -5040,6 +5900,7 @@
     // Keyboard navigation (Arrow keys & Escape)
     window.addEventListener('keydown', (e) => {
       if (!isActive) return;
+      if (window.MasterJourneyController) return; // MasterJourneyController is the authoritative spine
 
       // When Spacecraft Dossier is open: Esc closes, Left/Right navigates screens 1-3
       if (isSpacecraftDossierOpen) {
@@ -5207,16 +6068,16 @@
     const dispatchEl = document.getElementById('dispatch');
     if (!dispatchEl) return;
 
-    if (t >= 0.935) {
+    const stageEl = document.getElementById('luminousIdentityStage') || document.getElementById('holoEmitterStage');
+
+    if (t >= 0.930) {
       dispatchEl.style.opacity = '1';
       dispatchEl.style.visibility = 'visible';
-      dispatchEl.style.pointerEvents = (t >= 0.98) ? 'auto' : 'none';
+      dispatchEl.style.pointerEvents = (t >= 0.968) ? 'auto' : 'none';
       dispatchEl.classList.add('is-interactive');
-      if (!dispatchEl.classList.contains('is-projecting')) {
-        dispatchEl.classList.add('is-projecting');
-      }
+      dispatchEl.classList.add('is-projecting');
+      dispatchEl.classList.toggle('is-dispatch-settled', t >= 0.988);
 
-      const stageEl = document.getElementById('luminousIdentityStage') || document.getElementById('holoEmitterStage');
       if (window.LuminousIdentityStage) {
         if (typeof window.LuminousIdentityStage.init === 'function') {
           window.LuminousIdentityStage.init(stageEl);
@@ -5232,26 +6093,6 @@
           window.HologramProjectorStage.updateFlightProgress(t);
         }
       }
-
-      // Contact Page Cards (Right-hand side: contact info + form)
-      // Spec: Fades in smoothly between t = 0.97 and t = 1.00 with a subtle slide from the right (15-20 px)
-      const formWrapper = dispatchEl.querySelector('.dispatch-col-right') || dispatchEl.querySelector('.dispatch-form-wrapper');
-      const layout = dispatchEl.querySelector('.dispatch-layout');
-      const rubric = dispatchEl.querySelector('.section-rubric');
-      const header = dispatchEl.querySelector('.dispatch-header');
-
-      const cardAlpha = Math.min(1.0, Math.max(0.0, (t - 0.97) / 0.03));
-      const cardSlide = (1.0 - cardAlpha) * 18.0;
-
-      if (formWrapper) {
-        formWrapper.style.opacity = cardAlpha.toFixed(3);
-        formWrapper.style.transform = `translateX(${cardSlide.toFixed(1)}px)`;
-      }
-      if (rubric) rubric.style.opacity = cardAlpha.toFixed(3);
-      if (header) header.style.opacity = cardAlpha.toFixed(3);
-      if (layout) {
-        layout.style.opacity = '1';
-      }
     } else {
       if (window.LuminousIdentityStage && typeof window.LuminousIdentityStage.updateFlightProgress === 'function') {
         window.LuminousIdentityStage.updateFlightProgress(t);
@@ -5263,6 +6104,7 @@
       dispatchEl.style.pointerEvents = 'none';
       dispatchEl.classList.remove('is-interactive');
       dispatchEl.classList.remove('is-projecting');
+      dispatchEl.classList.remove('is-dispatch-settled');
     }
   }
 
@@ -5278,27 +6120,28 @@
     const t = (typeof tInput === 'number')
       ? tInput
       : (window.MasterJourneyController ? window.MasterJourneyController.getProgress() : 1.0);
-    
-    // Ensure all stage, shader, and projector states are synchronously evaluated at t
+
     updateContactFlightProgress(t);
     const camData = evaluateContactFlightCamera(t);
-    const starCount = 1410;
+    const starCount = (skyMapPoints && skyMapPoints.geometry && skyMapPoints.geometry.userData)
+      ? skyMapPoints.geometry.userData.totalCount
+      : 2450;
 
     let projMetrics = {
-      projector: (t < 0.88) ? 'off' : (t < 0.92) ? 'beacon' : (t < 0.94) ? 'lens glow' : 'full',
-      beamHeightPct: (t < 0.94) ? 0 : Math.round(Math.min(1.0, (t - 0.94) / 0.02) * 100),
-      figureAlpha: (t < 0.96) ? 0.0 : Number(Math.min(1.0, (t - 0.96) / 0.02).toFixed(2)),
-      nameRing: (t < 0.98) ? 'off' : 'active (4.0 rpm)'
+      projector: (t < 0.888) ? 'off' : (t < 0.935) ? 'star-flight' : (t < 0.985) ? 'projecting' : 'full',
+      beamHeightPct: (t < 0.938) ? 0 : Math.round(Math.min(1.0, (t - 0.938) / 0.048) * 100),
+      figureAlpha: (t < 0.892) ? 0.0 : Number(Math.min(1.0, (t - 0.892) / 0.076).toFixed(2)),
+      nameRing: (t < 0.945) ? 'off' : 'active',
+      formOpacity: (t < 0.960) ? 0.0 : Number(Math.min(1.0, (t - 0.960) / 0.036).toFixed(2))
     };
     if (window.LuminousIdentityStage && typeof window.LuminousIdentityStage.getMetrics === 'function') {
       const pm = window.LuminousIdentityStage.getMetrics();
       if (pm) projMetrics = Object.assign(projMetrics, pm);
-    } else if (window.HologramProjectorStage && typeof window.HologramProjectorStage.getMetrics === 'function') {
-      const pm = window.HologramProjectorStage.getMetrics();
-      if (pm) projMetrics = Object.assign(projMetrics, pm);
     }
 
-    const formOpacity = (t < 0.97) ? 0.0 : Number(Math.min(1.0, (t - 0.97) / 0.03).toFixed(2));
+    const formOpacity = projMetrics.formOpacity !== undefined
+      ? projMetrics.formOpacity
+      : ((t < 0.960) ? 0.0 : Number(Math.min(1.0, (t - 0.960) / 0.036).toFixed(2)));
 
     let pitch = 0, yaw = 0, roll = 0;
     if (camData && camData.camPos && camData.lookTarget) {
@@ -6537,7 +7380,7 @@
         } else if (p.image && p.image.endsWith('.png')) {
           this.src = p.image.replace('.png', '.svg');
         } else {
-          this.src = 'assets/repomentor.png';
+          this.src = 'shared/assets/repomentor.png';
         }
       };
     }
@@ -6885,8 +7728,10 @@
             hasAutoDroppedQuality = true;
             if (renderer) renderer.setPixelRatio(1.0);
             if (skyMapPoints && skyMapPoints.geometry) {
-              const keepConstellationCount = skyMapStarMeta.length + Math.floor(SKY_MAP_CONFIG.decoyStarCount * 0.4) + Math.floor(SKY_MAP_CONFIG.parallaxStarCount * 0.4);
-              skyMapPoints.geometry.setDrawRange(0, Math.max(skyMapStarMeta.length, keepConstellationCount));
+              // Never truncate constellation stars OR star-formed portrait vertices; only reduce trailing ambient decoys
+              const protectedCount = skyMapPoints.geometry.userData.faceEndIdx || skyMapStarMeta.length;
+              const keepCount = protectedCount + 220;
+              skyMapPoints.geometry.setDrawRange(0, Math.min(skyMapPoints.geometry.userData.totalCount || keepCount, keepCount));
             }
           }
         } else {
@@ -7113,6 +7958,17 @@
               foregroundStardustGroup.position.z = 0;
             }
           }
+        } else if (masterT > 0.572) {
+          if (skySkyboxMesh) skySkyboxMesh.visible = false;
+          if (planetsGroup && planetsGroup.visible) {
+            planetsGroup.visible = false;
+            planetsGroup.scale.set(0.001, 0.001, 0.001);
+            planetMeshes.forEach(pm => { if (pm.group) pm.group.visible = false; });
+          }
+          if (orbitalRingsGroup && orbitalRingsGroup.visible) orbitalRingsGroup.visible = false;
+          if (asteroidBeltGroup && asteroidBeltGroup.visible) asteroidBeltGroup.visible = false;
+        } else {
+          if (skySkyboxMesh) skySkyboxMesh.visible = true;
         }
 
         targetCameraRoll = (pose.roll || 0.0);
@@ -7137,7 +7993,7 @@
 
         // 7. Synchronized Sector 01 / Solar -> Sky Map Staging & Encounter State
         updateSector01VisualStaging(masterT);
-        if (masterT > 0.18 && masterT <= 0.572) {
+        if (masterT > 0.175 && masterT <= 0.580) {
           updateArrivalState(currentScrollProgress);
         }
       }
@@ -7179,15 +8035,22 @@
 
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if (postRenderTarget) {
+      postRenderTarget.setSize(width, height);
+    }
+    if (postMaterial && postMaterial.uniforms && postMaterial.uniforms.uResolution) {
+      postMaterial.uniforms.uResolution.value.set(width, height);
+    }
     if (skyMapPointsMat && skyMapPointsMat.uniforms && skyMapPointsMat.uniforms.uPixelRatio) {
       skyMapPointsMat.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
     }
 
     buildCameraFlightSpline();
     buildSkyMapStage();
-    if (detailMode !== 'skymap' || detailProgress > 0.001) {
-      computeDetailStarTargets(detailSectorIdx);
+    if (window.TechnologyConstellation && typeof window.TechnologyConstellation.recomputeLayout === 'function') {
+      window.TechnologyConstellation.recomputeLayout(true);
     }
+    computeAllDetailStarTargets();
   }
 
   function activate() {
@@ -7293,6 +8156,13 @@
       }
     };
 
+    window.addEventListener('pointermove', (e) => {
+      const w = window.innerWidth || 1366;
+      const h = window.innerHeight || 768;
+      skyMouseNormX = Math.max(-1, Math.min(1, (e.clientX / Math.max(1, w)) * 2 - 1));
+      skyMouseNormY = Math.max(-1, Math.min(1, 1 - (e.clientY / Math.max(1, h)) * 2));
+    }, { passive: true });
+
     window.addEventListener('hashchange', handleHashRoute);
     window.addEventListener('popstate', handleHashRoute);
 
@@ -7390,9 +8260,9 @@
       drawCalls: renderer && renderer.info ? renderer.info.render.calls : 0
     }),
     getGalacticCoreState: () => ({
-      visible: centralStarGroup ? centralStarGroup.visible : false,
-      scale: centralStarGroup ? centralStarGroup.scale.x : 0.0,
-      starCoronaVisible: starCoronaMesh ? starCoronaMesh.visible : false
+      visible: centralStarGroup ? (centralStarGroup.visible && centralStarGroup.scale.x > 0.001) : false,
+      scale: (centralStarGroup && centralStarGroup.visible) ? centralStarGroup.scale.x : 0.0,
+      starCoronaVisible: starCoronaMesh ? (starCoronaMesh.visible && starCoronaMesh.scale.x > 0.001) : false
     }),
     getSkyStarScreenPositions: () => {
       if (!camera || !skyMapStarMeta.length) return [];
@@ -7413,6 +8283,20 @@
     openConstellation: openConstellation,
     closeConstellationDetail: closeConstellationDetail,
     setActiveDetailSector: setActiveDetailSector,
+    computeDetailStarTargets: computeDetailStarTargets,
+    computeAllDetailStarTargets: computeAllDetailStarTargets,
+    computeFaceStarTargets: computeFaceStarTargets,
+    setContactConstellationLayout: setContactConstellationLayout,
+    setPortraitViewportRect: setPortraitViewportRect,
+    getFaceMetrics: () => ({
+      faceStarCount: skyFaceStarCount,
+      tierACount: skyFaceTierACount,
+      tierBCount: Math.max(0, skyFaceStarCount - skyFaceTierACount),
+      viewportRect: skyFaceViewportRect,
+      uLeg3Fly: (skyMapPointsMat && skyMapPointsMat.uniforms && skyMapPointsMat.uniforms.uLeg3Fly) ? Number(skyMapPointsMat.uniforms.uLeg3Fly.value.toFixed(3)) : 0,
+      uLeg3Gather: (skyMapPointsMat && skyMapPointsMat.uniforms && skyMapPointsMat.uniforms.uLeg3Gather) ? Number(skyMapPointsMat.uniforms.uLeg3Gather.value.toFixed(3)) : 0,
+      uWaveGate: (skyMapPointsMat && skyMapPointsMat.uniforms && skyMapPointsMat.uniforms.uWaveGate) ? Number(skyMapPointsMat.uniforms.uWaveGate.value.toFixed(3)) : 0
+    }),
     isConstellationDetailOpen: () => detailMode === 'detail' || detailMode === 'opening',
     isConstellationDetailActive: () => {
       if (window.TechnologyConstellation && typeof window.TechnologyConstellation.isDetailOpen === 'function') {
@@ -7426,6 +8310,10 @@
       detailSectorIdx,
       zoomU: Number(Math.max(0, Math.min(1, detailProgress / DETAIL_ZOOM_FRAC)).toFixed(4)),
       handoffAlpha: Number(Math.max(0, Math.min(1, (detailProgress - DETAIL_ZOOM_FRAC) / (1.0 - DETAIL_ZOOM_FRAC))).toFixed(4))
+    }),
+    getSceneStatus: () => ({
+      centralStarVisible: centralStarGroup ? centralStarGroup.visible : false,
+      planetsVisible: planetsGroup ? planetsGroup.visible : false
     })
   };
 }));

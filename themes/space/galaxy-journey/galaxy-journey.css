@@ -35,7 +35,7 @@
   box-sizing: border-box;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
 }
 
 /* Redundant topbar hidden to preserve clean section header */
@@ -131,11 +131,38 @@
   position: relative;
 
   transition:
-    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.3s ease,
     box-shadow 0.3s ease;
-  will-change: opacity, transform;
+  .galaxy-hud-center {
+    padding-top: clamp(16px, 2.5vh, 32px) !important;
+  }
+}
+
+html[data-theme="space"].has-cookie-banner .galaxy-hud-overlay {
+  padding-bottom: 122px !important;
+}
+
+@media (min-width: 901px) {
+  html[data-theme="space"].has-cookie-banner .galaxy-hud-overlay {
+    padding-top: 72px !important;
+    padding-bottom: 122px !important;
+  }
+  html[data-theme="space"].has-cookie-banner .galaxy-hud-center {
+    padding-top: 4px !important;
+  }
+  html[data-theme="space"].has-cookie-banner .galaxy-dossier-card {
+    max-height: calc(100vh - 224px) !important;
+    margin-top: 2px !important;
+    padding: 0.85rem 1.15rem !important;
+    gap: 0.55rem !important;
+  }
+  @media (max-height: 790px) {
+    html[data-theme="space"].has-cookie-banner .dossier-screenshot-frame {
+      height: 82px !important;
+    }
+  }
 }
 
 /* Corner crosshair notches `+` inspired by HUD visor */
@@ -1572,6 +1599,9 @@
   .galaxy-hud-overlay {
     padding: calc(var(--space-nav-height, 65px) + 22px) 3.5% 0.6rem !important;
   }
+  html[data-theme="space"].has-cookie-banner .galaxy-hud-overlay {
+    padding: 72px 3.5% 122px !important;
+  }
   .galaxy-hud-topbar {
     padding-bottom: 0.4rem;
     font-size: 0.65rem;
@@ -1643,22 +1673,32 @@
 @media (max-width: 900px) {
   .galaxy-planet-reticle {
     left: 50% !important;
-    top: 24% !important;
-    width: 220px !important;
-    height: 220px !important;
+    top: 19% !important;
+    width: 170px !important;
+    height: 170px !important;
+  }
+  .galaxy-hud-overlay {
+    padding: calc(var(--space-nav-height, 56px) + 8px) 3.5% 58px !important;
+  }
+  html.has-cookie-banner .galaxy-hud-overlay {
+    padding-bottom: 112px !important;
   }
   .galaxy-hud-center {
     justify-content: center !important;
     padding-right: 0 !important;
     padding-left: 0 !important;
-    top: 36% !important;
-    align-items: flex-start !important;
+    top: auto !important;
+    align-items: flex-end !important;
+    margin-bottom: 4px !important;
   }
   .galaxy-dossier-card {
     max-width: 94vw !important;
-    max-height: 55vh !important;
+    max-height: calc(100vh - 285px) !important;
     margin: 0 auto !important;
-    padding: 1.25rem 1.4rem !important;
+    padding: 1rem 1.15rem !important;
+  }
+  html.has-cookie-banner .galaxy-dossier-card {
+    max-height: calc(100vh - 340px) !important;
   }
   .dossier-two-column-grid {
     grid-template-columns: 1fr !important;
@@ -1689,7 +1729,10 @@
    ═══════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
   .galaxy-hud-overlay {
-    padding: 0.4rem 3% 0.6rem;
+    padding: calc(var(--space-nav-height, 52px) + 6px) 3% 56px !important;
+  }
+  html.has-cookie-banner .galaxy-hud-overlay {
+    padding-bottom: 110px !important;
   }
   .galaxy-hud-topbar {
     font-size: 0.62rem;
@@ -1698,14 +1741,17 @@
   .galaxy-hud-center {
     max-width: 100% !important;
     padding: 0 !important;
-    margin-bottom: 3rem;
+    margin-bottom: 0.4rem !important;
     align-items: flex-end !important;
   }
   .galaxy-dossier-card {
     max-width: 100% !important;
-    max-height: 52vh !important;
-    padding: 0.85rem 1rem !important;
-    gap: 0.65rem !important;
+    max-height: calc(100vh - 315px) !important;
+    padding: 0.72rem 0.88rem !important;
+    gap: 0.46rem !important;
+  }
+  html.has-cookie-banner .galaxy-dossier-card {
+    max-height: calc(100vh - 370px) !important;
   }
   .dossier-headline {
     font-size: clamp(1.1rem, 4vw, 1.3rem);
@@ -1786,7 +1832,7 @@
 
   /* Compact screenshot */
   .dossier-screenshot-frame {
-    height: 100px;
+    height: 82px;
   }
 
   /* Feature cards compact */
@@ -1822,15 +1868,18 @@
     height: 16px;
   }
   .galaxy-planet-reticle {
-    width: 160px !important;
-    height: 160px !important;
-    top: 20% !important;
+    width: 140px !important;
+    height: 140px !important;
+    top: 14% !important;
   }
   .galaxy-dossier-card {
-    padding: 0.65rem 0.75rem !important;
-    gap: 0.5rem !important;
-    max-height: 50vh !important;
+    padding: 0.62rem 0.75rem !important;
+    gap: 0.40rem !important;
+    max-height: calc(100vh - 310px) !important;
     border-radius: 6px !important;
+  }
+  html.has-cookie-banner .galaxy-dossier-card {
+    max-height: calc(100vh - 365px) !important;
   }
   .galaxy-dossier-card::after {
     border-radius: 6px;

@@ -32,8 +32,8 @@
       planetClassification: 'TERRESTRIAL SYNAPSE // PROTO-TERRA',
       color: '#F59E0B',
       accentRgb: [245, 158, 11],
-      image: 'assets/repomentor.webp',
-      fallbackImage: 'assets/repomentor.png',
+      image: 'shared/assets/repomentor.webp',
+      fallbackImage: 'shared/assets/repomentor.png',
       featured: true,
       telemetry: {
         orbitalPeriod: '540 AU // 9.8 YR',
@@ -115,8 +115,8 @@
       planetClassification: 'OCEANIC GLACIAL // HIGH ALBEDO',
       color: '#22D3EE',
       accentRgb: [34, 211, 238],
-      image: 'assets/gymbuddy.webp',
-      fallbackImage: 'assets/gymbuddy.png',
+      image: 'shared/assets/gymbuddy.webp',
+      fallbackImage: 'shared/assets/gymbuddy.png',
       featured: false,
       telemetry: {
         orbitalPeriod: '470 AU // 8.1 YR',
@@ -198,8 +198,8 @@
       planetClassification: 'VIOLET GAS GIANT // STRATOSPHERIC',
       color: '#A78BFA',
       accentRgb: [167, 139, 250],
-      image: 'assets/career-ai.webp',
-      fallbackImage: 'assets/career-ai.png',
+      image: 'shared/assets/career-ai.webp',
+      fallbackImage: 'shared/assets/career-ai.png',
       featured: false,
       telemetry: {
         orbitalPeriod: '405 AU // 6.5 YR',
@@ -281,8 +281,8 @@
       planetClassification: 'VERDANT SUPER-EARTH // OCEANIC',
       color: '#06D6A0',
       accentRgb: [6, 214, 160],
-      image: 'assets/mindpulse.webp',
-      fallbackImage: 'assets/mindpulse.png',
+      image: 'shared/assets/mindpulse.webp',
+      fallbackImage: 'shared/assets/mindpulse.png',
       featured: false,
       telemetry: {
         orbitalPeriod: '340 AU // 5.0 YR',
@@ -363,8 +363,8 @@
       planetClassification: 'RINGED GAS GIANT // SATURNIAN',
       color: '#1DB954',
       accentRgb: [29, 185, 84],
-      image: 'assets/spotify.webp',
-      fallbackImage: 'assets/spotify.png',
+      image: 'shared/assets/spotify.webp',
+      fallbackImage: 'shared/assets/spotify.png',
       featured: false,
       telemetry: {
         orbitalPeriod: '270 AU // 3.5 YR',
@@ -445,8 +445,8 @@
       planetClassification: 'VOLCANIC BASALTIC // MAGMA RIFTS',
       color: '#F97316',
       accentRgb: [249, 115, 22],
-      image: 'assets/url-shortner.webp',
-      fallbackImage: 'assets/url-shortner.jpeg',
+      image: 'shared/assets/url-shortner.webp',
+      fallbackImage: 'shared/assets/url-shortner.jpeg',
       featured: false,
       telemetry: {
         orbitalPeriod: '200 AU // 2.3 YR',
@@ -528,8 +528,8 @@
       planetClassification: 'COGNITIVE HORIZON // CRADLE WORLD',
       color: '#A855F7',
       accentRgb: [168, 85, 247],
-      image: 'assets/gyan.svg',
-      fallbackImage: 'assets/gyan.png',
+      image: 'shared/assets/gyan.svg',
+      fallbackImage: 'shared/assets/gyan.png',
       featured: false,
       telemetry: {
         orbitalPeriod: '140 AU // 1.4 YR',
@@ -1209,35 +1209,20 @@ projects.forEach(p => {
       const t = Math.max(0.0, Math.min(1.0, progress));
       const count = projects.length;
 
-      // Stage 0: Deep space cosmic departure & approach to Planet 01 (RepoMentor AI)
+      // Stage 0: Smooth approach & immediate dossier reveal for Planet 01 (RepoMentor AI)
       const p0DStart = (projects[0].encounter && projects[0].encounter.dwellPlateau) ? projects[0].encounter.dwellPlateau[0] : 0.035;
       if (t < p0DStart) {
         const u = t / p0DStart;
-        if (u < 0.60) {
-          // Deep interstellar space: pristine view of the cosmos, HUD hidden
-          return {
-            activeIndex: 0,
-            activeProject: projects[0],
-            encounterAlpha: 0.0,
-            isDwell: false,
-            transitU: u,
-            nextIndex: 0,
-            nextProject: projects[0]
-          };
-        } else {
-          // Target acquisition, deceleration, and scanning approach to Planet 01
-          const fadeU = (u - 0.60) / 0.40;
-          const alpha = 0.5 * (1 - Math.cos(Math.PI * fadeU));
-          return {
-            activeIndex: 0,
-            activeProject: projects[0],
-            encounterAlpha: alpha,
-            isDwell: false,
-            transitU: u,
-            nextIndex: 0,
-            nextProject: projects[0]
-          };
-        }
+        const alpha = 0.65 + 0.35 * (0.5 * (1 - Math.cos(Math.PI * u)));
+        return {
+          activeIndex: 0,
+          activeProject: projects[0],
+          encounterAlpha: alpha,
+          isDwell: false,
+          transitU: u,
+          nextIndex: 0,
+          nextProject: projects[0]
+        };
       }
 
       for (let i = 0; i < count; i++) {
@@ -1263,18 +1248,21 @@ projects.forEach(p => {
             const u = (t - dEnd) / transitLen;
             const transitU = u;
 
-            // Responsive 3-Phase Interplanetary Transit:
-            // Phase 1 (u < 0.20): Responsive Departure from current world (dossier quickly folds, alpha 1.0 -> 0.0)
-            // Phase 2 (0.20 <= u <= 0.80): Extended Deep Space Transit Void (alpha = 0.0, unobstructed cosmic voyage)
-            // Phase 3 (u > 0.80): Deceleration & Approach toward next world (alpha fades 0.0 -> 1.0)
-            // Phase C: 4-Phase Interplanetary Transit
-            // Phase 1 (u < 0.18): Responsive Departure from current world (dossier folds, alpha 1.0 -> 0.0)
-            // Phase 2 (0.18 <= u <= 0.65): Extended Deep Space Void (alpha = 0.0, unobstructed cosmic voyage)
-            // Phase 3 (0.65 < u < 0.88): Visual acquisition & scanner reticle awakening (alpha 0.0 -> 0.6)
-            // Phase 4 (u >= 0.88): Orbital settle & dossier card reveal (alpha 0.6 -> 1.0)
-            if (u < 0.18) {
-              const fadeU = u / 0.18;
-              const alpha = 0.5 * (1 + Math.cos(Math.PI * fadeU));
+            // Smooth near-continuous project dossier transitions across interplanetary flight
+            // so the active planet's project info remains visible throughout Solar scrolling.
+            if (u <= 0.34) {
+              return {
+                activeIndex: i,
+                activeProject: projects[i],
+                encounterAlpha: 1.0,
+                isDwell: false,
+                transitU: transitU,
+                nextIndex: i + 1,
+                nextProject: projects[i + 1]
+              };
+            } else if (u < 0.48) {
+              const fadeU = (u - 0.34) / 0.14;
+              const alpha = 0.62 + 0.38 * (0.5 * (1 + Math.cos(Math.PI * fadeU)));
               return {
                 activeIndex: i,
                 activeProject: projects[i],
@@ -1284,9 +1272,19 @@ projects.forEach(p => {
                 nextIndex: i + 1,
                 nextProject: projects[i + 1]
               };
-            } else if (u > 0.65) {
-              const progU = (u - 0.65) / 0.35;
-              const alpha = 0.5 * (1 - Math.cos(Math.PI * progU));
+            } else if (u >= 0.66) {
+              return {
+                activeIndex: i + 1,
+                activeProject: projects[i + 1],
+                encounterAlpha: 1.0,
+                isDwell: false,
+                transitU: transitU,
+                nextIndex: i + 1,
+                nextProject: projects[i + 1]
+              };
+            } else if (u > 0.52) {
+              const progU = (u - 0.52) / 0.14;
+              const alpha = 0.62 + 0.38 * (0.5 * (1 - Math.cos(Math.PI * progU)));
               return {
                 activeIndex: i + 1,
                 activeProject: projects[i + 1],
@@ -1297,11 +1295,12 @@ projects.forEach(p => {
                 nextProject: projects[i + 1]
               };
             } else {
-              // Deep interplanetary space void
+              // Brief handoff between planet i and planet i+1 (keep card clearly visible)
+              const isNext = u >= 0.50;
               return {
-                activeIndex: u < 0.5 ? i : i + 1,
-                activeProject: u < 0.5 ? projects[i] : projects[i + 1],
-                encounterAlpha: 0.0,
+                activeIndex: isNext ? i + 1 : i,
+                activeProject: isNext ? projects[i + 1] : projects[i],
+                encounterAlpha: 0.62,
                 isDwell: false,
                 transitU: transitU,
                 nextIndex: i + 1,
@@ -1312,12 +1311,12 @@ projects.forEach(p => {
         }
       }
 
-      // Smooth Final Departure from Last World (Planet 07) toward deep space and #disciplines
+      // Smooth Final Departure from Last World (Planet 07) toward #disciplines
       const lastIdx = count - 1;
       const lastDEnd = (projects[lastIdx].encounter && projects[lastIdx].encounter.dwellPlateau) ? projects[lastIdx].encounter.dwellPlateau[1] : 0.855;
       if (t > lastDEnd) {
         const exitU = Math.min(1.0, (t - lastDEnd) / Math.max(0.001, (1.0 - lastDEnd)));
-        const exitAlpha = Math.max(0.0, 1.0 - (exitU / 0.12));
+        const exitAlpha = exitU < 0.35 ? 1.0 : Math.max(0.0, 1.0 - ((exitU - 0.35) / 0.35));
         return {
           activeIndex: lastIdx,
           activeProject: projects[lastIdx],
