@@ -7,7 +7,7 @@
  * - Project cross-references derived dynamically from PORTFOLIO_PROJECT_DETAILS
  * - Single DPR<=2 Canvas 2D sky: Milky Way, dust lanes, 3 parallax star layers
  * - Click star/card to push camera in to granulated stellar body + jump to planet
- * - Pan between 7 distinct constellations, readable List view, mobile strip
+ * - Pan between 7 distinct constellations, mobile strip
  * ============================================================================
  */
 
@@ -21,7 +21,7 @@
     // Timing & motion (tune freely)
     ringRotationDegPerSec: 0.35,      // Very slow broken ring rotation
     breathingAmplitude: 0.03,         // ~3% subtle star brightness breathing
-    cameraZoomDurationMs: 1850,       // ~2s push-in / pull-out on star click
+    cameraZoomDurationMs: 420,        // Responsive push-in / pull-out on star click
     sectorPanDurationMs: 1850,        // ~2s camera sky pan between sectors
     starAppearDelayMs: 135,           // Sequential star appearance (~0.14s apart)
     lineDrawDurationMs: 420,          // Constellation lines trace duration
@@ -110,47 +110,6 @@
         edges: [[0, 5], [5, 3], [3, 2], [2, 1], [0, 4], [4, 6]]
       },
       {
-        key: 'databases',
-        title: 'Databases & Storage',
-        color: '#A855F7',
-        rgb: '168, 85, 247',
-        skyOffset: { x: 520, y: 580 },
-        nebulaTint: [135, 105, 195],
-        // Draco-inspired winding serpent hook
-        stars: [
-          { tech: 'PostgreSQL',  x: -0.60, y: -0.34, temp: 'blue-white' },
-          { tech: 'Supabase',    x:  0.18, y: -0.54, temp: 'yellow' },
-          { tech: 'MySQL',       x:  0.64, y: -0.04, temp: 'orange' },
-          { tech: 'H2 Database', x:  0.24, y:  0.50, temp: 'white' },
-          { tech: 'MongoDB',     x: -0.48, y:  0.42, temp: 'yellow' },
-          { isHelper: true,      x: -0.16, y: -0.06, temp: 'white', faint: 0.30 },
-          { isHelper: true,      x: -0.34, y: -0.58, temp: 'white', faint: 0.24 }
-        ],
-        // 0:PG, 1:Supabase, 2:MySQL, 3:H2, 4:Mongo, 5:H1, 6:H2_aux
-        edges: [[6, 0], [0, 1], [1, 5], [5, 2], [2, 3], [3, 4]]
-      },
-      {
-        key: 'ai',
-        title: 'Applied AI & Machine Learning',
-        color: '#EC4899',
-        rgb: '236, 72, 153',
-        skyOffset: { x: -860, y: -390 },
-        nebulaTint: [175, 100, 155],
-        // Asymmetric flying swan / Y-fork
-        stars: [
-          { tech: 'MediaPipe',            x: -0.64, y: -0.36, temp: 'white' },
-          { tech: 'Generative AI & LLMs', x:  0.04, y: -0.60, temp: 'blue-white' },
-          { tech: 'RAG & Vector Search',  x:  0.62, y: -0.26, temp: 'yellow' },
-          { tech: 'Scikit-Learn',         x:  0.52, y:  0.34, temp: 'orange' },
-          { tech: 'Pandas / NumPy',       x: -0.14, y:  0.56, temp: 'yellow' },
-          { tech: 'Computer Vision',      x: -0.60, y:  0.22, temp: 'white' },
-          { isHelper: true,               x:  0.02, y: -0.04, temp: 'white', faint: 0.34 },
-          { isHelper: true,               x: -0.30, y: -0.46, temp: 'white', faint: 0.24 }
-        ],
-        // 0:MP, 1:GenAI, 2:RAG, 3:Sklearn, 4:Pandas, 5:CV, 6:H1, 7:H2
-        edges: [[0, 7], [7, 1], [1, 6], [6, 2], [6, 3], [3, 4], [4, 5]]
-      },
-      {
         key: 'tools',
         title: 'Developer Tools & Platforms',
         color: '#F97316',
@@ -172,6 +131,7 @@
       {
         key: 'cs',
         title: 'Computer Science Fundamentals',
+        shortTitle: 'CS Fundamentals',
         color: '#6366F1',
         rgb: '99, 102, 241',
         skyOffset: { x: -240, y: -640 },
@@ -188,6 +148,48 @@
         ],
         // 0:DSA, 1:OOP, 2:DBMS, 3:OS, 4:Networks, 5:H1, 6:H2
         edges: [[0, 1], [1, 2], [2, 6], [2, 5], [5, 3], [3, 4], [0, 5]]
+      },
+      {
+        key: 'ai',
+        title: 'Applied AI & Machine Learning',
+        shortTitle: 'Applied AI & ML',
+        color: '#EC4899',
+        rgb: '236, 72, 153',
+        skyOffset: { x: -860, y: -390 },
+        nebulaTint: [175, 100, 155],
+        // Asymmetric flying swan / Y-fork
+        stars: [
+          { tech: 'MediaPipe',            x: -0.64, y: -0.36, temp: 'white' },
+          { tech: 'Generative AI & LLMs', x:  0.04, y: -0.60, temp: 'blue-white' },
+          { tech: 'RAG & Vector Search',  x:  0.62, y: -0.26, temp: 'yellow' },
+          { tech: 'Scikit-Learn',         x:  0.52, y:  0.34, temp: 'orange' },
+          { tech: 'Pandas / NumPy',       x: -0.14, y:  0.56, temp: 'yellow' },
+          { tech: 'Computer Vision',      x: -0.60, y:  0.22, temp: 'white' },
+          { isHelper: true,               x:  0.02, y: -0.04, temp: 'white', faint: 0.34 },
+          { isHelper: true,               x: -0.30, y: -0.46, temp: 'white', faint: 0.24 }
+        ],
+        // 0:MP, 1:GenAI, 2:RAG, 3:Sklearn, 4:Pandas, 5:CV, 6:H1, 7:H2
+        edges: [[0, 7], [7, 1], [1, 6], [6, 2], [6, 3], [3, 4], [4, 5]]
+      },
+      {
+        key: 'databases',
+        title: 'Databases & Storage',
+        color: '#A855F7',
+        rgb: '168, 85, 247',
+        skyOffset: { x: 520, y: 580 },
+        nebulaTint: [135, 105, 195],
+        // Draco-inspired winding serpent hook
+        stars: [
+          { tech: 'PostgreSQL',  x: -0.60, y: -0.34, temp: 'blue-white' },
+          { tech: 'Supabase',    x:  0.18, y: -0.54, temp: 'yellow' },
+          { tech: 'MySQL',       x:  0.64, y: -0.04, temp: 'orange' },
+          { tech: 'H2 Database', x:  0.24, y:  0.50, temp: 'white' },
+          { tech: 'MongoDB',     x: -0.48, y:  0.42, temp: 'yellow' },
+          { isHelper: true,      x: -0.16, y: -0.06, temp: 'white', faint: 0.30 },
+          { isHelper: true,      x: -0.34, y: -0.58, temp: 'white', faint: 0.24 }
+        ],
+        // 0:PG, 1:Supabase, 2:MySQL, 3:H2, 4:Mongo, 5:H1, 6:H2_aux
+        edges: [[6, 0], [0, 1], [1, 5], [5, 2], [2, 3], [3, 4]]
       }
     ]
   };
@@ -204,10 +206,10 @@
     'Django REST':        [/^django\s*rest/i],
     'FastAPI':            [/^fastapi$/i],
     'Node.js & Express':  [/^node\.js$/i, /^express$/i],
-    'REST APIs':          [/^rest\s*apis?$/i],
+    'REST APIs':          [/\brest\s*apis?$/i, /^fastapi$/i, /^django\s*rest/i],
     'Microservices':      [/^microservices?$/i],
     'JWT Auth':           [/^jwt/i],
-    'React':              [/^react$/i],
+    'React':              [/^react$/i, /reactflow/i, /^next\.js/i],
     'Next.js':            [/^next\.js/i],
     'React Native & Expo':[/^react\s*native$/i, /^expo$/i],
     'Tailwind CSS':       [/^tailwind\s*css$/i],
@@ -221,18 +223,47 @@
     'Computer Vision':    [/computer\s*vision/i, /mediapipe/i],
     'RAG & Vector Search':[/\bpgvector\b/i, /fastembed/i, /\brag\b/i],
     'Scikit-Learn':       [/scikit-learn/i],
-    'Generative AI & LLMs':[/gemini\s*api/i, /langgraph/i, /llm/i],
+    'Generative AI & LLMs':[/gemini\s*api/i, /langgraph/i, /\bllm\b/i, /\brag\b/i, /fastembed/i],
     'Pandas / NumPy':     [/^pandas$/i, /^numpy$/i],
     'Git / GitHub':       [/^git/i],
     'Docker':             [/^docker/i],
     'Postman':            [/^postman$/i],
-    'Swagger / OpenAPI':  [/swagger/i, /openapi/i],
+    'Swagger / OpenAPI':  [/swagger/i, /openapi/i, /^fastapi$/i],
     'Linux / CLI':        [/^linux/i],
     'DSA':                [/^dsa$/i],
     'OOP':                [/^oop$/i],
-    'DBMS':               [/^dbms$/i],
+    'DBMS':               [/^dbms$/i, /\bpostgresql\b/i, /\bmysql\b/i, /\bmongodb\b/i, /\bsupabase\b/i, /\bsqlite\b/i, /\bh2\b/i],
     'Operating Systems':  [/operating\s*systems/i],
     'Computer Networks':  [/computer\s*networks/i]
+  };
+
+  // Canonical mapping from HTML skills matrix repository names -> Solar planets or external GitHub repos
+  const REPO_PROJECT_MAP = {
+    'repomentor-ai': { id: 'repomentor-ai', title: 'RepoMentor AI', projectIndex: 0 },
+    'gymbuddy-ai-trainer': { id: 'gymbuddy-ai', title: 'GymBuddy AI Trainer', projectIndex: 1 },
+    'career-ai-platform': { id: 'career-ai-platform', title: 'Career AI Platform', projectIndex: 2 },
+    'mindpulse-ai': { id: 'mindpulse-ai', title: 'MindPulse AI', projectIndex: 3 },
+    'spotify_clone': { id: 'spotify-clone', title: 'Spotify Web Player Clone', projectIndex: 4 },
+    'url-shortener-api': { id: 'url-shortener', title: 'URL Shortener Service', projectIndex: 5 },
+    'gyan': { id: 'gyan-app', title: 'Gyan — Dyslexia Support Mobile App', projectIndex: 6 },
+    'dsa-journey': {
+      id: 'dsa-journey',
+      title: 'DSA Journey',
+      projectIndex: -1,
+      githubUrl: 'https://github.com/parthmandore/DSA-Journey'
+    },
+    'mlops-rolling-mean-pipeline': {
+      id: 'mlops-rolling-mean-pipeline',
+      title: 'MLOps Rolling-Mean Pipeline',
+      projectIndex: -1,
+      githubUrl: 'https://github.com/parthmandore/mlops-rolling-mean-pipeline'
+    },
+    'parth-mandore-portfolio': {
+      id: 'parth-mandore-portfolio',
+      title: 'Parth Mandore Portfolio',
+      projectIndex: -1,
+      githubUrl: 'https://github.com/parthmandore/parth-mandore-portfolio'
+    }
   };
 
   // ── 2. MODULE STATE ────────────────────────────────────────────────────────
@@ -244,21 +275,27 @@
   let stageViewportEl = null;
   let leaderSvgEl = null;
   let starsHitLayerEl = null;
+  let mobileTechBarEl = null;
   let cardsLayerEl = null;
   let titleEl = null;
   let detailPanelEl = null;
-  let listOverlayEl = null;
   let tabsEl = null;
-  let listToggleBtn = null;
 
   let sectorData = [];       // Merged DOM skills + project links + config coords
   let activeSectorIdx = 2;   // Default starts at Languages or Frontend? Wait: index 0 (Languages), tab click switches. Let's default 0!
   activeSectorIdx = 0;
 
   let hoveredNodeIdx = -1;
+  let selectedMobileStarIdx = -1;
   let zoomedStarIdx = -1;
-  let isListView = false;
   let prefersReducedMotion = false;
+  let isProgrammaticMobileScroll = false;
+  let mobileScrollSyncTimer = null;
+  let mobileScrollClearTimer = null;
+  let lastMobileSafeTop = 98;
+  let lastMobileDockTotalH = 218;
+  let lastMobileCardsBottom = 8;
+  let lastMobileBarBottom = 152;
 
   // Layout state
   let stageW = 1200;
@@ -290,7 +327,7 @@
   // Entrance stagger state
   let entranceStartMs = 0;
   let entranceSkipped = false;
-  let sharedThreeBackdrop = false;
+  let sharedThreeBackdrop = true;
   let backToSkyBtn = null;
 
   // Parallax & drift
@@ -314,8 +351,8 @@
       ? window.PORTFOLIO_PROJECT_DETAILS.projects
       : [];
 
-    // Harvest every existing skill-entry card from #skillsMatrix DOM
-    const domSkillMap = new Map(); // catKey -> [{ tech, desc }]
+    // Harvest every existing skill-entry card & repository link from #skillsMatrix DOM
+    const domSkillMap = new Map(); // catKey -> [{ tech, desc, htmlRepos }]
     const groups = disciplinesEl.querySelectorAll('.skills-category-group');
     groups.forEach(grp => {
       const catKey = (grp.getAttribute('data-category') || '').trim();
@@ -325,14 +362,21 @@
         const tech = (card.getAttribute('data-tech') || '').trim();
         const descNode = card.querySelector('.skill-entry-desc');
         const desc = descNode ? descNode.textContent.trim() : '';
-        if (tech) items.push({ tech, desc });
+        const htmlRepos = [];
+        card.querySelectorAll('.skill-repo-link').forEach(link => {
+          const nameNode = link.querySelector('.skill-repo-name');
+          const rawName = (nameNode ? nameNode.textContent : link.textContent || '').trim();
+          const href = (link.getAttribute('href') || '').trim();
+          if (rawName) htmlRepos.push({ name: rawName, href });
+        });
+        if (tech) items.push({ tech, desc, htmlRepos });
       });
       domSkillMap.set(catKey, items);
     });
 
     sectorData = CONSTELLATION_CONFIG.sectors.map(secCfg => {
       const domItems = domSkillMap.get(secCfg.key) || [];
-      const descByTech = new Map(domItems.map(d => [d.tech.toLowerCase(), d.desc]));
+      const domByTech = new Map(domItems.map(d => [d.tech.toLowerCase(), d]));
 
       const stars = secCfg.stars.map((st, idx) => {
         if (st.isHelper) {
@@ -350,10 +394,13 @@
           };
         }
 
-        const desc = descByTech.get(st.tech.toLowerCase()) || '';
+        const domInfo = domByTech.get(st.tech.toLowerCase()) || { desc: '', htmlRepos: [] };
+        const desc = domInfo.desc || '';
         const matchers = TECH_TAG_MATCHERS[st.tech] || [new RegExp(`^${escapeRegExp(st.tech)}$`, 'i')];
         const usedIn = [];
+        const seenProjIds = new Set();
 
+        // 1) Collect all matching projects from PORTFOLIO_PROJECT_DETAILS (7 flagship Solar planets)
         projects.forEach((proj, pIdx) => {
           const rawTags = [
             ...(proj.architecture && Array.isArray(proj.architecture.stack) ? proj.architecture.stack : []),
@@ -365,12 +412,36 @@
             const cleanTag = String(tag).trim();
             return matchers.some(rx => rx.test(cleanTag));
           });
-          if (isUsed) {
+          if (isUsed && !seenProjIds.has(proj.id)) {
+            seenProjIds.add(proj.id);
             usedIn.push({
               id: proj.id,
               title: proj.title,
               color: proj.color || secCfg.color,
-              projectIndex: pIdx
+              projectIndex: pIdx,
+              githubUrl: proj.links && proj.links.github ? proj.links.github : ''
+            });
+          }
+        });
+
+        // 2) Union all verified GitHub project links from #skillsMatrix DOM (planet mappings + standalone repos)
+        (domInfo.htmlRepos || []).forEach(repo => {
+          const key = repo.name.toLowerCase();
+          const mapped = REPO_PROJECT_MAP[key] || {
+            id: key,
+            title: repo.name,
+            projectIndex: -1,
+            githubUrl: repo.href
+          };
+          if (!seenProjIds.has(mapped.id)) {
+            seenProjIds.add(mapped.id);
+            const planetProj = mapped.projectIndex >= 0 ? projects[mapped.projectIndex] : null;
+            usedIn.push({
+              id: mapped.id,
+              title: planetProj ? planetProj.title : mapped.title,
+              color: (planetProj && planetProj.color) || secCfg.color,
+              projectIndex: mapped.projectIndex,
+              githubUrl: mapped.githubUrl || repo.href || ''
             });
           }
         });
@@ -437,7 +508,6 @@
 
       <div id="csStageViewport" class="cs-stage-viewport">
         <button type="button" id="csBackSkyBtn" class="cs-back-sky-btn">&larr; Sky Map</button>
-        <button type="button" id="csListToggle" class="cs-list-toggle">List view</button>
         <header id="csTitleHeader" class="cs-title-header">
           <h2 id="csConstellationTitle" class="cs-constellation-title"></h2>
           <p class="cs-constellation-legend">Brighter star = used in more projects</p>
@@ -445,6 +515,7 @@
 
         <svg id="csLeaderSvg" class="cs-leader-svg" aria-hidden="true"></svg>
         <div id="csStarsHitLayer" class="cs-stars-hit-layer"></div>
+        <div id="csMobileTechBar" class="cs-mobile-tech-bar" role="listbox" aria-label="Technologies in constellation"></div>
         <div id="csCardsLayer" class="cs-cards-layer"></div>
 
         <!-- Zoom-In Star Detail View -->
@@ -458,9 +529,6 @@
             <div id="csDetailProjectList" class="cs-detail-project-list"></div>
           </div>
         </aside>
-
-        <!-- Full List Overlay -->
-        <div id="csListOverlay" class="cs-list-overlay" role="dialog" aria-modal="true" aria-label="All technologies list"></div>
       </div>
     `;
 
@@ -469,13 +537,38 @@
     stageViewportEl = rootEl.querySelector('#csStageViewport');
     leaderSvgEl = rootEl.querySelector('#csLeaderSvg');
     starsHitLayerEl = rootEl.querySelector('#csStarsHitLayer');
+    mobileTechBarEl = rootEl.querySelector('#csMobileTechBar');
     cardsLayerEl = rootEl.querySelector('#csCardsLayer');
     titleEl = rootEl.querySelector('#csConstellationTitle');
     detailPanelEl = rootEl.querySelector('#csDetailPanel');
-    listOverlayEl = rootEl.querySelector('#csListOverlay');
     tabsEl = rootEl.querySelector('#csCategoryTabs');
     backToSkyBtn = rootEl.querySelector('#csBackSkyBtn');
-    listToggleBtn = rootEl.querySelector('#csListToggle');
+
+    if (cardsLayerEl) {
+      cardsLayerEl.addEventListener('scroll', () => {
+        if (!cardsLayerEl.classList.contains('is-mobile-strip') || isProgrammaticMobileScroll || zoomedStarIdx >= 0) return;
+        clearTimeout(mobileScrollSyncTimer);
+        mobileScrollSyncTimer = setTimeout(() => {
+          if (!cardsLayerEl.classList.contains('is-mobile-strip') || isProgrammaticMobileScroll || zoomedStarIdx >= 0) return;
+          const stripRect = cardsLayerEl.getBoundingClientRect();
+          const stripMid = stripRect.left + stripRect.width * 0.5;
+          let closestIdx = -1;
+          let minDist = Infinity;
+          cardsLayerEl.querySelectorAll('.cs-tech-card').forEach(cardEl => {
+            const r = cardEl.getBoundingClientRect();
+            const d = Math.abs((r.left + r.width * 0.5) - stripMid);
+            if (d < minDist) {
+              minDist = d;
+              closestIdx = Number(cardEl.getAttribute('data-star-idx'));
+            }
+          });
+          if (closestIdx >= 0 && closestIdx !== selectedMobileStarIdx) {
+            selectedMobileStarIdx = closestIdx;
+            setHoverNode(closestIdx);
+          }
+        }, 70);
+      }, { passive: true });
+    }
 
     if (backToSkyBtn) {
       backToSkyBtn.addEventListener('click', (e) => {
@@ -483,13 +576,6 @@
         if (window.MasterJourneyController && typeof window.MasterJourneyController.setTargetProgress === 'function') {
           window.MasterJourneyController.setTargetProgress(0.635, true);
         }
-      });
-    }
-
-    if (listToggleBtn) {
-      listToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleListView();
       });
     }
 
@@ -501,15 +587,16 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', idx === activeSectorIdx ? 'true' : 'false');
       btn.setAttribute('data-sector', sec.key);
+      btn.setAttribute('data-sector-idx', String(idx));
       btn.style.setProperty('--cat-color', sec.color);
       btn.style.setProperty('--cat-rgb', sec.rgb);
       btn.innerHTML = `
         <span class="cs-cat-dot" aria-hidden="true"></span>
-        <span>${escapeHtml(sec.title)}</span>
+        <span>${escapeHtml(sec.shortTitle || sec.title)}</span>
         <span class="cs-cat-count">${sec.techCount}</span>
       `;
       btn.addEventListener('click', () => {
-        const WAYPOINTS = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
+        const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
         if (window.MasterJourneyController && typeof window.MasterJourneyController.setTargetProgress === 'function') {
           window.MasterJourneyController.setTargetProgress(WAYPOINTS[idx], true);
         } else {
@@ -540,9 +627,6 @@
       mouseNormX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
       mouseNormY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
     }, { passive: true });
-
-    // Populate List View DOM once from verified data
-    populateListView();
   }
 
   function escapeHtml(s) {
@@ -662,8 +746,50 @@
     skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function centerActiveSectorTab(smooth = false) {
+    const topBarEl = rootEl ? rootEl.querySelector('.cs-topbar') : null;
+    const activeBtn = tabsEl ? tabsEl.querySelector('.cs-cat-btn.is-active') : null;
+    if (!topBarEl || !activeBtn) return;
+    if (topBarEl.scrollWidth <= topBarEl.clientWidth + 4) return;
+    const targetLeft = activeBtn.offsetLeft + activeBtn.offsetWidth * 0.5 - topBarEl.clientWidth * 0.5;
+    topBarEl.scrollTo({
+      left: Math.max(0, Math.min(topBarEl.scrollWidth - topBarEl.clientWidth, targetLeft)),
+      behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto'
+    });
+  }
+
+  function computeMobileGeometry(sW, sH, vpRect, dockTotalOverride) {
+    const hasBanner = document.documentElement.classList.contains('has-cookie-banner');
+    const titleHeaderEl = titleEl ? titleEl.parentElement : null;
+    const titleRect = (titleHeaderEl && titleHeaderEl.getBoundingClientRect) ? titleHeaderEl.getBoundingClientRect() : null;
+    const safeTop = (titleRect && titleRect.height > 0 && vpRect && vpRect.height > 0)
+      ? Math.max(80, Math.ceil(titleRect.bottom - vpRect.top) + 12)
+      : lastMobileSafeTop;
+
+    let cardsBottomPx = hasBanner ? 84 : 8;
+    const cookieEl = document.getElementById('cookieConsentBanner');
+    if (hasBanner && cookieEl && vpRect && vpRect.height > 0) {
+      const cr = cookieEl.getBoundingClientRect();
+      if (cr.height > 0 && cr.top > vpRect.top && cr.top < vpRect.bottom) {
+        cardsBottomPx = Math.max(8, Math.min(130, Math.ceil(vpRect.bottom - cr.top) + 8));
+      }
+    }
+
+    const dockTotalH = typeof dockTotalOverride === 'number'
+      ? dockTotalOverride
+      : (hasBanner === (lastMobileCardsBottom > 12) ? lastMobileDockTotalH : (cardsBottomPx + 206));
+    const safeBottom = Math.max(safeTop + 132, sH - dockTotalH);
+    const availH = safeBottom - safeTop;
+    const calcCx = sW * 0.5;
+    const calcCy = safeTop + availH * 0.50;
+    const calcRingRadius = Math.max(54, Math.min(sW * 0.35, availH * 0.42, 134));
+    const calcScaleRadius = calcRingRadius * 0.76;
+
+    return { safeTop, safeBottom, cardsBottomPx, calcCx, calcCy, calcRingRadius, calcScaleRadius };
+  }
+
   // ── 6. ZERO-CROSSING PERIMETER AUTO-LAYOUT & LEADER LINES (PHASE 1) ────────
-  function computeConstellationLayout() {
+  function computeConstellationLayout(skipSyncBack = false) {
     if (!stageViewportEl || !cardsLayerEl || !starsHitLayerEl || !leaderSvgEl) return;
 
     const sec = sectorData[activeSectorIdx];
@@ -674,29 +800,25 @@
     stageH = Math.max(300, vpRect.height);
 
     const isMobile = window.innerWidth <= 820;
+    const hasBanner = document.documentElement.classList.contains('has-cookie-banner');
 
-    // Header clearance under "Constellation: <Name>" + legend
-    const headerRect = titleEl ? titleEl.parentElement.getBoundingClientRect() : { height: 54 };
-    const safeTop = Math.max(54, headerRect.height + 12);
+    centerActiveSectorTab(false);
 
     if (isMobile) {
-      // Mobile: scale constellation cleanly above the bottom swipeable card strip
-      const stripReserve = 165;
-      const availH = Math.max(200, stageH - safeTop - stripReserve);
-      cx = stageW * 0.5;
-      cy = safeTop + availH * 0.49;
-      ringRadius = Math.min(stageW * 0.36, availH * 0.42, 138);
-      scaleRadius = ringRadius * 0.80;
-
-      renderMobileCardsAndHits(sec);
+      renderMobileCardsAndHits(sec, vpRect, skipSyncBack);
       return;
     }
+
+    // Header clearance under "Constellation: <Name>" + legend (Desktop & Laptop)
+    if (mobileTechBarEl) mobileTechBarEl.innerHTML = '';
+    const headerRect = titleEl ? titleEl.parentElement.getBoundingClientRect() : { height: 54 };
+    const safeTop = Math.max(54, headerRect.height + 12);
 
     // Desktop & Laptop: spacious central constellation + perimeter real HTML cards
     cardsLayerEl.classList.remove('is-mobile-strip');
     const padX = Math.max(18, Math.min(44, stageW * 0.032));
-    const safeBottom = stageH - 12;
-    const safeH = Math.max(260, safeBottom - safeTop);
+    const safeBottom = stageH - (hasBanner ? 58 : 16);
+    const safeH = Math.max(240, safeBottom - safeTop);
 
     // Center the constellation cleanly in the open dark space
     cx = stageW * 0.5;
@@ -712,6 +834,7 @@
     // 1. Build HTML cards first so we measure exact wrapped height cleanly
     cardsLayerEl.innerHTML = '';
     starsHitLayerEl.innerHTML = '';
+    cardsRevealed = false;
 
     const techStars = sec.stars.filter(s => !s.isHelper);
     const starToScreen = (s) => ({
@@ -735,6 +858,7 @@
       card.style.width = cardW + 'px';
       card.style.left = '-9999px';
       card.style.top = '-9999px';
+      card.style.transform = 'none';
       cardsLayerEl.appendChild(card);
       const r = card.getBoundingClientRect();
       cardEls.set(star.idx, card);
@@ -849,7 +973,7 @@
       const availColH = botLimit - topLimit;
       let colCardW = cardW;
       let totalCardH = items.reduce((sum, it) => sum + cardSizes.get(it.star.idx).h, 0);
-      let minGap = items.length >= 3 && availColH < 430 ? 8 : 12;
+      let minGap = items.length >= 3 && availColH < 430 ? 10 : 16;
 
       // Widen slightly & tighten vertical padding when 3 tall cards share a tight column (e.g. SQL / Python)
       if (items.length >= 3 && totalCardH + minGap * (items.length - 1) > availColH) {
@@ -988,6 +1112,16 @@
       starsHitLayerEl.appendChild(hitBtn);
     });
 
+    // Sort tech stars by brightness descending for staggered reveal: brightest star first, 80 ms apart
+    const techStarsRanked = sec.stars
+      .filter(s => !s.isHelper)
+      .slice()
+      .sort((a, b) => (b.brightness || 0) - (a.brightness || 0) || (b.usedIn.length - a.usedIn.length));
+    const starRankMap = new Map();
+    techStarsRanked.forEach((s, rank) => {
+      starRankMap.set(s.idx, rank);
+    });
+
     computedPlacements.forEach(p => {
       const card = cardEls.get(p.star.idx);
       card.style.left = Math.round(p.cardX) + 'px';
@@ -1059,43 +1193,263 @@
       g.appendChild(dot);
       leaderSvgEl.appendChild(g);
 
+      // Staggered reveal configuration: brightest star first, 80 ms apart
+      const rank = starRankMap.has(p.star.idx) ? starRankMap.get(p.star.idx) : 0;
+      const revealDelay = rank * 80;
+      let pathLen = 160;
+      try {
+        if (typeof path.getTotalLength === 'function') {
+          pathLen = Math.ceil(path.getTotalLength());
+        }
+      } catch (_e) {}
+
+      path.style.strokeDasharray = `${pathLen}`;
+      path.style.strokeDashoffset = `${pathLen}`;
+      path.style.transition = prefersReducedMotion
+        ? 'none'
+        : `stroke-dashoffset 280ms cubic-bezier(0.16, 1, 0.3, 1) ${revealDelay}ms, stroke 0.22s ease`;
+
+      ring.style.opacity = '0';
+      ring.style.transform = 'scale(0.4)';
+      ring.style.transformOrigin = `${p.sx.toFixed(1)}px ${p.sy.toFixed(1)}px`;
+      ring.style.transition = prefersReducedMotion
+        ? 'none'
+        : `opacity 200ms ease ${revealDelay}ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1) ${revealDelay}ms`;
+
+      dot.style.opacity = '0';
+      dot.style.transition = prefersReducedMotion
+        ? 'none'
+        : `opacity 200ms ease ${revealDelay + 200}ms`;
+
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(8px) scale(0.98)';
+      card.style.transition = prefersReducedMotion
+        ? 'none'
+        : `opacity 200ms ease ${Math.round(revealDelay * 0.45)}ms, transform 200ms cubic-bezier(0.16, 1, 0.3, 1) ${Math.round(revealDelay * 0.45)}ms, border-color 0.25s ease, background 0.25s ease`;
+
       p.cornerX = bestCorner.x;
       p.cornerY = bestCorner.y;
+      p.rank = rank;
+      p.revealDelay = revealDelay;
+      p.pathLen = pathLen;
+      p.pathEl = path;
+      p.ringEl = ring;
+      p.dotEl = dot;
+      p.cardEl = card;
     });
 
     syncHoverClasses();
+    if (window.GalaxyJourney && typeof window.GalaxyJourney.computeDetailStarTargets === 'function') {
+      window.GalaxyJourney.computeDetailStarTargets(activeSectorIdx);
+    }
   }
 
-  function renderMobileCardsAndHits(sec) {
-    cardsLayerEl.innerHTML = '';
-    cardsLayerEl.classList.add('is-mobile-strip');
-    starsHitLayerEl.innerHTML = '';
-    leaderSvgEl.innerHTML = '';
-    computedPlacements = [];
+  function selectMobileTech(starIdx, opts = {}) {
+    if (!cardsLayerEl || !cardsLayerEl.classList.contains('is-mobile-strip')) return;
+    selectedMobileStarIdx = starIdx;
+    setHoverNode(starIdx);
+    const card = cardsLayerEl.querySelector(`.cs-tech-card[data-star-idx="${starIdx}"]`);
+    if (card) {
+      isProgrammaticMobileScroll = true;
+      clearTimeout(mobileScrollClearTimer);
+      cardsLayerEl.style.scrollSnapType = 'none';
+      cardsLayerEl.scrollLeft = card.offsetLeft;
+      requestAnimationFrame(() => {
+        if (cardsLayerEl) cardsLayerEl.style.scrollSnapType = '';
+        isProgrammaticMobileScroll = false;
+      });
+    }
+  }
 
-    const techStars = sec.stars.filter(s => !s.isHelper);
-    techStars.forEach(s => {
+  function placeMobileStarLabels(techStars, allStarCoords, bounds) {
+    const placedBoxes = [];
+    const candidatesPerStar = techStars.map(s => {
       const sx = cx + s.x * scaleRadius;
       const sy = cy + s.y * scaleRadius;
-
-      const card = createCardElement(s, sec);
-      cardsLayerEl.appendChild(card);
-
-      // Push mobile star name label gently outward radially from center to clear constellation lines
-      const radDist = Math.max(1, Math.hypot(sx - cx, sy - cy));
-      const ux = (sx - cx) / radDist;
-      const uy = (sy - cy) / radDist;
-      const lblX = Math.max(58, Math.min(stageW - 58, sx + ux * 18));
-      const lblY = sy + uy * 16 + (uy >= 0 ? 8 : -16);
-
       const lbl = document.createElement('span');
       lbl.className = 'cs-star-label';
       lbl.setAttribute('data-star-idx', String(s.idx));
       lbl.textContent = s.tech;
-      lbl.style.left = lblX.toFixed(1) + 'px';
-      lbl.style.top = lblY.toFixed(1) + 'px';
-      lbl.style.transform = 'translateX(-50%)';
+      lbl.style.left = '0px';
+      lbl.style.top = '0px';
+      lbl.style.transform = 'none';
       starsHitLayerEl.appendChild(lbl);
+      const r = lbl.getBoundingClientRect();
+      return {
+        star: s,
+        lbl,
+        sx,
+        sy,
+        w: Math.max(36, Math.ceil(r.width)),
+        h: Math.max(16, Math.ceil(r.height)),
+        radDist: Math.hypot(sx - cx, sy - cy)
+      };
+    });
+
+    // Place outer stars first, inner stars last so inner labels never squeeze outer stars into clipping
+    candidatesPerStar.sort((a, b) => b.radDist - a.radDist);
+
+    const minX = 8;
+    const maxX = Math.max(minX + 60, stageW - 8);
+    const minY = Math.max(6, bounds.safeTop - 4);
+    const maxY = Math.max(minY + 30, bounds.safeBottom - 2);
+
+    candidatesPerStar.forEach(item => {
+      const { star, lbl, sx, sy, w, h } = item;
+      const rad = Math.max(1, Math.hypot(sx - cx, sy - cy));
+      const ux = (sx - cx) / rad;
+      const uy = (sy - cy) / rad;
+
+      // Candidate offsets (box left, box top) around star center
+      const offsets = [
+        { x: sx + ux * 22 - w * 0.5, y: sy + uy * 20 - h * 0.5 },
+        { x: sx - w * 0.5, y: sy - 16 - h },
+        { x: sx - w * 0.5, y: sy + 16 },
+        { x: sx + ux * 28 - w * 0.5, y: sy + uy * 26 - h * 0.5 },
+        { x: sx + 14, y: sy - h * 0.5 },
+        { x: sx - 14 - w, y: sy - h * 0.5 },
+        { x: sx + 10, y: sy - 12 - h },
+        { x: sx - 10 - w, y: sy - 12 - h },
+        { x: sx + 10, y: sy + 12 },
+        { x: sx - 10 - w, y: sy + 12 }
+      ];
+
+      let bestBox = null;
+      let bestScore = Infinity;
+
+      offsets.forEach((cand, cIdx) => {
+        const clampedL = Math.max(minX, Math.min(maxX - w, cand.x));
+        const clampedT = Math.max(minY, Math.min(maxY - h, cand.y));
+        const box = { l: clampedL, t: clampedT, r: clampedL + w, b: clampedT + h };
+
+        let score = cIdx * 0.35;
+        score += (Math.abs(clampedL - cand.x) + Math.abs(clampedT - cand.y)) * 2.5;
+
+        // Avoid obscuring ANY constellation star (tech or helper)
+        allStarCoords.forEach(st => {
+          const nearX = Math.max(box.l, Math.min(st.sx, box.r));
+          const nearY = Math.max(box.t, Math.min(st.sy, box.b));
+          const d = Math.hypot(st.sx - nearX, st.sy - nearY);
+          const clearR = st.idx === star.idx ? 13 : 15;
+          if (d < clearR) {
+            score += (clearR - d) * 45 + 160;
+          }
+        });
+
+        // Avoid overlapping already placed labels
+        placedBoxes.forEach(pb => {
+          const pad = 5;
+          const ox = Math.max(0, Math.min(box.r + pad, pb.r + pad) - Math.max(box.l - pad, pb.l - pad));
+          const oy = Math.max(0, Math.min(box.b + pad, pb.b + pad) - Math.max(box.t - pad, pb.t - pad));
+          if (ox > 0 && oy > 0) {
+            score += ox * oy * 12 + 500;
+          }
+        });
+
+        // Slight preference for outward placement relative to constellation center
+        const boxMidX = (box.l + box.r) * 0.5;
+        const boxMidY = (box.t + box.b) * 0.5;
+        const dotOut = (boxMidX - sx) * ux + (boxMidY - sy) * uy;
+        if (dotOut < 0) score += 18;
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestBox = box;
+        }
+      });
+
+      if (bestBox) {
+        placedBoxes.push(bestBox);
+        lbl.style.left = Math.round(bestBox.l) + 'px';
+        lbl.style.top = Math.round(bestBox.t) + 'px';
+      }
+    });
+  }
+
+  function renderMobileCardsAndHits(sec, vpRect, skipSyncBack = false) {
+    cardsLayerEl.innerHTML = '';
+    cardsLayerEl.classList.add('is-mobile-strip');
+    starsHitLayerEl.innerHTML = '';
+    leaderSvgEl.innerHTML = '';
+    if (mobileTechBarEl) mobileTechBarEl.innerHTML = '';
+    computedPlacements = [];
+
+    const techStars = sec.stars.filter(s => !s.isHelper);
+    if (!techStars.length) return;
+
+    const initialGeo = computeMobileGeometry(stageW, stageH, vpRect);
+    if (stageViewportEl) {
+      stageViewportEl.style.setProperty('--cs-mobile-cards-bottom', initialGeo.cardsBottomPx + 'px');
+    }
+
+    const cardByIdx = new Map();
+    techStars.forEach(s => {
+      const card = createCardElement(s, sec);
+      cardsLayerEl.appendChild(card);
+      cardByIdx.set(s.idx, card);
+
+      if (mobileTechBarEl) {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'cs-mobile-tech-pill';
+        pill.setAttribute('role', 'option');
+        pill.setAttribute('data-star-idx', String(s.idx));
+        pill.style.setProperty('--cat-color', sec.color);
+        pill.style.setProperty('--cat-rgb', sec.rgb);
+        pill.innerHTML = `<span class="cs-mobile-tech-dot" aria-hidden="true"></span><span>${escapeHtml(s.tech)}</span>`;
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectMobileTech(s.idx, { scrollBehavior: 'smooth' });
+        });
+        mobileTechBarEl.appendChild(pill);
+      }
+    });
+
+    // Measure exact rendered pill bar & tallest card so constellation centers cleanly above them
+    const barH = mobileTechBarEl ? Math.ceil(mobileTechBarEl.getBoundingClientRect().height) : 48;
+    let maxCardH = 0;
+    cardsLayerEl.querySelectorAll('.cs-tech-card').forEach(c => {
+      c.style.transform = 'none';
+      const r = c.getBoundingClientRect();
+      if (r.height > maxCardH) maxCardH = Math.ceil(r.height);
+    });
+    maxCardH = maxCardH || 136;
+
+    const cardsBottomPx = initialGeo.cardsBottomPx;
+    const barBottomPx = cardsBottomPx + maxCardH + 8;
+    const dockTotalH = barBottomPx + barH + 12;
+
+    lastMobileSafeTop = initialGeo.safeTop;
+    lastMobileCardsBottom = cardsBottomPx;
+    lastMobileBarBottom = barBottomPx;
+    lastMobileDockTotalH = dockTotalH;
+
+    if (stageViewportEl) {
+      stageViewportEl.style.setProperty('--cs-mobile-cards-bottom', cardsBottomPx + 'px');
+      stageViewportEl.style.setProperty('--cs-mobile-bar-bottom', barBottomPx + 'px');
+    }
+
+    const geo = computeMobileGeometry(stageW, stageH, vpRect, dockTotalH);
+    cx = geo.calcCx;
+    cy = geo.calcCy;
+    ringRadius = geo.calcRingRadius;
+    scaleRadius = geo.calcScaleRadius;
+
+    const validSelected = techStars.some(s => s.idx === selectedMobileStarIdx);
+    const activeStarIdx = validSelected ? selectedMobileStarIdx : techStars[0].idx;
+    selectedMobileStarIdx = activeStarIdx;
+    hoveredNodeIdx = activeStarIdx;
+
+    const allStarCoords = sec.stars.map(s => ({
+      idx: s.idx,
+      isHelper: Boolean(s.isHelper),
+      sx: cx + s.x * scaleRadius,
+      sy: cy + s.y * scaleRadius
+    }));
+
+    techStars.forEach(s => {
+      const sx = cx + s.x * scaleRadius;
+      const sy = cy + s.y * scaleRadius;
 
       const hitBtn = document.createElement('button');
       hitBtn.type = 'button';
@@ -1106,12 +1460,29 @@
       hitBtn.style.top = sy.toFixed(1) + 'px';
       hitBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setHoverNode(s.idx);
-        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (selectedMobileStarIdx === s.idx) {
+          enterStarDetail(s.idx);
+        } else {
+          selectMobileTech(s.idx, { scrollBehavior: 'smooth' });
+        }
       });
       starsHitLayerEl.appendChild(hitBtn);
       computedPlacements.push({ star: s, sx, sy });
     });
+
+    placeMobileStarLabels(techStars, allStarCoords, { safeTop: geo.safeTop, safeBottom: geo.safeBottom });
+
+    const activeCard = cardByIdx.get(activeStarIdx);
+    if (activeCard) {
+      isProgrammaticMobileScroll = true;
+      cardsLayerEl.scrollLeft = activeCard.offsetLeft;
+      requestAnimationFrame(() => { isProgrammaticMobileScroll = false; });
+    }
+    syncHoverClasses();
+
+    if (!skipSyncBack && window.GalaxyJourney && typeof window.GalaxyJourney.computeAllDetailStarTargets === 'function') {
+      window.GalaxyJourney.computeAllDetailStarTargets();
+    }
   }
 
   function createCardElement(star, sec) {
@@ -1157,31 +1528,48 @@
   // ── 7. HOVER / EXPLORE INTERACTION / PAN & ZOOM ────────────────────────────
   function setHoverNode(idx) {
     if (zoomedStarIdx >= 0) return;
-    hoveredNodeIdx = idx;
+    if (idx < 0 && window.innerWidth <= 820 && cardsLayerEl && cardsLayerEl.classList.contains('is-mobile-strip') && selectedMobileStarIdx >= 0) {
+      hoveredNodeIdx = selectedMobileStarIdx;
+    } else {
+      hoveredNodeIdx = idx;
+    }
     syncHoverClasses();
+    if (window.GalaxyJourney && typeof window.GalaxyJourney.computeDetailStarTargets === 'function') {
+      window.GalaxyJourney.computeDetailStarTargets(activeSectorIdx);
+    }
   }
 
   function syncHoverClasses() {
-    const hasHover = hoveredNodeIdx >= 0;
+    const isMobileStrip = Boolean(cardsLayerEl && cardsLayerEl.classList.contains('is-mobile-strip'));
+    const activeIdx = (isMobileStrip && hoveredNodeIdx < 0) ? selectedMobileStarIdx : hoveredNodeIdx;
+    const hasHover = activeIdx >= 0;
     if (cardsLayerEl) {
       cardsLayerEl.querySelectorAll('.cs-tech-card').forEach(el => {
         const sIdx = Number(el.getAttribute('data-star-idx'));
-        el.classList.toggle('is-highlighted', hasHover && sIdx === hoveredNodeIdx);
-        el.classList.toggle('is-dimmed', hasHover && sIdx !== hoveredNodeIdx);
+        el.classList.toggle('is-highlighted', hasHover && sIdx === activeIdx);
+        el.classList.toggle('is-dimmed', hasHover && sIdx !== activeIdx);
+      });
+    }
+    if (mobileTechBarEl) {
+      mobileTechBarEl.querySelectorAll('.cs-mobile-tech-pill').forEach(el => {
+        const sIdx = Number(el.getAttribute('data-star-idx'));
+        const act = sIdx === (selectedMobileStarIdx >= 0 ? selectedMobileStarIdx : activeIdx);
+        el.classList.toggle('is-active', act);
+        el.setAttribute('aria-selected', act ? 'true' : 'false');
       });
     }
     if (leaderSvgEl) {
       leaderSvgEl.querySelectorAll('.cs-leader-group').forEach(el => {
         const sIdx = Number(el.getAttribute('data-star-idx'));
-        el.classList.toggle('is-highlighted', hasHover && sIdx === hoveredNodeIdx);
-        el.classList.toggle('is-dimmed', hasHover && sIdx !== hoveredNodeIdx);
+        el.classList.toggle('is-highlighted', hasHover && sIdx === activeIdx);
+        el.classList.toggle('is-dimmed', hasHover && sIdx !== activeIdx);
       });
     }
     if (starsHitLayerEl) {
       starsHitLayerEl.querySelectorAll('.cs-star-label').forEach(el => {
         const sIdx = Number(el.getAttribute('data-star-idx'));
-        el.classList.toggle('is-highlighted', hasHover && sIdx === hoveredNodeIdx);
-        el.classList.toggle('is-dimmed', hasHover && sIdx !== hoveredNodeIdx);
+        el.classList.toggle('is-highlighted', hasHover && sIdx === activeIdx);
+        el.classList.toggle('is-dimmed', hasHover && sIdx !== activeIdx);
       });
     }
   }
@@ -1189,9 +1577,6 @@
   function switchSector(newIdx, opts) {
     const o = opts || {};
     if (newIdx < 0 || newIdx >= sectorData.length) return;
-    if (isListView) {
-      toggleListView();
-    }
     if (zoomedStarIdx >= 0) {
       exitStarDetail(true);
     }
@@ -1200,13 +1585,15 @@
     activeSectorIdx = newIdx;
     const sec = sectorData[activeSectorIdx];
     hoveredNodeIdx = -1;
+    selectedMobileStarIdx = -1;
 
-    // Update tab aria states
+    // Update tab aria states & center active tab cleanly
     tabsEl.querySelectorAll('.cs-cat-btn').forEach((btn, i) => {
       const act = i === activeSectorIdx;
       btn.classList.toggle('is-active', act);
       btn.setAttribute('aria-selected', act ? 'true' : 'false');
     });
+    centerActiveSectorTab(!o.instant);
 
     // Update title ("Constellation: Front End")
     if (titleEl) titleEl.textContent = `Constellation: ${sec.title}`;
@@ -1224,7 +1611,7 @@
     entranceStartMs = performance.now();
     entranceSkipped = prefersReducedMotion || Boolean(o.skipEntrance);
 
-    computeConstellationLayout();
+    computeConstellationLayout(false);
     if (!o.fromThree && window.GalaxyJourney && typeof window.GalaxyJourney.setActiveDetailSector === 'function') {
       window.GalaxyJourney.setActiveDetailSector(activeSectorIdx);
     }
@@ -1237,6 +1624,7 @@
 
     zoomedStarIdx = starIdx;
     hoveredNodeIdx = -1;
+    if (rootEl) rootEl.classList.add('is-star-zoomed');
     zoomedStarOrigin = {
       x: cx + star.x * scaleRadius,
       y: cy + star.y * scaleRadius
@@ -1262,8 +1650,15 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cs-detail-project-btn';
-        btn.innerHTML = `<span>${escapeHtml(proj.title)}</span><span aria-hidden="true">&rarr;</span>`;
-        btn.addEventListener('click', () => flyToProjectPlanet(proj.projectIndex));
+        const isPlanet = proj.projectIndex >= 0;
+        btn.innerHTML = `<span>${escapeHtml(proj.title)}</span><span aria-hidden="true">${isPlanet ? '&rarr;' : '&nearr;'}</span>`;
+        btn.addEventListener('click', () => {
+          if (isPlanet) {
+            flyToProjectPlanet(proj.projectIndex);
+          } else if (proj.githubUrl) {
+            window.open(proj.githubUrl, '_blank', 'noopener,noreferrer');
+          }
+        });
         projList.appendChild(btn);
       });
     } else {
@@ -1271,11 +1666,16 @@
     }
 
     detailPanelEl.classList.add('is-visible');
-    // Fade constellation periphery smoothly
-    if (cardsLayerEl) { cardsLayerEl.style.opacity = '0'; cardsLayerEl.style.pointerEvents = 'none'; }
-    if (leaderSvgEl) { leaderSvgEl.style.opacity = '0'; }
-    if (starsHitLayerEl) { starsHitLayerEl.style.opacity = '0'; starsHitLayerEl.style.pointerEvents = 'none'; }
-    if (titleEl && titleEl.parentElement) { titleEl.parentElement.style.opacity = '0'; }
+    // Immediately hide constellation periphery, cards, tabs & header so behind constellation never shows
+    const topBarEl = rootEl.querySelector('.cs-topbar');
+    const titleHdrEl = rootEl.querySelector('#csTitleHeader');
+    if (topBarEl) { topBarEl.style.opacity = '0'; topBarEl.style.visibility = 'hidden'; topBarEl.style.pointerEvents = 'none'; }
+    if (backToSkyBtn) { backToSkyBtn.style.opacity = '0'; backToSkyBtn.style.visibility = 'hidden'; backToSkyBtn.style.pointerEvents = 'none'; }
+    if (titleHdrEl) { titleHdrEl.style.opacity = '0'; titleHdrEl.style.visibility = 'hidden'; }
+    if (mobileTechBarEl) { mobileTechBarEl.style.opacity = '0'; mobileTechBarEl.style.visibility = 'hidden'; mobileTechBarEl.style.pointerEvents = 'none'; }
+    if (cardsLayerEl) { cardsLayerEl.style.opacity = '0'; cardsLayerEl.style.visibility = 'hidden'; cardsLayerEl.style.pointerEvents = 'none'; }
+    if (leaderSvgEl) { leaderSvgEl.style.opacity = '0'; leaderSvgEl.style.visibility = 'hidden'; }
+    if (starsHitLayerEl) { starsHitLayerEl.style.opacity = '0'; starsHitLayerEl.style.visibility = 'hidden'; starsHitLayerEl.style.pointerEvents = 'none'; }
 
     const backBtn = rootEl.querySelector('#csDetailBack');
     if (backBtn) setTimeout(() => backBtn.focus(), 60);
@@ -1284,22 +1684,30 @@
   function exitStarDetail(instant = false) {
     if (zoomedStarIdx < 0 && zoomTargetAlpha === 0) return;
     zoomedStarIdx = -1;
+    if (rootEl) rootEl.classList.remove('is-star-zoomed');
     zoomFromAlpha = zoomAlpha;
     zoomTargetAlpha = 0;
     zoomAnimStartMs = performance.now();
     if (instant || prefersReducedMotion) zoomAlpha = 0;
 
     if (detailPanelEl) detailPanelEl.classList.remove('is-visible');
-    if (cardsLayerEl) { cardsLayerEl.style.opacity = '1'; cardsLayerEl.style.pointerEvents = ''; }
-    if (leaderSvgEl) { leaderSvgEl.style.opacity = '1'; }
-    if (starsHitLayerEl) { starsHitLayerEl.style.opacity = '1'; starsHitLayerEl.style.pointerEvents = ''; }
-    if (titleEl && titleEl.parentElement) { titleEl.parentElement.style.opacity = '1'; }
+    const topBarEl = rootEl ? rootEl.querySelector('.cs-topbar') : null;
+    const titleHdrEl = rootEl ? rootEl.querySelector('#csTitleHeader') : null;
+    if (topBarEl) { topBarEl.style.opacity = '1'; topBarEl.style.visibility = ''; topBarEl.style.pointerEvents = 'auto'; }
+    if (backToSkyBtn) { backToSkyBtn.style.opacity = '1'; backToSkyBtn.style.visibility = ''; backToSkyBtn.style.pointerEvents = 'auto'; }
+    if (titleHdrEl) { titleHdrEl.style.opacity = '1'; titleHdrEl.style.visibility = ''; }
+    if (mobileTechBarEl) { mobileTechBarEl.style.opacity = '1'; mobileTechBarEl.style.visibility = ''; mobileTechBarEl.style.pointerEvents = 'auto'; }
+    if (cardsLayerEl) { cardsLayerEl.style.opacity = '1'; cardsLayerEl.style.visibility = ''; cardsLayerEl.style.pointerEvents = ''; }
+    if (leaderSvgEl) { leaderSvgEl.style.opacity = '1'; leaderSvgEl.style.visibility = ''; }
+    if (starsHitLayerEl) { starsHitLayerEl.style.opacity = '1'; starsHitLayerEl.style.visibility = ''; starsHitLayerEl.style.pointerEvents = ''; }
     syncHoverClasses();
+    if (window.GalaxyJourney && typeof window.GalaxyJourney.computeDetailStarTargets === 'function') {
+      window.GalaxyJourney.computeDetailStarTargets(activeSectorIdx);
+    }
   }
 
   function flyToProjectPlanet(projectIndex) {
     exitStarDetail(true);
-    if (isListView) toggleListView();
     const PLANET_WAYPOINTS = [0.205, 0.266, 0.327, 0.388, 0.450, 0.511, 0.572];
     const targetWp = PLANET_WAYPOINTS[projectIndex] !== undefined ? PLANET_WAYPOINTS[projectIndex] : 0.205;
     if (window.MasterJourneyController && typeof window.MasterJourneyController.setTargetProgress === 'function') {
@@ -1307,61 +1715,6 @@
     } else if (window.GalaxyJourney && typeof window.GalaxyJourney.jumpToProject === 'function') {
       window.GalaxyJourney.jumpToProject(projectIndex);
     }
-  }
-
-  function toggleListView() {
-    isListView = !isListView;
-    if (listToggleBtn) listToggleBtn.setAttribute('aria-pressed', isListView ? 'true' : 'false');
-    if (listOverlayEl) listOverlayEl.classList.toggle('is-visible', isListView);
-  }
-
-  function populateListView() {
-    if (!listOverlayEl) return;
-    const totalTech = sectorData.reduce((s, c) => s + c.techCount, 0);
-    let html = `
-      <div class="cs-list-grid-wrap">
-        <div class="cs-list-topbar">
-          <button type="button" id="csListClose" class="cs-list-close-btn">&larr; Back to Constellations (Esc)</button>
-        </div>`;
-    sectorData.forEach(sec => {
-      html += `<section aria-label="${escapeHtml(sec.title)}">
-        <h3 class="cs-list-sector-heading">
-          <span>${escapeHtml(sec.title)}</span>
-          <span class="cs-list-sector-count">${sec.techCount} of ${totalTech}</span>
-        </h3>
-        <div class="cs-list-items">`;
-      sec.stars.filter(s => !s.isHelper).forEach(st => {
-        const projHtml = st.usedIn.length > 0
-          ? `<div class="cs-list-item-used"><span>Used in:</span> ${st.usedIn.map(p =>
-              `<button type="button" class="cs-list-project-btn" data-project-idx="${p.projectIndex}">${escapeHtml(p.title)} &rarr;</button>`
-            ).join('')}</div>`
-          : '';
-        html += `
-          <article class="cs-list-item">
-            <h4 class="cs-list-item-name">${escapeHtml(st.tech)}</h4>
-            <p class="cs-list-item-desc">${escapeHtml(st.desc)}</p>
-            ${projHtml}
-          </article>`;
-      });
-      html += `</div></section>`;
-    });
-    html += `</div>`;
-    listOverlayEl.innerHTML = html;
-
-    const closeBtn = listOverlayEl.querySelector('#csListClose');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (isListView) toggleListView();
-      });
-    }
-
-    listOverlayEl.querySelectorAll('.cs-list-project-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pIdx = Number(btn.getAttribute('data-project-idx'));
-        flyToProjectPlanet(pIdx);
-      });
-    });
   }
 
   function onKeyDown(e) {
@@ -1373,11 +1726,6 @@
       if (zoomedStarIdx >= 0) {
         e.preventDefault();
         exitStarDetail();
-        return;
-      }
-      if (isListView) {
-        e.preventDefault();
-        toggleListView();
         return;
       }
       if (window.GalaxyJourney && typeof window.GalaxyJourney.closeConstellationDetail === 'function') {
@@ -1451,6 +1799,9 @@
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const vpRect = stageViewportEl ? stageViewportEl.getBoundingClientRect() : { left: 0, top: 0, width: vw, height: vh };
+    const absCx = vpRect.left + cx;
+    const absCy = vpRect.top + cy;
     const sec = sectorData[activeSectorIdx];
     if (!sec) return;
 
@@ -1492,50 +1843,23 @@
     const ringProg = entranceSkipped ? 1 : Math.max(0, Math.min(1, (elapsed - starsReadyAt * 0.92) / 360));
     const cardsProg = entranceSkipped ? 1 : Math.max(0, Math.min(1, (elapsed - starsReadyAt * 1.02) / 340));
 
-    if (cardsLayerEl && zoomedStarIdx < 0) {
+    if (!sharedThreeBackdrop && cardsLayerEl && zoomedStarIdx < 0) {
       cardsLayerEl.style.opacity = cardsProg.toFixed(3);
     }
-    if (leaderSvgEl && zoomedStarIdx < 0) {
+    if (!sharedThreeBackdrop && leaderSvgEl && zoomedStarIdx < 0) {
       leaderSvgEl.style.opacity = cardsProg.toFixed(3);
     }
 
     if (sharedThreeBackdrop) {
-      // Transparent layer over #galaxy3DCanvas so 3D Milky Way + stars remain pixel-identical during 3D->2D fade
+      // Transparent layer over #galaxy3DCanvas; solid pitch-black dimmer on star detail zoom so behind constellation completely disappears
       skyCtx.clearRect(0, 0, vw, vh);
-      if (zoomAlpha > 0.04) {
-        skyCtx.fillStyle = `rgba(3, 5, 10, ${(0.72 * zoomAlpha).toFixed(3)})`;
+      if (zoomAlpha > 0.01) {
+        skyCtx.fillStyle = `rgba(0, 0, 0, ${Math.min(1.0, zoomAlpha * 2.2).toFixed(3)})`;
         skyCtx.fillRect(0, 0, vw, vh);
       }
     } else {
-      // 1. PITCH DARK SPACE BACKGROUND
-      skyCtx.fillStyle = '#03050a';
-      skyCtx.fillRect(0, 0, vw, vh);
-
-      // 2. FAINT MILKY WAY BAND + DARK DUST LANES
-      if (milkyWayBuffer) {
-        skyCtx.save();
-        skyCtx.globalAlpha = 0.75 * (1 - zoomAlpha * 0.35);
-        const mwOffX = -(camSkyX * 0.14 + smoothMouseX * 10) % 240;
-        const mwOffY = -(camSkyY * 0.14 + smoothMouseY * 8) % 180;
-        skyCtx.drawImage(milkyWayBuffer, mwOffX - 120, mwOffY - 90, vw + 240, vh + 180);
-        skyCtx.restore();
-      }
-    }
-
-    // 3. VERY FAINT LOCALIZED NEBULA TINT AROUND ACTIVE CONSTELLATION ONLY
-    const vpRect = stageViewportEl.getBoundingClientRect();
-    const absCx = vpRect.left + cx;
-    const absCy = vpRect.top + cy;
-    const zoomScaleFactor = 1 + zoomAlpha * 1.1;
-
-    if (zoomAlpha < 0.95) {
-      const [nr, ng, nb] = sec.nebulaTint;
-      const nebR = Math.max(180, ringRadius * 1.65);
-      const nebGrad = skyCtx.createRadialGradient(absCx, absCy, 0, absCx, absCy, nebR);
-      nebGrad.addColorStop(0, `rgba(${nr}, ${ng}, ${nb}, ${(0.055 * (1 - zoomAlpha)).toFixed(4)})`);
-      nebGrad.addColorStop(0.55, `rgba(${nr}, ${ng}, ${nb}, ${(0.022 * (1 - zoomAlpha)).toFixed(4)})`);
-      nebGrad.addColorStop(1, `rgba(${nr}, ${ng}, ${nb}, 0)`);
-      skyCtx.fillStyle = nebGrad;
+      // 1. PURE PITCH BLACK SPACE BACKGROUND (#000000)
+      skyCtx.fillStyle = '#000000';
       skyCtx.fillRect(0, 0, vw, vh);
     }
 
@@ -1561,7 +1885,8 @@
     }
 
     // 5. CONSTELLATION RING, EDGES, AND POINT-SOURCE STARS
-    const constellationFade = Math.max(0, 1 - zoomAlpha * 1.25);
+    // (Retired for 2D canvas when sharedThreeBackdrop is true: Three.js renders in true 3D)
+    const constellationFade = sharedThreeBackdrop ? 0.0 : Math.max(0, 1 - zoomAlpha * 1.25);
     if (constellationFade > 0.01) {
       skyCtx.save();
       skyCtx.globalAlpha = constellationFade;
@@ -1654,13 +1979,13 @@
       const targetStar = sec.stars[zoomedStarIdx];
       if (targetStar) {
         const targetScreenX = vw < 820 ? vw * 0.5 : vw * 0.31;
-        const targetScreenY = vw < 820 ? vh * 0.30 : vh * 0.50;
+        const targetScreenY = vw < 820 ? Math.max(145, Math.min(vh * 0.27, vh - 380)) : vh * 0.50;
         const startX = vpRect.left + zoomedStarOrigin.x;
         const startY = vpRect.top + zoomedStarOrigin.y;
 
         const bodyX = startX + (targetScreenX - startX) * easeInOutCubic(zoomAlpha);
         const bodyY = startY + (targetScreenY - startY) * easeInOutCubic(zoomAlpha);
-        const maxBodyR = vw < 820 ? Math.min(vw * 0.22, 88) : Math.min(vw * 0.145, vh * 0.24, 155);
+        const maxBodyR = vw < 820 ? Math.min(vw * 0.16, vh * 0.10, 68) : Math.min(vw * 0.140, vh * 0.23, 145);
         const bodyR = 4 + (maxBodyR - 4) * easeOutCubic(zoomAlpha);
 
         drawGranulatedStarBody(skyCtx, bodyX, bodyY, bodyR, targetStar.temp, now, zoomAlpha);
@@ -1788,16 +2113,15 @@
         const mu = Math.sqrt(Math.max(0, 1.0 - r2));
         const limb = Math.pow(mu, 0.48);
 
-        // Spherical foreshortening warp so granulation curves around sphere!
-        const sphereScale = 1.0 / (0.45 + 0.55 * mu);
+        // Spherical foreshortening warp + subtle astronomical convection cells (no dark worm contrast)
+        const sphereScale = 1.0 / (0.50 + 0.50 * mu);
         const gran = granulation(dx * sphereScale, dy * sphereScale);
-        // Active bright faculae + darker intergranular lanes
-        const plasma = 0.78 + 0.28 * gran;
+        const plasma = 0.90 + 0.13 * gran;
 
-        const coreMix = Math.pow(mu, 1.45);
-        const R = Math.min(255, ((255 * coreMix + mr * (1 - coreMix)) * limb * plasma + gr * 0.14 * (1 - limb)));
-        const G = Math.min(255, ((255 * coreMix + mg * (1 - coreMix)) * limb * plasma + gg * 0.12 * (1 - limb)));
-        const B = Math.min(255, ((255 * coreMix + mb * (1 - coreMix)) * limb * plasma + gb * 0.12 * (1 - limb)));
+        const coreMix = Math.pow(mu, 0.85);
+        const R = Math.min(255, ((255 * coreMix + mr * (1 - coreMix)) * limb * plasma + gr * 0.12 * (1 - limb)));
+        const G = Math.min(255, ((255 * coreMix + mg * (1 - coreMix)) * limb * plasma + gg * 0.10 * (1 - limb)));
+        const B = Math.min(255, ((255 * coreMix + mb * (1 - coreMix)) * limb * plasma + gb * 0.10 * (1 - limb)));
 
         data[idx] = Math.round(R);
         data[idx + 1] = Math.round(G);
@@ -1846,7 +2170,7 @@
   // ── 9. INITIALIZATION & PUBLIC API ─────────────────────────────────────────
   function handleResize() {
     sizeCanvas();
-    computeConstellationLayout();
+    computeConstellationLayout(false);
   }
 
   function debounce(fn, ms) {
@@ -1879,6 +2203,24 @@
     entranceStartMs = performance.now();
     entranceSkipped = prefersReducedMotion;
     computeConstellationLayout();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (isInitialized) computeConstellationLayout(false);
+      });
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      let prevBannerState = document.documentElement.classList.contains('has-cookie-banner');
+      const cookieObserver = new MutationObserver(() => {
+        const nextBannerState = document.documentElement.classList.contains('has-cookie-banner');
+        if (nextBannerState !== prevBannerState) {
+          prevBannerState = nextBannerState;
+          if (isInitialized) {
+            requestAnimationFrame(() => computeConstellationLayout(false));
+          }
+        }
+      });
+      cookieObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
     startRenderLoop();
 
     window.addEventListener('resize', debounce(handleResize, 120));
@@ -1886,17 +2228,52 @@
     console.info(`[TechnologyConstellation] Ready (${sectorData.length} sectors, ${sectorData.reduce((s, c) => s + c.techCount, 0)} technologies).`);
   }
 
+  let cardsRevealed = false;
+  function triggerCardsReveal(active = true) {
+    if (cardsRevealed === active) return;
+    cardsRevealed = active;
+    if (!computedPlacements || !computedPlacements.length) return;
+    computedPlacements.forEach(p => {
+      if (!p.cardEl || !p.pathEl) return;
+      if (active) {
+        p.pathEl.style.strokeDashoffset = '0';
+        if (p.ringEl) {
+          p.ringEl.style.opacity = '1';
+          p.ringEl.style.transform = 'scale(1)';
+        }
+        if (p.dotEl) {
+          p.dotEl.style.opacity = '1';
+        }
+        p.cardEl.style.opacity = '1';
+        p.cardEl.style.transform = 'translateY(0) scale(1)';
+      } else {
+        p.pathEl.style.strokeDashoffset = `${p.pathLen || 160}`;
+        if (p.ringEl) {
+          p.ringEl.style.opacity = '0';
+          p.ringEl.style.transform = 'scale(0.4)';
+        }
+        if (p.dotEl) {
+          p.dotEl.style.opacity = '0';
+        }
+        p.cardEl.style.opacity = '0';
+        p.cardEl.style.transform = 'translateY(10px) scale(0.97)';
+      }
+    });
+  }
+
   function updateProgress(masterT) {
     const disciplinesEl = document.getElementById('disciplines');
     if (!disciplinesEl || !rootEl) return;
 
-    // Constellation Atlas is active across Sector 04 (0.635 <= masterT <= 0.930)
-    if (masterT < 0.635 || masterT > 0.930) {
+    // Constellation Atlas Detail Layer is active strictly after arrival in Step 2 of Leg B (masterT >= 0.655)
+    // During Leg A (masterT <= 0.636) and Step 1 of Leg B (masterT <= 0.654), detail layer is STRICTLY HIDDEN (0 overlap with sky map)
+    if (masterT <= 0.654 || masterT > 0.930) {
       disciplinesEl.style.opacity = '0';
       disciplinesEl.style.visibility = 'hidden';
       disciplinesEl.style.pointerEvents = 'none';
       disciplinesEl.classList.remove('is-interactive');
       if (zoomedStarIdx >= 0) exitStarDetail(true);
+      triggerCardsReveal(false);
       return;
     }
 
@@ -1908,7 +2285,7 @@
       rootEl.classList.add('is-shared-backdrop');
     }
 
-    const WAYPOINTS = [0.670, 0.710, 0.750, 0.790, 0.830, 0.870, 0.910];
+    const WAYPOINTS = [0.672, 0.708, 0.744, 0.780, 0.816, 0.852, 0.888];
     let closestIdx = 0;
     let minDiff = Infinity;
     for (let i = 0; i < WAYPOINTS.length; i++) {
@@ -1919,62 +2296,117 @@
       }
     }
 
-    // Alpha in [0, 1] representing presence/prominence of the active constellation's details
     let alpha = 0.0;
-    if (masterT < 0.670) {
-      // Approach from field overview
-      alpha = Math.max(0.0, Math.min(1.0, (masterT - 0.640) / 0.030));
-    } else if (masterT > 0.910) {
-      // Departure toward Contact terminal
-      alpha = Math.max(0.0, Math.min(1.0, 1.0 - (masterT - 0.910) / 0.020));
-    } else {
-      const halfSpan = 0.020;
-      if (minDiff <= 0.008) {
-        alpha = 1.0;
+    let leaderAlpha = 0.0;
+    const detailIdx = WAYPOINTS.findIndex(wp => Math.abs(masterT - wp) <= 0.0065);
+
+    if (detailIdx >= 0) {
+      closestIdx = detailIdx;
+      alpha = 1.0;
+      leaderAlpha = 1.0;
+    } else if (masterT < 0.6720) {
+      if (masterT > 0.6520) {
+        const u = Math.max(0.0, Math.min(1.0, (masterT - 0.6520) / (0.6700 - 0.6520)));
+        alpha = u * u * (3.0 - 2.0 * u);
+        leaderAlpha = Math.min(1.0, u * 1.15);
       } else {
-        alpha = Math.max(0.0, Math.min(1.0, 1.0 - (minDiff - 0.008) / (halfSpan - 0.008)));
+        alpha = 0.0;
+        leaderAlpha = 0.0;
+      }
+    } else if (masterT > 0.8880) {
+      alpha = Math.max(0.0, 1.0 - (masterT - 0.8880) / 0.015);
+      leaderAlpha = alpha;
+    } else {
+      let legK = 0;
+      for (let k = 0; k < WAYPOINTS.length - 1; k++) {
+        if (masterT >= WAYPOINTS[k] && masterT <= WAYPOINTS[k + 1]) {
+          legK = k;
+          break;
+        }
+      }
+      const wA = WAYPOINTS[legK];
+      const wB = WAYPOINTS[legK + 1];
+      const uGlide = Math.max(0.0, Math.min(1.0, (masterT - wA) / (wB - wA)));
+      if (uGlide <= 0.20) {
+        alpha = Math.max(0.0, 1.0 - uGlide / 0.20);
+        leaderAlpha = alpha;
+        closestIdx = legK;
+      } else if (uGlide < 0.58) {
+        alpha = 0.0;
+        leaderAlpha = 0.0;
+        closestIdx = (uGlide >= 0.42) ? (legK + 1) : legK;
+      } else {
+        const uApp = Math.max(0.0, Math.min(1.0, (uGlide - 0.58) / 0.34));
+        alpha = 0.25 + 0.75 * uApp;
+        leaderAlpha = 0.50 + 0.50 * uApp;
+        closestIdx = legK + 1;
       }
     }
 
-    if (closestIdx !== activeSectorIdx && alpha > 0.15) {
+    if (closestIdx !== activeSectorIdx) {
       switchSector(closestIdx, { instant: true, skipEntrance: true, fromThree: true });
     }
 
-    // Top Bar (Category Tabs) stays cleanly visible across all Sector 04 constellations
+    // Top Bar & Constellation Periphery (kept strictly hidden while inspecting a zoomed technology star)
     const topBarEl = rootEl.querySelector('.cs-topbar');
+    const titleHeader = rootEl.querySelector('#csTitleHeader');
+    if (zoomedStarIdx >= 0) {
+      if (topBarEl) { topBarEl.style.opacity = '0'; topBarEl.style.visibility = 'hidden'; topBarEl.style.pointerEvents = 'none'; }
+      if (backToSkyBtn) { backToSkyBtn.style.opacity = '0'; backToSkyBtn.style.visibility = 'hidden'; backToSkyBtn.style.pointerEvents = 'none'; }
+      if (titleHeader) { titleHeader.style.opacity = '0'; titleHeader.style.visibility = 'hidden'; }
+      if (mobileTechBarEl) { mobileTechBarEl.style.opacity = '0'; mobileTechBarEl.style.visibility = 'hidden'; mobileTechBarEl.style.pointerEvents = 'none'; }
+      if (cardsLayerEl) { cardsLayerEl.style.opacity = '0'; cardsLayerEl.style.visibility = 'hidden'; cardsLayerEl.style.pointerEvents = 'none'; }
+      if (leaderSvgEl) { leaderSvgEl.style.opacity = '0'; leaderSvgEl.style.visibility = 'hidden'; }
+      if (starsHitLayerEl) { starsHitLayerEl.style.opacity = '0'; starsHitLayerEl.style.visibility = 'hidden'; starsHitLayerEl.style.pointerEvents = 'none'; }
+      return;
+    }
+
     if (topBarEl) {
       const topBarAlpha = Math.max(0.0, Math.min(1.0, (masterT - 0.635) / 0.020));
       topBarEl.style.opacity = topBarAlpha.toFixed(3);
+      topBarEl.style.visibility = '';
       topBarEl.style.pointerEvents = topBarAlpha > 0.4 ? 'auto' : 'none';
     }
 
     if (backToSkyBtn) {
       backToSkyBtn.style.opacity = alpha.toFixed(3);
+      backToSkyBtn.style.visibility = '';
       backToSkyBtn.style.pointerEvents = alpha > 0.4 ? 'auto' : 'none';
     }
-    if (listToggleBtn) {
-      listToggleBtn.style.opacity = alpha.toFixed(3);
-      listToggleBtn.style.pointerEvents = alpha > 0.4 ? 'auto' : 'none';
-    }
 
-    const titleHeader = rootEl.querySelector('#csTitleHeader');
     if (titleHeader) {
       titleHeader.style.opacity = alpha.toFixed(3);
-      titleHeader.style.transform = `translateY(${(-16 * (1.0 - alpha)).toFixed(1)}px)`;
+      titleHeader.style.visibility = '';
+      titleHeader.style.transform = `translateX(-50%) translateY(${(6 * (1.0 - alpha)).toFixed(1)}px)`;
+    }
+
+    if (mobileTechBarEl) {
+      mobileTechBarEl.style.opacity = alpha.toFixed(3);
+      mobileTechBarEl.style.visibility = '';
+      mobileTechBarEl.style.pointerEvents = (alpha > 0.65) ? 'auto' : 'none';
     }
 
     if (cardsLayerEl) {
       cardsLayerEl.style.opacity = alpha.toFixed(3);
-      cardsLayerEl.style.pointerEvents = (alpha > 0.70) ? 'auto' : 'none';
-      const leftCards = cardsLayerEl.querySelectorAll('.cs-tech-card.is-left');
-      const rightCards = cardsLayerEl.querySelectorAll('.cs-tech-card.is-right');
-      const transX = 24 * (1.0 - alpha);
-      leftCards.forEach(c => { c.style.transform = `translateX(${(-transX).toFixed(1)}px)`; });
-      rightCards.forEach(c => { c.style.transform = `translateX(${transX.toFixed(1)}px)`; });
+      cardsLayerEl.style.visibility = '';
+      cardsLayerEl.style.pointerEvents = (alpha > 0.65) ? 'auto' : 'none';
     }
 
     if (leaderSvgEl) {
-      leaderSvgEl.style.opacity = (alpha * alpha).toFixed(3);
+      leaderSvgEl.style.opacity = leaderAlpha.toFixed(3);
+      leaderSvgEl.style.visibility = '';
+    }
+    if (starsHitLayerEl) {
+      starsHitLayerEl.style.opacity = alpha.toFixed(3);
+      starsHitLayerEl.style.visibility = '';
+      starsHitLayerEl.style.pointerEvents = (alpha > 0.65) ? 'auto' : 'none';
+    }
+
+    // Trigger staggered card reveal reliably when settled/arriving
+    if (alpha >= 0.68) {
+      triggerCardsReveal(true);
+    } else if (alpha <= 0.12) {
+      triggerCardsReveal(false);
     }
   }
 
@@ -1983,48 +2415,181 @@
     updateProgress,
     config: CONSTELLATION_CONFIG,
     selectCategory: switchSector,
-    isDetailOpen: () => (zoomedStarIdx >= 0) || isListView,
+    isDetailOpen: () => zoomedStarIdx >= 0,
     getSectorData: () => sectorData,
     selectSector: (keyOrIdx, opts) => {
       if (typeof keyOrIdx === 'number') return switchSector(keyOrIdx, opts);
       const found = sectorData.findIndex(s => s.key === keyOrIdx);
       if (found >= 0) switchSector(found, opts);
     },
+    switchSector: (secIdx, opts) => switchSector(secIdx, opts),
     getActiveSectorIndex: () => activeSectorIdx,
+    getActiveSectorIdx: () => activeSectorIdx,
+    recomputeLayout: (skipSyncBack = false) => {
+      sizeCanvas();
+      computeConstellationLayout(Boolean(skipSyncBack));
+    },
+    setHandoffAlpha: (alpha, leaderAlpha) => {
+      if (zoomedStarIdx >= 0) return;
+      const a = Math.max(0.0, Math.min(1.0, typeof alpha === 'number' ? alpha : 1.0));
+      const la = (typeof leaderAlpha === 'number') ? Math.max(0.0, Math.min(1.0, leaderAlpha)) : (a * a);
+      if (mobileTechBarEl) {
+        mobileTechBarEl.style.opacity = a.toFixed(3);
+        mobileTechBarEl.style.pointerEvents = (a > 0.70) ? 'auto' : 'none';
+      }
+      if (cardsLayerEl) {
+        cardsLayerEl.style.opacity = a.toFixed(3);
+        cardsLayerEl.style.pointerEvents = (a > 0.70) ? 'auto' : 'none';
+      }
+      if (leaderSvgEl) {
+        leaderSvgEl.style.opacity = la.toFixed(3);
+      }
+      const titleHeader = rootEl ? rootEl.querySelector('#csTitleHeader') : null;
+      if (titleHeader) {
+        titleHeader.style.opacity = a.toFixed(3);
+        titleHeader.style.transform = `translateX(-50%) translateY(${(6 * (1.0 - a)).toFixed(1)}px)`;
+      }
+      if (backToSkyBtn) {
+        backToSkyBtn.style.opacity = a.toFixed(3);
+        backToSkyBtn.style.pointerEvents = a > 0.4 ? 'auto' : 'none';
+      }
+      if (a >= 0.68) {
+        triggerCardsReveal(true);
+      } else if (a <= 0.12) {
+        triggerCardsReveal(false);
+      }
+    },
     getSectorCount: () => sectorData.length,
     setSharedBackdropMode: (enabled) => {
       sharedThreeBackdrop = Boolean(enabled);
       if (rootEl) rootEl.classList.toggle('is-shared-backdrop', sharedThreeBackdrop);
     },
     forceRenderNow: () => renderFrame(performance.now()),
+    isStarDetailZoomed: () => zoomedStarIdx >= 0,
     getLayoutMetrics: () => {
-      const sec = sectorData[activeSectorIdx];
-      if (!sec || !stageViewportEl) return null;
-      const vpRect = stageViewportEl.getBoundingClientRect();
-      const absCx = vpRect.left + cx;
-      const absCy = vpRect.top + cy;
+      return window.TechnologyConstellation.getSectorLayoutMetrics(activeSectorIdx);
+    },
+    getSectorLayoutMetrics: (secIdx) => {
+      const idx = typeof secIdx === 'number' ? Math.max(0, Math.min(sectorData.length - 1, secIdx)) : activeSectorIdx;
+      const sec = sectorData[idx];
+      if (!sec) return null;
+
+      const vpRect = stageViewportEl ? stageViewportEl.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+      const sW = Math.max(320, vpRect.width);
+      const sH = Math.max(300, vpRect.height);
+      const isMobile = window.innerWidth <= 820;
+      const hasBanner = document.documentElement.classList.contains('has-cookie-banner');
+
+      let calcCx, calcCy, calcRingRadius, calcScaleRadius;
+      if (isMobile) {
+        const geo = computeMobileGeometry(sW, sH, vpRect);
+        calcCx = geo.calcCx;
+        calcCy = geo.calcCy;
+        calcRingRadius = geo.calcRingRadius;
+        calcScaleRadius = geo.calcScaleRadius;
+      } else {
+        const headerRect = titleEl ? titleEl.parentElement.getBoundingClientRect() : { height: 54 };
+        const safeTop = Math.max(54, headerRect.height + 12);
+        const padX = Math.max(18, Math.min(44, sW * 0.032));
+        const safeBottom = sH - (hasBanner ? 58 : 16);
+        const safeH = Math.max(240, safeBottom - safeTop);
+        calcCx = sW * 0.5;
+        calcCy = safeTop + safeH * 0.51;
+
+        const cardW = Math.round(Math.max(225, Math.min(278, sW * 0.195)));
+        const maxRingByW = (sW - (padX * 2 + cardW * 2 + 110)) * 0.5;
+        const maxRingByH = safeH * 0.40;
+        calcRingRadius = Math.max(118, Math.min(maxRingByW, maxRingByH, 218));
+
+        const techStars = sec.stars.filter(s => !s.isHelper);
+        if (techStars.length >= 7 && safeH < 570) {
+          calcCy -= 26;
+          calcRingRadius = Math.max(106, calcRingRadius - 18);
+        }
+        calcScaleRadius = calcRingRadius * 0.84;
+      }
+
+      // If querying active sector, use exact live calculated layout
+      const useLive = (idx === activeSectorIdx) && (typeof cx === 'number') && (typeof cy === 'number');
+      const finalCx = useLive ? cx : calcCx;
+      const finalCy = useLive ? cy : calcCy;
+      const finalScaleRadius = useLive ? scaleRadius : calcScaleRadius;
+      const finalRingRadius = useLive ? ringRadius : calcRingRadius;
+      const cp = useLive ? computedPlacements : null;
+
       return {
-        sectorIdx: activeSectorIdx,
+        sectorIdx: idx,
         sectorKey: sec.key,
-        absCx,
-        absCy,
-        scaleRadius,
-        ringRadius,
+        absCx: vpRect.left + finalCx,
+        absCy: vpRect.top + finalCy,
+        scaleRadius: finalScaleRadius,
+        ringRadius: finalRingRadius,
         viewportW: window.innerWidth,
         viewportH: window.innerHeight,
-        stars: sec.stars.map(s => ({
-          idx: s.idx,
-          isHelper: !!s.isHelper,
-          sx: absCx + s.x * scaleRadius,
-          sy: absCy + s.y * scaleRadius,
-          brightness: s.brightness,
-          hasSpikes: Boolean(s.hasSpikes && !s.isHelper)
-        }))
+        stars: sec.stars.map(s => {
+          let screenX, screenY;
+          const placed = cp ? cp.find(p => p.star.idx === s.idx) : null;
+          if (placed) {
+            screenX = vpRect.left + placed.sx;
+            screenY = vpRect.top + placed.sy;
+          } else {
+            screenX = vpRect.left + (finalCx + s.x * finalScaleRadius);
+            screenY = vpRect.top + (finalCy + s.y * finalScaleRadius);
+          }
+          return {
+            idx: s.idx,
+            isHelper: !!s.isHelper,
+            sx: screenX,
+            sy: screenY,
+            brightness: s.brightness,
+            hasSpikes: Boolean(s.hasSpikes && !s.isHelper)
+          };
+        })
       };
+    },
+    triggerStaggeredCardReveal: (onComplete) => {
+      if (!cardsLayerEl) return;
+      const cards = Array.from(cardsLayerEl.querySelectorAll('.cs-tech-card'));
+      if (!cards.length) return;
+      const sec = sectorData[activeSectorIdx];
+      const techStars = (sec ? sec.stars.filter(s => !s.isHelper) : []).slice().sort((a, b) => (b.brightness || 0.5) - (a.brightness || 0.5));
+      cards.forEach(card => {
+        card.classList.add('is-stagger-hidden');
+        card.classList.remove('is-stagger-visible');
+      });
+      techStars.forEach((s, rank) => {
+        const card = cards.find(c => Number(c.getAttribute('data-star-idx')) === s.idx);
+        if (card) {
+          setTimeout(() => {
+            card.classList.remove('is-stagger-hidden');
+            card.classList.add('is-stagger-visible');
+          }, rank * 80);
+        }
+      });
+      if (leaderSvgEl) {
+        const paths = leaderSvgEl.querySelectorAll('.cs-leader-path');
+        paths.forEach(p => {
+          const len = p.getTotalLength ? p.getTotalLength() : 180;
+          p.style.strokeDasharray = `${len} ${len}`;
+          p.style.strokeDashoffset = String(len);
+          p.style.opacity = '1';
+        });
+        techStars.forEach((s, rank) => {
+          const path = leaderSvgEl.querySelector(`.cs-leader-group[data-star-idx="${s.idx}"] .cs-leader-path`);
+          if (path) {
+            setTimeout(() => {
+              path.style.transition = 'stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+              path.style.strokeDashoffset = '0';
+            }, rank * 80 + 30);
+          }
+        });
+      }
+      setTimeout(() => {
+        if (typeof onComplete === 'function') onComplete();
+      }, techStars.length * 80 + 550);
     },
     zoomToStar: enterStarDetail,
     zoomOut: exitStarDetail,
-    toggleListView,
     getSectorData: () => sectorData,
     getComputedPlacements: () => computedPlacements
   };
