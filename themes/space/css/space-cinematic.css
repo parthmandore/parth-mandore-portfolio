@@ -62,7 +62,7 @@ html[data-theme="space"] {
 
 html[data-theme="space"] body,
 [data-theme="space"] body {
-  background-color: var(--bg);
+  background-color: #000000 !important;
   color: var(--text-primary);
   font-family: var(--font-body);
   font-weight: 400;
@@ -70,7 +70,7 @@ html[data-theme="space"] body,
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.5s var(--ease-cinematic), color 0.5s var(--ease-cinematic);
+  transition: background-color 0.12s ease, color 0.12s ease;
   position: relative;
 }
 
@@ -108,7 +108,7 @@ html[data-theme="space"] body,
   opacity: 0.72;
 }
 
-/* Deep Space Ambient Stardust Gradients */
+/* Deep Space Pure Black Canvas Backdrop (zero slate/blue wash) */
 [data-theme="space"] body::before,
 html[data-theme="space"] body::before {
   content: '';
@@ -116,10 +116,7 @@ html[data-theme="space"] body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 65% 50% at 20% 20%, rgba(8, 12, 22, 0.04) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 45% at 80% 75%, rgba(6, 10, 18, 0.03) 0%, transparent 65%),
-    radial-gradient(circle 380px at 50% 42%, rgba(4, 8, 14, 0.04) 0%, transparent 100%);
+  background: #000000;
 }
 
 /* ── 04. RETICLE CURSOR ── */
@@ -4413,7 +4410,7 @@ html[data-theme="space"] .galaxy-3d-canvas,
   color: var(--accent-amber);
 }
 
-.project-name {
+html[data-theme="space"] .project-name {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
@@ -5442,8 +5439,12 @@ html[data-theme="space"] .galaxy-3d-canvas,
 .footer-copy {
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  color: rgba(226, 222, 216, 0.45);
+  color: rgba(226, 222, 216, 0.74);
   margin: 0;
+}
+.footer-copy a,
+.footer-credits-link {
+  color: rgba(226, 222, 216, 0.80);
 }
 
 .footer-nav {
@@ -5527,15 +5528,16 @@ html[data-theme="space"] .galaxy-3d-canvas,
 /* ── 15B. PRIVACY & COOKIE CONSENT SYSTEM ── */
 .cookie-banner {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 2.85rem;
   left: 50%;
   transform: translateX(-50%);
-  width: min(94vw, 860px);
+  width: fit-content;
+  max-width: min(94vw, 720px);
   z-index: 999998;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  background: var(--bg-surface, rgba(6, 9, 16, 0.94));
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   animation: slideUpCookie 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -5547,28 +5549,33 @@ html[data-theme="space"] .galaxy-3d-canvas,
 }
 
 .cookie-banner-inner {
-  padding: 1.25rem 1.75rem;
+  padding: 0.35rem 0.9rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
 }
 
 .cookie-banner-content {
-  flex: 1;
-  min-width: 280px;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .cookie-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   color: var(--accent-amber);
-  letter-spacing: 0.12em;
-  margin-bottom: 0.4rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cookie-badge-pip {
@@ -5580,28 +5587,57 @@ html[data-theme="space"] .galaxy-3d-canvas,
 }
 
 .cookie-banner-text {
-  font-size: 0.82rem;
+  font-size: 0.68rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.25;
   margin: 0;
+  white-space: nowrap;
 }
 
 .cookie-banner-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .cookie-btn {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .cookie-banner {
+    bottom: 58px;
+    width: min(94vw, 480px);
+    border-radius: 10px;
+  }
+  .cookie-banner-inner {
+    flex-wrap: wrap;
+    padding: 0.32rem 0.65rem;
+    gap: 0.35rem;
+  }
+  .cookie-banner-content {
+    min-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .cookie-banner-text {
+    white-space: normal;
+    font-size: 0.62rem;
+    line-height: 1.2;
+  }
+  .cookie-btn {
+    font-size: 0.58rem;
+    padding: 0.22rem 0.52rem;
+  }
 }
 
 .cookie-btn-solid {

@@ -4,12 +4,12 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ── 01. THEME IMPORTS ── */
-@import url('themes/github-classic.css?v=20261107_v20');
-@import url('themes/space-cinematic.css?v=20261107_v47');
-@import url('themes/space/galaxy-journey/galaxy-journey.css?v=20261113_v53');
-@import url('themes/space/galaxy-journey/project-experience.css?v=20261107_v47');
-@import url('themes/space/galaxy-journey/master-journey.css?v=20261115_v63');
-@import url('themes/space/galaxy-journey/technology-constellation.css?v=20261115_v60');
+@import url('themes/dark/css/github-classic.css');
+@import url('themes/space/css/space-cinematic.css');
+@import url('themes/space/galaxy-journey/galaxy-journey.css');
+@import url('themes/space/galaxy-journey/project-experience.css');
+@import url('themes/space/galaxy-journey/master-journey.css');
+@import url('themes/space/galaxy-journey/technology-constellation.css');
 
 /* Universal safety reset: guarantee sky map constellation elements never render default native button boxes */
 button.sky-map-item,
@@ -27,8 +27,13 @@ div.sky-map-item,
 }
 
 .dispatch-holo-container,
-.dispatch-space-terminal-header {
+.dispatch-space-terminal-header,
+.dispatch-space-only {
   display: none;
+}
+
+html[data-theme="space"] .dispatch-space-only:not(dialog) {
+  display: initial;
 }
 
 .form-grid-2col {
@@ -295,9 +300,27 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
   background: rgba(25, 24, 34, 0.95);
 }
 
+[data-theme="netflix"] .theme-dropdown-trigger {
+  background: rgba(14, 14, 19, 0.94);
+  color: #F4F1EC;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.72), 0 0 12px rgba(229, 19, 43, 0.20);
+}
+[data-theme="netflix"] .theme-dropdown-trigger:hover,
+[data-theme="netflix"] .theme-dropdown-trigger:focus-visible {
+  border-color: #FF3D5A;
+  color: #FFFFFF;
+  background: rgba(24, 18, 22, 0.98);
+  box-shadow: 0 0 22px rgba(229, 19, 43, 0.38);
+}
+
 .theme-trigger-icon {
   font-size: 0.95rem;
   line-height: 1;
+}
+
+.theme-trigger-label {
+  white-space: nowrap;
 }
 
 .theme-trigger-arrow {
@@ -315,7 +338,7 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 200px;
+  min-width: 215px;
   list-style: none;
   margin: 0;
   padding: 0.45rem;
@@ -363,11 +386,19 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(245, 158, 11, 0.12);
 }
 
+[data-theme="netflix"] .theme-dropdown-menu {
+  background: rgba(14, 14, 19, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.90), 0 0 24px rgba(229, 19, 43, 0.16);
+}
+
 /* Dropdown Option Items */
 .theme-dropdown-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  white-space: nowrap;
   padding: 0.55rem 0.85rem;
   border-radius: 8px;
   font-family: 'Space Mono', 'Outfit', sans-serif;
@@ -380,7 +411,7 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
 }
 
 [data-theme="dark"] .theme-dropdown-item {
-  color: #B0ADC0;
+  color: #D1CFE6;
 }
 [data-theme="dark"] .theme-dropdown-item:hover,
 [data-theme="dark"] .theme-dropdown-item:focus-visible {
@@ -388,13 +419,13 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
   color: #FFFFFF;
 }
 [data-theme="dark"] .theme-dropdown-item.active {
-  background: rgba(139, 92, 246, 0.25);
-  color: #A78BFA;
+  background: rgba(139, 92, 246, 0.28);
+  color: #C4B5FD;
   font-weight: 700;
 }
 
 [data-theme="light"] .theme-dropdown-item {
-  color: #475569;
+  color: #334155;
 }
 [data-theme="light"] .theme-dropdown-item:hover,
 [data-theme="light"] .theme-dropdown-item:focus-visible {
@@ -402,13 +433,13 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
   color: #0F172A;
 }
 [data-theme="light"] .theme-dropdown-item.active {
-  background: rgba(0, 75, 135, 0.12);
+  background: rgba(0, 75, 135, 0.14);
   color: #004b87;
   font-weight: 700;
 }
 
 [data-theme="space"] .theme-dropdown-item {
-  color: #B0ADC0;
+  color: #C9C6DA;
 }
 [data-theme="space"] .theme-dropdown-item:hover,
 [data-theme="space"] .theme-dropdown-item:focus-visible {
@@ -417,17 +448,33 @@ html:not([data-theme="space"]) #cosmicEnergyFlash {
 }
 [data-theme="space"] .theme-dropdown-item.active {
   background: rgba(245, 158, 11, 0.22);
-  color: #F59E0B;
+  color: #FBBF24;
+  font-weight: 700;
+}
+
+[data-theme="netflix"] .theme-dropdown-item {
+  color: #E2DFE8;
+}
+[data-theme="netflix"] .theme-dropdown-item:hover,
+[data-theme="netflix"] .theme-dropdown-item:focus-visible {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+[data-theme="netflix"] .theme-dropdown-item.active {
+  background: rgba(229, 19, 43, 0.24);
+  color: #FF6B81;
   font-weight: 700;
 }
 
 .theme-item-icon {
   font-size: 0.95rem;
   margin-right: 0.55rem;
+  flex-shrink: 0;
 }
 
 .theme-item-text {
   flex: 1;
+  white-space: nowrap;
 }
 
 .theme-item-check {
