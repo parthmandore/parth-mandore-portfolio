@@ -2441,6 +2441,9 @@
          ====================================================== -->
     <section id="dispatch" class="atelier-section">
 
+      <!-- Full-Viewport Star-Formed Living Portrait Overlay (Centered on #spacePortraitStage) -->
+      <canvas id="spacePortraitCanvas" class="space-portrait-canvas dispatch-space-only" role="img" aria-label="Interactive star-formed portrait of Parth Mandore"></canvas>
+
       <!-- SVG Duotone Hologram Color Matrix Filter -->
       <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
         <filter id="holo-duotone" color-interpolation-filters="sRGB">
@@ -2478,14 +2481,11 @@
           <!-- LEFT / CENTRAL IDENTITY ZONE (Space Theme) & Classic Channels (Dark/Light) -->
           <div class="dispatch-col-left">
 
-            <!-- Unified Central Identity Block: Name + Very Short About Me (Borderless Cosmic Centerpiece) -->
-            <div class="space-identity-center dispatch-space-only" id="centralIdentityZone" aria-label="Identity and Summary of Parth Mandore">
+            <!-- Unified Central Identity Block: Living Star Portrait + Nameplate Below -->
+            <div class="space-identity-center dispatch-space-only" id="centralIdentityZone" aria-label="Living Star Portrait and Name of Parth Mandore">
+              <div class="space-portrait-slot dispatch-space-only" id="spacePortraitStage" data-proj-id="portrait" aria-hidden="true"></div>
               <header class="dispatch-identity-header dispatch-space-only" id="dispatchIdentityHeader" data-proj-id="identity" data-proj-entrance="from-center">
-                <p class="projection-kicker">COMPUTER ENGINEERING &bull; PUNE</p>
                 <h2 class="projection-name-title">PARTH MANDORE</h2>
-                <p class="projection-about-short">
-                  Final-year B.Tech engineer building Spring Boot microservices, distributed data pipelines, and grounded AI systems.
-                </p>
               </header>
             </div>
 
@@ -3095,8 +3095,8 @@
   <!-- =================================================================== -->
   <!-- Three.js 3D WebGL Library -->
   <script src="vendor/three.min.js"></script>
-  <!-- Star-Formed Portrait Point Cloud Dataset & Optical Projection Stage -->
-  <script src="themes/space/galaxy-journey/parth-face-points.js"></script>
+  <!-- Living Star-Formed Portrait Dataset & Optical Projection Stage -->
+  <script src="themes/space/galaxy-journey/portrait-data.js"></script>
   <script src="themes/space/galaxy-journey/luminous-identity.js"></script>
   <!-- GSAP & ScrollTrigger Animation Engine -->
   <script src="vendor/gsap.min.js"></script>

@@ -664,7 +664,7 @@ html[data-theme="space"] #dispatch {
   background-color: transparent !important;
   border-top: none !important;
   backdrop-filter: none !important;
-  padding: max(66px, calc(var(--space-nav-height, 64px) + 8px)) 2.5% 108px !important;
+  padding: max(68px, calc(var(--space-nav-height, 64px) + 8px)) clamp(34px, 3.6vw, 56px) 84px !important;
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
@@ -677,11 +677,23 @@ html[data-theme="space"] .dispatch-space-only:not(dialog) {
   display: block;
 }
 
+html[data-theme="space"] .space-portrait-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  display: block !important;
+}
+
 html[data-theme="space"] #dispatch .atelier-container {
+  position: relative !important;
+  z-index: 4 !important;
   width: 100% !important;
-  max-width: min(1320px, 95vw) !important;
+  max-width: min(1360px, 96vw) !important;
   height: 100% !important;
-  max-height: min(620px, calc(100vh - 178px)) !important;
+  max-height: min(670px, calc(100vh - 156px)) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
@@ -692,14 +704,14 @@ html[data-theme="space"] #dispatch .atelier-container {
 html[data-theme="space"] #dispatch .dispatch-layout {
   position: relative !important;
   display: grid !important;
-  grid-template-columns: minmax(250px, 1fr) minmax(250px, 420px) minmax(250px, 1fr) !important;
+  grid-template-columns: minmax(245px, 1fr) minmax(270px, clamp(280px, 34vw, 480px)) minmax(245px, 1fr) !important;
   grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
   align-items: center !important;
-  column-gap: clamp(14px, 2.2vw, 34px) !important;
+  column-gap: clamp(14px, 2.2vw, 36px) !important;
   row-gap: clamp(10px, 2vh, 22px) !important;
   width: 100% !important;
   height: 100% !important;
-  max-height: min(620px, calc(100vh - 178px)) !important;
+  max-height: min(670px, calc(100vh - 156px)) !important;
   margin: 0 !important;
 }
 
@@ -736,12 +748,12 @@ html[data-theme="space"] #dispatch .dispatch-form-wrapper {
   display: none !important;
 }
 
-/* ── CENTRAL TYPOGRAPHIC IDENTITY (NAME + SHORT ABOUT ME IN MIDDLE, ZERO RECTANGULAR BORDER) ── */
+/* ── CENTRAL LIVING STAR PORTRAIT & NAMEPLATE (IN MIDDLE, ZERO RECTANGULAR BORDER) ── */
 html[data-theme="space"] .dispatch-col-left {
   grid-column: 2 !important;
   grid-row: 1 / span 3 !important;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -760,8 +772,19 @@ html[data-theme="space"] .space-identity-center {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 auto !important;
-  opacity: var(--holo-p, 0) !important;
-  will-change: opacity !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+
+html[data-theme="space"] .space-portrait-slot {
+  position: relative !important;
+  display: block !important;
+  width: min(100%, clamp(250px, 31vw, 450px), calc((100vh - 236px) * 1.142)) !important;
+  height: auto !important;
+  aspect-ratio: 609 / 533 !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+  opacity: 1 !important;
   pointer-events: none !important;
 }
 
@@ -769,47 +792,27 @@ html[data-theme="space"] .dispatch-identity-header {
   position: relative !important;
   z-index: 5 !important;
   text-align: center !important;
-  padding: 8px 12px !important;
-  margin: 0 !important;
+  padding: 4px 12px 2px !important;
+  margin: clamp(8px, 1.3vh, 16px) auto 0 !important;
   border: none !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+  opacity: var(--holo-p, 0) !important;
+  will-change: opacity !important;
   pointer-events: none !important;
-}
-
-html[data-theme="space"] .projection-kicker {
-  margin: 0 0 8px 0 !important;
-  font-family: var(--font-mono, 'Space Mono', monospace) !important;
-  font-size: clamp(9.5px, 0.78vw, 11.5px) !important;
-  letter-spacing: 0.24em !important;
-  text-transform: uppercase !important;
-  color: #F59E0B !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9) !important;
 }
 
 html[data-theme="space"] .projection-name-title {
   font-family: var(--font-serif, 'Cinzel', serif) !important;
-  font-size: clamp(1.85rem, 3.0vw, 2.95rem) !important;
+  font-size: clamp(1.42rem, 2.3vw, 2.32rem) !important;
   font-weight: 600 !important;
-  letter-spacing: 0.20em !important;
+  letter-spacing: 0.22em !important;
   line-height: 1.08 !important;
   color: #F8FAFC !important;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95) !important;
-  text-wrap: balance;
+  white-space: nowrap !important;
   margin: 0 !important;
-}
-
-html[data-theme="space"] .projection-about-short {
-  margin: 12px auto 0 !important;
-  max-width: 390px !important;
-  font-family: var(--font-body, 'Inter', sans-serif) !important;
-  font-size: clamp(0.82rem, 0.98vw, 0.94rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.56 !important;
-  color: rgba(226, 232, 240, 0.88) !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95) !important;
-  text-wrap: pretty;
 }
 
 /* ── 6 CRISP HEXAGON STRUCTURED SATELLITES (YELLOW HEX BORDER + CLEAN UNDERLINE, NO RECTANGLE BOX) ── */
@@ -1212,60 +1215,63 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
 
 /* Compact Laptops & Narrower Desktop Screens (e.g. 901px..1220px & <= 850px height) */
 @media (max-width: 1220px) and (min-width: 901px) {
+  html[data-theme="space"] #dispatch {
+    padding-left: clamp(28px, 3vw, 44px) !important;
+    padding-right: clamp(28px, 3vw, 44px) !important;
+  }
   html[data-theme="space"] #dispatch .dispatch-layout {
-    grid-template-columns: minmax(220px, 1fr) minmax(220px, 320px) minmax(220px, 1fr) !important;
-    column-gap: 14px !important;
+    grid-template-columns: minmax(228px, 1.04fr) minmax(225px, clamp(235px, 28vw, 340px)) minmax(228px, 1fr) !important;
+    column-gap: clamp(10px, 1.5vw, 18px) !important;
+  }
+  html[data-theme="space"] .space-portrait-slot {
+    width: min(100%, clamp(210px, 27vw, 330px), calc((100vh - 220px) * 1.142)) !important;
   }
   html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
-    width: 62px !important;
-    height: 70px !important;
+    width: 60px !important;
+    height: 68px !important;
   }
   html[data-theme="space"] .hex-icon-glyph {
-    width: 22px !important;
-    height: 22px !important;
+    width: 21px !important;
+    height: 21px !important;
   }
   html[data-theme="space"] .orbit-node-link {
-    gap: 10px !important;
+    gap: 9px !important;
+  }
+  html[data-theme="space"] .orbit-node-cluster {
+    gap: 5px !important;
   }
   html[data-theme="space"] .orbit-node-val {
-    font-size: 12px !important;
+    font-size: 11.5px !important;
   }
   html[data-theme="space"] .orbit-copy-trigger {
-    padding: 4px 8px !important;
-    min-width: 44px !important;
+    padding: 4px 7px !important;
+    min-width: 42px !important;
     font-size: 8.5px !important;
   }
   html[data-theme="space"] .projection-name-title {
-    font-size: clamp(1.45rem, 2.2vw, 2.0rem) !important;
-  }
-  html[data-theme="space"] .projection-about-short {
-    font-size: 12px !important;
-    line-height: 1.45 !important;
+    font-size: clamp(1.22rem, 1.85vw, 1.72rem) !important;
+    letter-spacing: 0.17em !important;
   }
 }
 
 @media (max-height: 850px) and (min-width: 901px) {
   html[data-theme="space"] #dispatch {
     overflow: hidden !important;
-    padding: max(56px, calc(var(--space-nav-height, 60px) + 6px)) 2% 96px !important;
+    padding: max(58px, calc(var(--space-nav-height, 60px) + 6px)) clamp(32px, 3.2vw, 48px) 78px !important;
   }
   html[data-theme="space"] #dispatch .atelier-container,
   html[data-theme="space"] #dispatch .dispatch-layout {
-    max-width: min(1290px, 95vw) !important;
-    max-height: min(530px, calc(100vh - 156px)) !important;
+    max-width: min(1340px, 96vw) !important;
+    max-height: min(580px, calc(100vh - 142px)) !important;
   }
-  html[data-theme="space"] .projection-kicker {
-    font-size: 9.5px !important;
-    margin-bottom: 5px !important;
+  html[data-theme="space"] .space-portrait-slot {
+    width: min(100%, clamp(235px, 29vw, 405px), calc((100vh - 215px) * 1.142)) !important;
+  }
+  html[data-theme="space"] .dispatch-identity-header {
+    margin-top: clamp(6px, 1vh, 10px) !important;
   }
   html[data-theme="space"] .projection-name-title {
-    font-size: clamp(1.56rem, 2.35vw, 2.10rem) !important;
-  }
-  html[data-theme="space"] .projection-about-short {
-    font-size: 12px !important;
-    line-height: 1.48 !important;
-    margin-top: 8px !important;
-    max-width: 340px !important;
+    font-size: clamp(1.28rem, 2.0vw, 1.95rem) !important;
   }
   html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
     width: 66px !important;
@@ -1279,7 +1285,7 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
     gap: 11px !important;
   }
   html[data-theme="space"] .orbit-node-val {
-    font-size: 12.8px !important;
+    font-size: 12.6px !important;
   }
   html[data-theme="space"] .orbit-copy-trigger {
     padding: 4px 10px !important;
@@ -1291,12 +1297,13 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
   html[data-theme="space"] #dispatch {
     overflow-y: auto !important;
     overflow-x: hidden !important;
-    padding: max(66px, calc(var(--space-nav-height, 60px) + 10px)) 16px 118px !important;
-    align-items: flex-start !important;
+    padding: max(54px, calc(var(--space-nav-height, 52px) + 6px)) 14px 68px !important;
+    align-items: center !important;
+    justify-content: center !important;
     -webkit-overflow-scrolling: touch;
   }
   html[data-theme="space"].has-cookie-banner #dispatch {
-    padding-bottom: 168px !important;
+    padding-bottom: 136px !important;
   }
   html[data-theme="space"] #dispatch .atelier-container,
   html[data-theme="space"] #dispatch .dispatch-layout {
@@ -1307,31 +1314,41 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.8vh, 16px) !important;
+    margin: auto 0 !important;
   }
   html[data-theme="space"] .dispatch-col-left,
   html[data-theme="space"] .space-identity-center,
-  html[data-theme="space"] .dispatch-identity-header,
+  html[data-theme="space"] .dispatch-identity-header {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
   html[data-theme="space"] .celestial-comms-field,
   html[data-theme="space"] .orbit-node {
     min-width: 0 !important;
-    max-width: 100% !important;
+    max-width: min(390px, 100%) !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
   html[data-theme="space"] .dispatch-col-left {
     height: auto !important;
   }
-  html[data-theme="space"] .projection-name-title {
-    font-size: 1.56rem !important;
-    letter-spacing: 0.16em !important;
+  html[data-theme="space"] .space-portrait-slot {
+    width: clamp(175px, 52vw, 245px) !important;
   }
-  html[data-theme="space"] .projection-about-short {
-    font-size: 12.5px !important;
-    line-height: 1.48 !important;
-    max-width: 340px !important;
+  html[data-theme="space"] .dispatch-identity-header {
+    margin-top: 6px !important;
+    padding: 2px 8px !important;
+  }
+  html[data-theme="space"] .projection-name-title {
+    font-size: clamp(1.18rem, 4.8vw, 1.48rem) !important;
+    letter-spacing: 0.16em !important;
   }
   html[data-theme="space"] .celestial-comms-field {
     position: relative !important;
@@ -1339,8 +1356,8 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
     height: auto !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 10px !important;
-    padding-left: 4px !important;
+    gap: 7px !important;
+    padding-left: 2px !important;
   }
   html[data-theme="space"] .orbit-node,
   html[data-theme="space"] .orbit-node[data-proj-id] {
@@ -1349,27 +1366,48 @@ html[data-theme="space"] dialog.space-contact-dialog #formStatus.error {
     right: auto !important;
     top: auto !important;
     transform: none !important;
+    margin: 0 !important;
   }
   html[data-theme="space"] .orbit-node-link {
-    padding: 4px 6px 4px 2px !important;
+    padding: 2px 6px 2px 2px !important;
+    min-height: 44px !important;
+    gap: 10px !important;
   }
   html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
-    width: 56px !important;
-    height: 63px !important;
+    width: 44px !important;
+    height: 50px !important;
   }
   html[data-theme="space"] .hex-icon-glyph {
-    width: 22px !important;
-    height: 22px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+  html[data-theme="space"] .orbit-node-tag {
+    font-size: 8.5px !important;
   }
   html[data-theme="space"] .orbit-node-val {
-    font-size: 12.5px !important;
+    font-size: 12px !important;
     white-space: nowrap !important;
     overflow-wrap: normal !important;
     word-break: normal !important;
   }
+  html[data-theme="space"] .orbit-copy-trigger {
+    min-height: 24px !important;
+    min-width: 44px !important;
+    padding: 3px 9px !important;
+    font-size: 8.5px !important;
+  }
   .netflix-theme-bar {
     top: 12px !important;
     right: 14px !important;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 750px) {
+  html[data-theme="space"] #dispatch {
+    align-items: flex-start !important;
+  }
+  html[data-theme="space"] .space-portrait-slot {
+    width: clamp(148px, 42vw, 192px) !important;
   }
 }
 
@@ -1660,37 +1698,6 @@ html[data-theme="space"] #atelier-footer {
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
-  html[data-theme="space"] #dispatch {
-    padding-left: clamp(32px, 4vw, 48px) !important;
-    padding-right: clamp(32px, 4vw, 48px) !important;
-  }
-  html[data-theme="space"] #dispatch .dispatch-layout {
-    grid-template-columns: minmax(238px, 1.05fr) minmax(205px, 315px) minmax(238px, 1.05fr) !important;
-    column-gap: clamp(12px, 1.8vw, 24px) !important;
-  }
-  html[data-theme="space"] .orbit-node-cluster {
-    gap: 5px !important;
-  }
-  html[data-theme="space"] .orbit-node-link {
-    gap: 9px !important;
-  }
-  html[data-theme="space"] .orbit-medallion.orbit-medallion-hex {
-    width: 60px !important;
-    height: 68px !important;
-  }
-  html[data-theme="space"] .orbit-node-val {
-    font-size: 11.5px !important;
-  }
-  html[data-theme="space"] .orbit-copy-trigger {
-    padding: 3px 6px !important;
-    font-size: 9px !important;
-  }
-  html[data-theme="space"] .projection-name-title {
-    font-size: clamp(1.45rem, 2.3vw, 2.15rem) !important;
-  }
-  html[data-theme="space"] .projection-about-short {
-    font-size: 0.76rem !important;
-  }
   html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav > .footer-nav-sep,
   html[data-theme="space"][data-cockpit-mode="contact"] #atelier-footer .footer-nav > .footer-nav-link {
     display: none !important;
@@ -2726,11 +2733,11 @@ html[data-theme="space"] .skills-category-group.skills-group-entering {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
-    flex: 0 0 auto !important;
-    max-width: 46% !important;
+    flex: 0 1 auto !important;
+    max-width: 48% !important;
     min-width: 0 !important;
     overflow: hidden !important;
-    justify-content: flex-end !important;
+    justify-content: flex-start !important;
     margin-left: auto !important;
   }
   html[data-theme="space"] #spaceCockpitBottomBar .cockpit-bar-center {
@@ -2747,6 +2754,8 @@ html[data-theme="space"] .skills-category-group.skills-group-entering {
   }
   html[data-theme="space"] #spaceCockpitBottomBar .cockpit-status-val {
     display: block !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     font-size: 8.5px !important;
     white-space: nowrap !important;
     overflow: hidden !important;

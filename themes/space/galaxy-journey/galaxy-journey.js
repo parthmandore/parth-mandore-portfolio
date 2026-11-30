@@ -2673,25 +2673,25 @@
         starDepthZ = ((localM % 4) - 1.5) * 6.0;
         scaleTag = 0.55;
       } else {
-        // Center identity: realistic elliptical cosmic constellation aura & thin bottom accent framing PARTH MANDORE (zero dotted typewriter rows across text)
+        // Center nameplate accent: crisp star underline directly under PARTH MANDORE + wide cosmic frame stars (keeps portrait clean)
         const cRel = i - (totalHexStars + totalMetaStars);
         const cTotal = Math.max(1, totalCount - (totalHexStars + totalMetaStars));
         const cx = centerRect.left + centerRect.width * 0.5;
-        const cy = centerRect.top + centerRect.height * 0.5;
-        const fracC = (cRel + 0.5) / cTotal;
-        if (cRel % 5 === 0) {
-          // Delicate golden-white divider ray beneath centered bio
-          const spanU = ((cRel / 5) * 0.6180339) % 1.0;
-          sx = cx + (spanU - 0.5) * centerRect.width * 0.56;
-          sy = centerRect.top + centerRect.height + 10;
-          scaleTag = 0.54;
+        if (cRel % 3 !== 0) {
+          // Delicate golden-white divider line directly beneath PARTH MANDORE nameplate
+          const lineIdx = Math.floor(cRel * 2 / 3);
+          const spanU = ((lineIdx * 0.6180339) % 1.0);
+          sx = cx + (spanU - 0.5) * Math.min(240, centerRect.width * 0.68);
+          sy = centerRect.top + centerRect.height + 6;
+          scaleTag = 0.50;
         } else {
-          // Soft organic elliptical cosmic halo framing the centered identity without obscuring letters
-          const theta = fracC * Math.PI * 2.0 + (cRel % 7) * 0.11;
-          const ringScale = 1.06 + ((cRel % 4) * 0.045);
-          sx = cx + Math.cos(theta) * (centerRect.width * 0.54 * ringScale);
-          sy = cy + Math.sin(theta) * (centerRect.height * 0.60 * ringScale);
-          scaleTag = 0.58;
+          // Wide peripheral stars well outside the central portrait silhouette
+          const theta = ((cRel / Math.max(1, cTotal)) * Math.PI * 2.0) + (cRel % 5) * 0.17;
+          const outerRx = Math.max(w * 0.36, centerRect.width * 1.15);
+          const outerRy = Math.max(h * 0.34, centerRect.height * 2.6);
+          sx = cx + Math.cos(theta) * outerRx;
+          sy = (h * 0.5) + Math.sin(theta) * outerRy;
+          scaleTag = 0.45;
         }
         starDepthZ = ((cRel % 7) - 3) * 14.0;
       }
@@ -6070,11 +6070,12 @@
 
     const stageEl = document.getElementById('luminousIdentityStage') || document.getElementById('holoEmitterStage');
 
-    if (t >= 0.930) {
+    if (t >= 0.890) {
+      const canInteract = t >= 0.968;
       dispatchEl.style.opacity = '1';
       dispatchEl.style.visibility = 'visible';
-      dispatchEl.style.pointerEvents = (t >= 0.968) ? 'auto' : 'none';
-      dispatchEl.classList.add('is-interactive');
+      dispatchEl.style.pointerEvents = canInteract ? 'auto' : 'none';
+      dispatchEl.classList.toggle('is-interactive', canInteract);
       dispatchEl.classList.add('is-projecting');
       dispatchEl.classList.toggle('is-dispatch-settled', t >= 0.988);
 
