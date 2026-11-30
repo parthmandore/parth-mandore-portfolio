@@ -13,8 +13,8 @@ export default function Navbar({
   order: SectionId[];
   profileId?: string;
   onSwitch?: (id: string) => void;
-  theme?: 'light' | 'dark' | 'netflix';
-  onThemeChange?: (theme: 'light' | 'dark' | 'netflix') => void;
+  theme?: 'light' | 'dark' | 'space' | 'netflix';
+  onThemeChange?: (theme: 'light' | 'dark' | 'space' | 'netflix') => void;
 }) {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
@@ -83,7 +83,7 @@ export default function Navbar({
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${typeof window !== 'undefined' && window.self !== window.top ? 'pr-[210px] sm:pr-[220px]' : ''}`}>
           <button
             type="button"
             onClick={() => go('contact')}
@@ -92,7 +92,8 @@ export default function Navbar({
             LET&apos;S BUILD
           </button>
 
-          {/* Theme Dropdown: replaces profile selector */}
+          {/* Theme Dropdown (hidden inside embedded iframe so parent #netflixThemeBar serves as the single switcher without overlap) */}
+          {!(typeof window !== 'undefined' && window.self !== window.top) && (
           <div className="relative" ref={menuRef}>
             <button
               type="button"
@@ -103,10 +104,10 @@ export default function Navbar({
               className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-bone backdrop-blur transition hover:border-white/50 hover:bg-white/10"
             >
               <span className="text-sm">
-                {theme === 'light' ? '☀️' : theme === 'dark' ? '🌙' : '🎬'}
+                {theme === 'light' ? '☀️' : theme === 'dark' ? '🌙' : theme === 'space' ? '🌌' : '🎬'}
               </span>
               <span className="hidden sm:inline">
-                {theme === 'light' ? 'Light' : theme === 'dark' ? 'Dark' : 'Netflix Version'}
+                {theme === 'light' ? 'Light' : theme === 'dark' ? 'Dark' : theme === 'space' ? 'Space' : 'Netflix Version'}
               </span>
               <motion.span animate={{ rotate: menu ? 180 : 0 }} className="text-[10px] text-mist">
                 ▼
@@ -120,13 +121,14 @@ export default function Navbar({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.22, ease: EASE }}
-                  className="absolute right-0 top-12 w-48 origin-top-right rounded-xl border border-white/15 bg-ink-2/95 p-1.5 shadow-2xl backdrop-blur-xl z-50"
+                  className="absolute right-0 top-12 w-52 origin-top-right rounded-xl border border-white/15 bg-ink-2/95 p-1.5 shadow-2xl backdrop-blur-xl z-50"
                 >
                   <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">Theme</p>
                   {[
+                    { id: 'space', label: 'Space', icon: '🌌' },
+                    { id: 'netflix', label: 'Netflix Version', icon: '🎬' },
                     { id: 'dark', label: 'Dark', icon: '🌙' },
                     { id: 'light', label: 'Light', icon: '☀️' },
-                    { id: 'netflix', label: 'Netflix Version', icon: '🎬' },
                   ].map((t) => (
                     <button
                       key={t.id}
@@ -136,14 +138,14 @@ export default function Navbar({
                       onClick={() => {
                         localStorage.setItem('theme', t.id);
                         if (onThemeChange) {
-                          onThemeChange(t.id as 'light' | 'dark' | 'netflix');
+                          onThemeChange(t.id as 'light' | 'dark' | 'space' | 'netflix');
                         }
                         if (window.parent && window.parent !== window) {
                           window.parent.postMessage({ type: 'SET_THEME', theme: t.id }, '*');
                         }
                         setMenu(false);
                       }}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition hover:bg-white/10 ${
+                      className={`flex w-full items-center justify-between whitespace-nowrap rounded-lg px-3 py-2 text-left text-xs font-medium transition hover:bg-white/10 ${
                         t.id === theme ? 'bg-white/10 text-crimson-2 font-bold' : 'text-bone'
                       }`}
                     >
@@ -158,6 +160,7 @@ export default function Navbar({
               )}
             </AnimatePresence>
           </div>
+          )}
           <button
             type="button"
             className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"

@@ -24,7 +24,7 @@ const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
-export type Theme = 'light' | 'dark' | 'netflix';
+export type Theme = 'light' | 'dark' | 'space' | 'netflix';
 type Stage = 'opening' | 'home';
 
 const STORAGE_KEY = 'parth-series-profile';
@@ -42,13 +42,13 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const urlParam = new URLSearchParams(window.location.search).get('theme')?.toLowerCase();
-      if (urlParam === 'light' || urlParam === 'dark' || urlParam === 'netflix') {
-        return urlParam;
+      if (urlParam === 'light' || urlParam === 'dark' || urlParam === 'space' || urlParam === 'netflix') {
+        return urlParam as Theme;
       }
       if (urlParam === 'purple') return 'dark';
       if (urlParam === 'newsletter' || urlParam === 'news-letter') return 'light';
       const saved = localStorage.getItem('theme')?.toLowerCase();
-      if (saved === 'light' || saved === 'dark' || saved === 'netflix') {
+      if (saved === 'light' || saved === 'dark' || saved === 'space' || saved === 'netflix') {
         return saved as Theme;
       }
       if (saved === 'purple') return 'dark';
@@ -71,12 +71,12 @@ export default function App() {
   // Global handler for external messages or window.switchTheme
   useEffect(() => {
     (window as any).switchTheme = (t: Theme) => {
-      if (t === 'light' || t === 'dark' || t === 'netflix') {
+      if (t === 'light' || t === 'dark' || t === 'space' || t === 'netflix') {
         setTheme(t);
       }
     };
     const onMessage = (e: MessageEvent) => {
-      if (e.data && e.data.type === 'SET_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark' || e.data.theme === 'netflix')) {
+      if (e.data && e.data.type === 'SET_THEME' && (e.data.theme === 'light' || e.data.theme === 'dark' || e.data.theme === 'space' || e.data.theme === 'netflix')) {
         setTheme(e.data.theme);
       }
     };
@@ -93,7 +93,7 @@ export default function App() {
     }
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type: 'SET_THEME', theme: t }, '*');
-    } else if (t === 'light' || t === 'dark') {
+    } else if (t === 'light' || t === 'dark' || t === 'space') {
       window.location.href = `../?theme=${t}`;
     }
   };

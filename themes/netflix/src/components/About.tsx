@@ -125,7 +125,7 @@ function AboutPortrait() {
             <div className="netflix-card-edge-light" />
             <div className="netflix-card-image-wrapper">
               <img
-                src="/assets/parth.jpg"
+                src="./assets/parth.jpg"
                 className="netflix-card-bg-image"
                 alt={profile.displayName}
                 loading="lazy"
@@ -137,7 +137,7 @@ function AboutPortrait() {
         </div>
         <div className="netflix-cutout-wrapper">
           <img
-            src="/assets/parth-cutout.png"
+            src="./assets/parth-cutout.png"
             className="netflix-card-cutout-image"
             alt={`${profile.displayName} Cutout`}
             loading="lazy"
