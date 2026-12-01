@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>GitHub Classic (Dark) | Parth Mandore</title>
   <meta name="description" content="Parth Mandore — Software Engineer Portfolio (DARK Edition). Backend Engineering, Distributed Systems, Applied AI.">
-  <link rel="icon" type="image/svg+xml" href="../../shared/assets/favicon.svg">
-  <link rel="alternate icon" href="../../shared/assets/favicon.ico">
-  <link rel="apple-touch-icon" href="../../shared/assets/apple-touch-icon.png">
-  <link rel="manifest" href="../../shared/assets/site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate icon" href="../../favicon.ico">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,22 +68,12 @@
             aria-expanded="false"
             aria-label="Select theme"
           >
-            <span class="theme-trigger-icon">&#x1F30C;</span>
-            <span class="theme-trigger-label">Space</span>
+            <span class="theme-trigger-icon">&#x1F319;</span>
+            <span class="theme-trigger-label">Dark</span>
             <span class="theme-trigger-arrow" aria-hidden="true">&#9662;</span>
           </button>
           <ul class="theme-dropdown-menu" id="themeDropdownMenu" role="listbox" aria-label="Theme options">
-            <li role="option" class="theme-dropdown-item" data-theme-val="dark" tabindex="0">
-              <span class="theme-item-icon">&#x1F319;</span>
-              <span class="theme-item-text">Dark</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
-            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
-              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
-              <span class="theme-item-text">Light</span>
-              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
-            </li>
-            <li role="option" class="theme-dropdown-item active" data-theme-val="space" tabindex="0">
+            <li role="option" class="theme-dropdown-item" data-theme-val="space" tabindex="0">
               <span class="theme-item-icon">&#x1F30C;</span>
               <span class="theme-item-text">Space</span>
               <span class="theme-item-check" aria-hidden="true">&#10003;</span>
@@ -93,11 +83,21 @@
               <span class="theme-item-text">Netflix Version</span>
               <span class="theme-item-check" aria-hidden="true">&#10003;</span>
             </li>
+            <li role="option" class="theme-dropdown-item active" data-theme-val="dark" tabindex="0">
+              <span class="theme-item-icon">&#x1F319;</span>
+              <span class="theme-item-text">Dark</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
+            <li role="option" class="theme-dropdown-item" data-theme-val="light" tabindex="0">
+              <span class="theme-item-icon">&#x2600;&#xFE0F;</span>
+              <span class="theme-item-text">Light</span>
+              <span class="theme-item-check" aria-hidden="true">&#10003;</span>
+            </li>
           </ul>
         </div>
-    <div class="hamburger" id="ghHamburger" onclick="toggleMenu()">
+    <button type="button" class="hamburger" id="ghHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
-    </div>
+    </button>
   </div>
 </nav>
 
@@ -113,7 +113,7 @@
         Driven by curiosity, continuous learning, and the challenge of solving complex problems.
       </p>
       <div class="hero-cta">
-        <a href="Parth-Mandore.pdf" target="_blank" class="btn-hero">
+        <a href="../../shared/assets/Parth-Mandore.pdf" target="_blank" class="btn-hero">
           <span class="btn-border-spinner"></span>
           <span class="btn-content">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
@@ -153,7 +153,7 @@
             
             <!-- 3. Image Layer -->
             <div class="card-image-wrapper">
-              <img src="assets/parth.jpg" class="card-bg-image" alt="Parth Mandore Background" />
+              <img src="../../shared/assets/parth.jpg" class="card-bg-image" alt="Parth Mandore Background" />
               
               <!-- 4. Overlay Layer (Cinematic gradients & depth shading) -->
               <div class="card-image-overlay"></div>
@@ -165,7 +165,7 @@
         
         <!-- 5. Cutout Layer (Pops out of the card in 3D Z-space) -->
         <div class="cutout-wrapper">
-          <img src="assets/parth-cutout.png" class="card-cutout-image" alt="Parth Mandore Cutout" />
+          <img src="../../shared/assets/parth-cutout.png" class="card-cutout-image" alt="Parth Mandore Cutout" />
         </div>
 
 
@@ -360,7 +360,7 @@
           </a>
         </div>
       </div>
-      <form class="contact-form reveal" id="ghContactForm" onsubmit="sendMessage(event)">
+      <form class="contact-form reveal" id="ghContactForm">
         <div class="form-group">
           <label for="ghFormName">Your Name</label>
           <input type="text" name="name" placeholder="John Doe" id="ghFormName" required/>

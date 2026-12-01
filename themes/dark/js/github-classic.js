@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  var GH_ASSET_BASE = (typeof window !== 'undefined' && window.ThemeManager) ? 'shared/assets/' : '../../shared/assets/';
   var INITIAL_PROJECT_COUNT = 6;
   var showAllProjects = false;
 
@@ -12,7 +13,7 @@
     {
       title: 'Repository Mentor AI',
       description: 'An AI-powered GitHub repository analysis platform that performs static code analysis, architecture detection, semantic repository search, RAG-based Q&A, security insights, and recruiter-friendly repository reports.',
-      image: 'assets/repomentor.png',
+      image: GH_ASSET_BASE + 'repomentor.png',
       demo: 'https://repomentor.netlify.app',
       github: 'https://github.com/parthmandore/RepoMentor-AI',
       technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'pgvector', 'Ollama', 'RAG']
@@ -20,42 +21,42 @@
     {
       title: 'GymBuddy AI Trainer',
       description: 'A premium, real-time, browser-based AI personal trainer tracking biomechanics, counting reps, flagging form errors via CV pose tracking, and offering audio-visual cues. Includes gaming features and a developer playground.',
-      image: 'assets/gymbuddy.png',
+      image: GH_ASSET_BASE + 'gymbuddy.png',
       github: 'https://github.com/parthmandore/GymBuddy-AI-Trainer',
       technologies: ['Python', 'Computer Vision', 'MediaPipe', 'FastAPI', 'WebSockets']
     },
     {
       title: 'Career AI Platform 🚀',
       description: 'An AI-powered career assistance platform that helps users manage resumes, improve ATS compatibility, and streamline career development workflows.',
-      image: 'assets/career-ai.png',
+      image: GH_ASSET_BASE + 'career-ai.png',
       github: 'https://github.com/parthmandore/career-ai-platform',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'OpenAI API', 'Node.js']
     },
     {
       title: 'MindPulse AI',
       description: 'A machine learning project using Scikit-Learn Random Forest to predict burnout risk using lifestyle and work factors like sleep, stress, exercise, screen time, and water intake.',
-      image: 'assets/mindpulse.png',
+      image: GH_ASSET_BASE + 'mindpulse.png',
       github: 'https://github.com/parthmandore/MindPulse-AI',
       technologies: ['Python', 'Scikit-Learn', 'Streamlit', 'Pandas', 'NumPy']
     },
     {
       title: 'Spotify Web Player',
       description: 'A responsive, pixel-perfect frontend replica of the Spotify web player built for user interface design practice and layout replication.',
-      image: 'assets/spotify.png',
+      image: GH_ASSET_BASE + 'spotify.png',
       github: 'https://github.com/parthmandore/Spotify_Clone',
       technologies: ['HTML5', 'CSS3', 'JavaScript', 'Web Audio API']
     },
     {
       title: 'URL Shortener Service',
       description: 'A high-throughput URL shortening service converting long URLs to unique short links with redirect support, built with optimized short-code generation and layered architecture.',
-      image: 'assets/url-shortner.jpeg',
+      image: GH_ASSET_BASE + 'url-shortner.jpeg',
       github: 'https://github.com/parthmandore/url-shortener-api',
       technologies: ['Java', 'Spring Boot', 'MySQL', 'RESTful API', 'Docker']
     },
     {
       title: 'Gyan — Assistive Learning Platform',
       description: 'An offline-first assistive mobile learning platform designed for children with dyslexia and dysgraphia. Selected as Top 25 National Finalist at Ideathon 2025.',
-      image: 'assets/gyan.png',
+      image: GH_ASSET_BASE + 'gyan.png',
       github: 'https://github.com/parthmandore/Gyan',
       technologies: ['React Native', 'TypeScript', 'SQLite', 'Expo']
     }
@@ -66,8 +67,7 @@
     card += '<div class="project-card card-enter" style="--enter-delay: ' + (index * 80) + 'ms">';
 
     card += '<div class="project-img">';
-    var basePath = (typeof window !== 'undefined' && window.location.pathname.indexOf('/themes/') !== -1) ? '../../' : '';
-    card += '<img src="' + basePath + project.image + '" alt="' + project.title + '" loading="lazy" />';
+    card += '<img src="' + project.image + '" alt="' + project.title + '" />';
     card += '</div>';
 
     card += '<div class="project-name">' + project.title + '</div>';
@@ -336,8 +336,14 @@
   }
 
   // Initialize GitHub portfolio view
+  var hasBoundListeners = false;
+  var revealObserver = null;
+
   function initGitHubView() {
     renderProjects();
+
+    if (hasBoundListeners) return;
+    hasBoundListeners = true;
 
     var toggleBtn = document.getElementById('toggleProjectsBtn');
     if (toggleBtn) {
@@ -351,7 +357,7 @@
 
     // Scroll reveal observer
     var reveals = document.querySelectorAll('#view-github .reveal');
-    var observer = new IntersectionObserver(function (entries) {
+    revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           e.target.classList.add('visible');
@@ -362,9 +368,9 @@
     }, { threshold: 0.12 });
 
     reveals.forEach(function (r) {
-      observer.observe(r);
+      revealObserver.observe(r);
     });
-    window._revealObserver = observer;
+    window._revealObserver = revealObserver;
 
     // Typewriter observer
     var heroSection = document.getElementById('github-hero');
@@ -409,11 +415,13 @@
     var navLinks = document.getElementById('ghNavLinks');
     if (hamburger && navLinks) {
       hamburger.addEventListener('click', function () {
-        navLinks.classList.toggle('open');
+        var open = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
       navLinks.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () {
           navLinks.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
         });
       });
     }
@@ -421,63 +429,15 @@
 
   function toggleMenu() {
     var navLinks = document.getElementById('ghNavLinks') || document.getElementById('navLinks');
+    var hamburger = document.getElementById('ghHamburger');
     if (navLinks) {
-      navLinks.classList.toggle('open');
+      var open = navLinks.classList.toggle('open');
+      if (hamburger) hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
   }
 
   async function sendMessage(e) {
-    if (e && typeof e.preventDefault === 'function') e.preventDefault();
-
-    var btn = document.getElementById('ghSendBtn') || document.getElementById('sendBtn');
-    var statusEl = document.getElementById('ghFormStatus') || document.getElementById('formStatus');
-    var form = document.getElementById('ghContactForm') || document.getElementById('contactForm');
-
-    var nameEl = document.getElementById('ghFormName') || document.getElementById('formName');
-    var emailEl = document.getElementById('ghFormEmail') || document.getElementById('formEmail');
-    var msgEl = document.getElementById('ghFormMsg') || document.getElementById('formMsg');
-
-    var name = nameEl ? nameEl.value.trim() : '';
-    var email = emailEl ? emailEl.value.trim() : '';
-    var msg = msgEl ? msgEl.value.trim() : '';
-
-    if (!name || !email || !msg) {
-      if (statusEl) {
-        statusEl.className = 'form-status error';
-        statusEl.textContent = '✕ Please fill all fields.';
-      }
-      return;
-    }
-
-    if (btn) btn.disabled = true;
-    if (statusEl) {
-      statusEl.className = 'form-status sending';
-      statusEl.textContent = '⏳ Sending message...';
-    }
-
-    try {
-      var res = await fetch('https://formspree.io/f/mqkvrvbw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: name, email: email, message: msg })
-      });
-      if (res.ok) {
-        if (statusEl) {
-          statusEl.className = 'form-status success';
-          statusEl.textContent = '✓ Message sent! I will get back to you soon.';
-        }
-        if (form) form.reset();
-      } else {
-        throw new Error('Server returned ' + res.status);
-      }
-    } catch (err) {
-      if (statusEl) {
-        statusEl.className = 'form-status error';
-        statusEl.textContent = '✕ Failed to send. Please email directly at parthmandore13@gmail.com';
-      }
-    } finally {
-      if (btn) btn.disabled = false;
-    }
+    return sendGitHubMessage(e);
   }
 
   // Export methods for global access and theme switching
