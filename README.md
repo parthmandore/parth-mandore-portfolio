@@ -1,57 +1,124 @@
-# Parth Mandore — Personal Portfolio Website
+# Parth Mandore — Multi-Theme Developer Portfolio
 
-A premium, modern, and highly interactive developer portfolio website designed with clean aesthetics, responsive layout, and smooth animations. 
-
-✨ **Live Demo:** [Deploy with Vercel or GitHub Pages]
+An interactive software engineering portfolio showcasing distributed systems, backend engineering, full-stack architecture, and applied AI across four switchable visual themes.
 
 ---
 
-## 🎨 Features & Visual Highlights
+## Themes Overview
 
-* **3D Showcase Card:** An Apple-style profile card centerpiece that tilts dynamically in Z-space on mouse hover, featuring a pop-out cutout portrait that blends seamlessly with a blurred backdrop.
-* **Dual Modern Themes:**
-  * **Dark Theme:** A deep purple/indigo space galaxy aesthetic with subtle rotating border glows.
-  * **Light Theme:** A clean, LinkedIn-inspired professional white/blue layout with high-contrast typography.
-* **Interactive Typewriter Header:** A synchronous code-editor block typewriter cursor that types `// Computer Engineering Student` and vanishes cleanly after a single blink upon completion.
-* **Scroll-Triggered Counter Stats:** Numbers for DSA problems solved, CGPA, and projects count up rapidly from zero only when they enter the viewport.
-* **Dynamic Mobile Navigation:** A responsive, compact 2x2 grid navigation menu with glassmorphic buttons that slide in smoothly and push page content down without overlapping logo/controls.
-* **Recruiter-Friendly Contact Form:** A fully functional, asynchronous contact form powered by Web3Forms for direct inbox delivery.
+1. **Space (`?theme=space`)**: A 3D deep-space interactive journey powered by Three.js, custom GLSL shaders, and GSAP scroll choreography—featuring a gravitational singularity hero, a 7-planet solar system showcasing project dossiers, 7 scroll-navigable technology constellations, and a star-formed contact beacon nexus.
+2. **Netflix Version (`?theme=netflix`)**: A self-contained streaming-inspired portfolio built with React 18, TypeScript, Tailwind CSS v4, Framer Motion, and Lenis smooth scrolling, embedded cleanly with synchronized cross-frame theme switching.
+3. **Dark (`?theme=dark`)**: A developer-focused dark repository interface featuring responsive project showcase cards, categorized technical skills, and a direct contact section.
+4. **Light (`?theme=light`)**: A high-contrast daytime portfolio variant sharing the repository interface structure with accessible light-mode styling.
 
 ---
 
-## 🛠️ Tech Stack
+## Key Features
 
-* **Structure:** Semantic HTML5
-* **Styling:** CSS3 (Vanilla CSS variables, flexbox, grid, keyframe animations, glassmorphism)
-* **Logic:** Vanilla JavaScript (ES6+, IntersectionObserver API for viewport scroll triggers)
-* **Icons:** [Devicon](https://devicon.dev/) (SVG logo integration)
-* **Fonts:** [Google Fonts](https://fonts.google.com/) (Outfit, Inter, Space Mono, Syne)
-
----
-
-## 🚀 How to Run Locally
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/parthmandore/portfolio.git
-   cd portfolio
-   ```
-
-2. **Open the project:**
-   Simply double-click `index.html` to open it in any modern browser, or run a local dev server (like Live Server in VS Code) for live reloading.
+- **Unified Theme Orchestrator**: Persistent client-side theme switching across **Space**, **Netflix Version**, **Dark**, and **Light** (`localStorage` + URL `?theme=` sync), plus standalone entry points under `themes/`.
+- **Master Scroll Spine (`master-journey-controller.js`)**: Continuous scroll-linked camera and HUD synchronization across the black hole hero, planetary waypoints, sky map, technology constellations, and final contact view.
+- **Interactive 3D Solar System & Dossiers**: 7 textured planetary project encounters (`RepoMentor AI`, `GymBuddy AI Trainer`, `Career AI Platform`, `MindPulse AI`, `Spotify Web Player`, `URL Shortener Service`, `Gyan`) with multi-screen architecture modals.
+- **Technology Constellations (`technology-constellation.js`)**: 39 technologies organized across 7 interactive star constellations with zoomed star inspection.
+- **Responsive Design & Privacy Controls**: Supports desktop, laptop, and mobile viewports with an optional analytics/storage consent banner and dedicated `404.html` fallback.
 
 ---
 
-## 🌐 Deployment Instructions
+## Project Structure
 
-### Deploying to Vercel (Recommended)
-1. Push your code to a GitHub repository.
-2. Sign in to [Vercel](https://vercel.com/) and click **Add New Project**.
-3. Import your repository.
-4. Click **Deploy**. Vercel will automatically detect the static project and host it within seconds.
+```text
+grand-unified-portfolio-space-journey/
+├── index.html                        # Unified entry point with theme orchestrator
+├── style.css                         # Global stylesheet & theme CSS imports
+├── script.js                         # Theme manager, privacy controls & core UI logic
+├── 404.html                          # Custom error fallback page
+├── netlify.toml                      # Netlify build, CSP, and cache headers config
+├── _headers                          # Static security and caching headers
+├── robots.txt                        # Search crawler rules
+├── sitemap.xml                       # Sitemap index
+├── site.webmanifest                  # Web app manifest
+├── LICENSE                           # MIT License
+├── README.md                         # Project documentation
+├── favicon.ico / favicon.svg / *.png # Site icons & Apple touch icon
+│
+├── themes/
+│   ├── dark/
+│   │   ├── index.html                # Standalone Dark theme entry point
+│   │   ├── css/github-classic.css    # GitHub Classic Light/Dark styles
+│   │   └── js/github-classic.js      # Project showcase, tabs & form logic
+│   ├── light/
+│   │   ├── index.html                # Standalone Light theme entry point
+│   │   ├── css/github-classic.css
+│   │   └── js/github-classic.js
+│   ├── space/
+│   │   ├── index.html                # Redirect entry for Space theme
+│   │   ├── css/space-cinematic.css   # Space UI, HUD, and layout styles
+│   │   ├── galaxy-journey/           # 3D solar system, constellations & journey engines
+│   │   └── assets/textures/          # Planetary/celestial textures & CREDITS.md
+│   └── netflix/
+│       ├── index.html                # Production streaming bundle entry point
+│       ├── index.dev.html            # Vite HTML entry template for development
+│       ├── package.json              # React/Vite dependencies and build scripts
+│       ├── vite.config.ts            # Vite + React + Tailwind configuration
+│       ├── tsconfig*.json            # TypeScript configuration
+│       ├── src/                      # React/TypeScript components, hooks & portfolio data
+│       ├── public/                   # Source public static assets
+│       ├── scripts/build-images.mjs  # Portrait WebP & Open Graph image generator
+│       └── assets/                   # Built production assets & media
+│
+├── shared/
+│   └── assets/                       # Shared project thumbnails, portraits, OG image & CV PDF
+│
+└── vendor/                           # Vendored client libraries (Three.js, GSAP, ScrollTrigger)
+```
 
-### Deploying to GitHub Pages
-1. Go to your repository settings on GitHub.
-2. Navigate to **Pages** in the sidebar.
-3. Select the `main` or `master` branch under the **Build and deployment** source dropdown.
-4. Click **Save**. Your site will be published at `https://<username>.github.io/<repository-name>`.
+---
+
+## How to Run Locally
+
+### Static Preview (All Themes)
+
+The unified portfolio and all four themes run from pre-built static assets without requiring a runtime server framework. Serve the repository root using any static HTTP server:
+
+```bash
+# Python 3
+python -m http.server
+
+# Node.js
+npx serve .
+```
+
+Then open the URL printed in your terminal to launch the unified portfolio, or open any standalone entry path directly (`/themes/dark/`, `/themes/light/`, `/themes/space/`, `/themes/netflix/`).
+
+### Rebuilding the Streaming (`netflix`) React Theme (Optional)
+
+If you modify files inside `themes/netflix/src/`:
+
+```bash
+cd themes/netflix
+npm install
+npm run dev       # Start Vite dev server (uses index.dev.html)
+```
+
+To build the production bundle served by the unified iframe (`npm run build` compiles from `index.html` into `dist/`):
+
+```bash
+cd themes/netflix
+cp index.dev.html index.html
+npm run build
+cp -r dist/* .
+rm -rf dist
+```
+
+---
+
+## Technology Stack
+
+- **Core & Space Experience**: HTML5, CSS3, Vanilla JavaScript, Three.js (`r128`), custom GLSL shaders, GSAP & ScrollTrigger
+- **Streaming Experience (`themes/netflix`)**: React 18, TypeScript, Vite 6, Tailwind CSS v4, Framer Motion, Lenis
+- **Hosting & Tooling**: Static HTML/CSS/JS compatible with Netlify and GitHub Pages (`netlify.toml`, `_headers`, `site.webmanifest`)
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
